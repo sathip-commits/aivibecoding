@@ -1,17 +1,6 @@
 /**
- * Google Apps Script สำหรับรับข้อมูลเช็กชื่อจากเว็บไซต์ AI Vibe Code (CS-204)
- * และบันทึกลง Google Sheet อัตโนมัติ
- *
- * วิธีติดตั้ง (ทำครั้งเดียว):
- * 1. เปิด Google Sheet: https://docs.google.com/spreadsheets/d/1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs/edit
- * 2. ไปที่เมนู Extensions (ส่วนขยาย) -> Apps Script
- * 3. ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดไฟล์นี้ลงไป -> กด Save (บันทึก)
- * 4. กด Deploy (ทำให้ใช้งานได้) -> New deployment (การทำให้ใช้งานได้รายการใหม่)
- *    - Select type: Web app (เว็บแอป)
- *    - Execute as: Me (ฉัน)
- *    - Who has access: Anyone (ทุกคน)
- * 5. กด Deploy -> อนุญาตสิทธิ์ (Authorize) -> คัดลอก Web App URL (ลงท้ายด้วย /exec)
- * 6. นำ URL มาวางในช่องตั้งค่าบนหน้าเว็บ หรือส่งให้เพิ่มลงใน script.js ถาวร
+ * Google Apps Script สำหรับระบบเช็กชื่อ & รายงานผล Admin — AI Vibe Code (CS-204)
+ * Sheet ID: 1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs
  */
 
 const SHEET_ID = "1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs";
@@ -21,7 +10,6 @@ function doPost(e) {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sheet = ss.getSheets()[0];
 
-    // สร้างหัวตารางอัตโนมัติหากชีตยังว่าง
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(["วันที่", "เวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "แหล่งที่มา"]);
     }
@@ -63,12 +51,46 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return jsonResponse({
-    ok: true,
-    service: "AI Vibe Code (CS-204) Attendance Logger",
-    sheetId: SHEET_ID
-  });
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) || "";
+    if (action === "list") {
+      const ss = SpreadsheetApp.openById(SHEET_ID);
+      const sheet = ss.getSheets()[0];
+      const values = sheet.getDataRange().getValues();
+      const tz = Session.getScriptTimeZone() || "Asia/Bangkok";
+      const rows = [];
+
+      for (let i = 1; i < values.length; i++) {
+        const r = values[i];
+        if (!r[0] && !r[2]) continue;
+        const dateVal = r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd") : String(r[0] || "");
+        const timeVal = r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "HH:mm:ss") : String(r[1] || "");
+        rows.push({
+          date: dateVal,
+          time: timeVal,
+          studentId: String(r[2] || ""),
+          fullName: String(r[3] || ""),
+          source: String(r[4] || "")
+        });
+      }
+
+      return jsonResponse({
+        ok: true,
+        sheetId: SHEET_ID,
+        total: rows.length,
+        rows: rows.reverse()
+      });
+    }
+
+    return jsonResponse({
+      ok: true,
+      service: "AI Vibe Code (CS-204) Attendance Logger",
+      sheetId: SHEET_ID
+    });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) });
+  }
 }
 
 function jsonResponse(obj) {

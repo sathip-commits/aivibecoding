@@ -255,6 +255,7 @@ const TRANSLATIONS = {
     "checkin.fullNamePlaceholder": "เช่น สมชาย ใจดี",
     "checkin.submitBtn": "บันทึกเข้าเรียนอัตโนมัติ",
     "checkin.openSheet": "เปิด Google Sheet ↗",
+    "checkin.adminReport": "🔐 Admin รายงานผล",
     "checkin.configSummary": "ตั้งค่า Google Apps Script Web App URL (สำหรับผู้สอน)",
     "checkin.saveUrl": "บันทึก URL",
     "checkin.configHint": "นำโค้ดในไฟล์ google-apps-script.gs ไป Deploy เป็น Web App (Anyone) ใน Google Sheet แล้ววาง URL ที่นี่",
@@ -278,6 +279,7 @@ const TRANSLATIONS = {
       "เพิ่มระบบกรองหมวดหมู่และสร้าง QR Code สำหรับแชร์หน้าเว็บในห้องเรียน..."
     ],
     "footer.copy": "เอกสารประกอบการสอนและแผนการเรียนรู้รายวิชาการพัฒนาซอฟต์แวร์ร่วมกับ AI",
+    "footer.admin": "🔐 ระบบ Admin",
     "footer.backToTop": "กลับขึ้นด้านบน ↑",
     "visual.heroCaption": "ทำงานร่วมกับ AI Assistant เพื่อเปลี่ยนไอเดียให้เป็นหน้าเว็บจริง",
     "visual.promptCaption": "จากข้อความ Prompt สู่หน้าเว็บ Responsive บนทุกอุปกรณ์",
@@ -593,6 +595,7 @@ const TRANSLATIONS = {
     "checkin.fullNamePlaceholder": "e.g. Somchai Jaidee",
     "checkin.submitBtn": "Auto Check-In Now",
     "checkin.openSheet": "Open Google Sheet ↗",
+    "checkin.adminReport": "🔐 Admin Report",
     "checkin.configSummary": "Configure Google Apps Script Web App URL (Instructor)",
     "checkin.saveUrl": "Save URL",
     "checkin.configHint": "Deploy google-apps-script.gs as a Web App (Anyone) in your Google Sheet and paste the URL here.",
@@ -616,6 +619,7 @@ const TRANSLATIONS = {
       "Add category filtering and a scannable QR code to share the site in class..."
     ],
     "footer.copy": "Course materials and syllabus for AI-assisted modern web software development.",
+    "footer.admin": "🔐 Admin Report",
     "footer.backToTop": "Back to Top ↑",
     "visual.heroCaption": "Collaborate with an AI assistant to turn ideas into real web interfaces",
     "visual.promptCaption": "From structured prompts to responsive web apps across every device",
