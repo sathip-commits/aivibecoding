@@ -11,6 +11,7 @@ const TRANSLATIONS = {
     "nav.about": "เกี่ยวกับวิชา",
     "nav.syllabus": "บทเรียน",
     "nav.playground": "Prompt Lab",
+    "nav.tuter": "tuter",
     "nav.tools": "เครื่องมือ",
     "nav.showcase": "โปรเจกต์",
     "nav.grading": "เกณฑ์คะแนน",
@@ -297,6 +298,20 @@ const TRANSLATIONS = {
     "quiz.notSyncedNoInfo": "หากต้องการบันทึกคะแนนเข้า Google Sheet กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลด้านบนก่อนส่งคำตอบ",
     "quiz.yourAnswer": "คำตอบของคุณ:",
     "quiz.correctAnswer": "เฉลยที่ถูกต้อง:",
+    "tuter.title": "tuter — ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่อง",
+    "tuter.desc": "ถาม-ตอบได้ทุกเนื้อหา ทุกวิชา ตั้งแต่การเขียนโค้ด อธิบายบทเรียน สรุปความรู้ ไปจนถึงคำถามทั่วไป ขับเคลื่อนด้วย Google Gemini รุ่นล่าสุด",
+    "tuter.modelLabel": "เลือกโมเดล Google Gemini",
+    "tuter.keyLabel": "Google API Key (บันทึกเฉพาะในเครื่องของคุณ)",
+    "tuter.keyPlaceholder": "วาง Google API Key (AQ... หรือ AIza...)",
+    "tuter.saveKey": "บันทึก Key",
+    "tuter.inputPlaceholder": "พิมพ์คำถามที่อยากให้ tuter ช่วยอธิบายได้ทุกเรื่อง...",
+    "tuter.send": "ถาม tuter",
+    "tuter.clear": "ล้างแชท",
+    "tuter.securityNote": "หมายเหตุความปลอดภัย: API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (localStorage) หรือเรียกผ่าน Google Apps Script โดยไม่เปิดเผยคีย์ในโค้ดสาธารณะ",
+    "tuter.welcome": "สวัสดีครับ! ผมคือ tuter (ขับเคลื่อนด้วย Google Gemini) พร้อมช่วยอธิบายเนื้อหา ตอบคำถาม สรุปบทเรียน หรือช่วยเขียนโค้ดได้ทุกเรื่องครับ พิมพ์คำถามด้านล่างได้เลย!",
+    "tuter.keySaved": "บันทึก Google API Key ในเครื่องเรียบร้อยแล้ว!",
+    "tuter.needKey": "กรุณาวาง Google API Key ในช่องด้านบนแล้วกด 'บันทึก Key' ก่อนเริ่มถาม tuter ครับ",
+    "tuter.thinking": "tuter กำลังคิดคำตอบด้วย Gemini...",
     heroTypingSamples: [
       "สร้างเว็บแอปจัดการตารางเรียน รองรับ Dark Mode และบันทึกข้อมูลอัตโนมัติ...",
       "ออกแบบ Portfolio นักศึกษาแบบ Modern Tech พร้อมปุ่มสลับภาษา ไทย/อังกฤษ...",
@@ -378,6 +393,7 @@ const TRANSLATIONS = {
     "nav.about": "Overview",
     "nav.syllabus": "Syllabus",
     "nav.playground": "Prompt Lab",
+    "nav.tuter": "tuter",
     "nav.tools": "Tools",
     "nav.showcase": "Projects",
     "nav.grading": "Grading",
@@ -664,6 +680,20 @@ const TRANSLATIONS = {
     "quiz.notSyncedNoInfo": "Tip: Fill in your Student ID and Full Name above before submitting to log your score to Google Sheet.",
     "quiz.yourAnswer": "Your answer:",
     "quiz.correctAnswer": "Correct answer:",
+    "tuter.title": "tuter — AI Tutor for Any Subject & Question",
+    "tuter.desc": "Ask about any topic—coding, course concepts, summaries, or general knowledge—powered by the latest Google Gemini models.",
+    "tuter.modelLabel": "Google Gemini Model",
+    "tuter.keyLabel": "Google API Key (stored locally in your browser)",
+    "tuter.keyPlaceholder": "Paste Google API Key (AQ... or AIza...)",
+    "tuter.saveKey": "Save Key",
+    "tuter.inputPlaceholder": "Ask tuter anything you want to learn...",
+    "tuter.send": "Ask tuter",
+    "tuter.clear": "Clear",
+    "tuter.securityNote": "Security note: Your API key is stored only in your browser (localStorage) or proxied via Google Apps Script—never exposed in public source code.",
+    "tuter.welcome": "Hello! I'm tuter (powered by Google Gemini). Ask me anything about coding, study topics, summaries, or general knowledge!",
+    "tuter.keySaved": "Google API Key saved locally!",
+    "tuter.needKey": "Please paste your Google API Key above and click 'Save Key' before asking tuter.",
+    "tuter.thinking": "tuter is thinking with Gemini...",
     heroTypingSamples: [
       "Build a study schedule web app with Dark Mode and automatic local saving...",
       "Design a modern student portfolio with a Thai / English language switcher...",
@@ -764,6 +794,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStudyProgressTracker();
   initGoogleSheetCheckIn();
   initCourseQuiz();
+  initAiTuter();
   applyLanguage(currentLang);
 });
 
@@ -2442,4 +2473,143 @@ function renderQuizReviewList() {
     `;
     list.appendChild(item);
   });
+}
+
+/* 14. AI Tuter (Google Gemini — Any Topic Q&A) */
+const TUTER_KEY_STORAGE = "ai-vibe-tuter-api-key";
+const TUTER_MODEL_STORAGE = "ai-vibe-tuter-model";
+let tuterHistory = [];
+
+function initAiTuter() {
+  const keyInput = document.getElementById("tuterApiKeyInput");
+  const saveKeyBtn = document.getElementById("saveTuterKeyBtn");
+  const modelSelect = document.getElementById("tuterModelSelect");
+  const form = document.getElementById("tuterForm");
+  const input = document.getElementById("tuterInput");
+  const clearBtn = document.getElementById("tuterClearBtn");
+  const messagesEl = document.getElementById("tuterMessages");
+
+  if (!form || !input || !messagesEl) return;
+
+  if (keyInput) keyInput.value = localStorage.getItem(TUTER_KEY_STORAGE) || "";
+  if (modelSelect) {
+    const savedModel = localStorage.getItem(TUTER_MODEL_STORAGE);
+    if (savedModel) modelSelect.value = savedModel;
+    modelSelect.addEventListener("change", () => {
+      localStorage.setItem(TUTER_MODEL_STORAGE, modelSelect.value);
+    });
+  }
+
+  if (saveKeyBtn && keyInput) {
+    saveKeyBtn.addEventListener("click", () => {
+      const k = keyInput.value.trim();
+      if (k) localStorage.setItem(TUTER_KEY_STORAGE, k);
+      else localStorage.removeItem(TUTER_KEY_STORAGE);
+      showToast(t("tuter.keySaved"));
+    });
+  }
+
+  document.querySelectorAll(".tuter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const q = chip.getAttribute("data-tuter-q");
+      if (q) {
+        input.value = q;
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+      }
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      tuterHistory = [];
+      resetTuterMessages();
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const prompt = input.value.trim();
+    if (!prompt) return;
+
+    const apiKey = (keyInput?.value || localStorage.getItem(TUTER_KEY_STORAGE) || "").trim();
+    const model = modelSelect?.value || "gemini-2.5-flash";
+
+    if (!apiKey) {
+      appendTuterMessage(t("tuter.needKey"), "bot error");
+      return;
+    }
+
+    localStorage.setItem(TUTER_KEY_STORAGE, apiKey);
+    appendTuterMessage(prompt, "user");
+    input.value = "";
+
+    const thinkingEl = appendTuterMessage(t("tuter.thinking"), "bot");
+    tuterHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+    try {
+      const reply = await callGoogleGeminiTuter(apiKey, model, tuterHistory);
+      thinkingEl.textContent = reply;
+      tuterHistory.push({ role: "model", parts: [{ text: reply }] });
+      if (tuterHistory.length > 20) tuterHistory = tuterHistory.slice(-20);
+    } catch (err) {
+      tuterHistory.pop();
+      thinkingEl.classList.add("error");
+      thinkingEl.textContent = `เกิดข้อผิดพลาดจาก Google API: ${err.message}`;
+    }
+  });
+
+  resetTuterMessages();
+}
+
+function resetTuterMessages() {
+  const el = document.getElementById("tuterMessages");
+  if (!el) return;
+  el.innerHTML = "";
+  appendTuterMessage(t("tuter.welcome"), "bot");
+}
+
+function appendTuterMessage(text, roleClass) {
+  const el = document.getElementById("tuterMessages");
+  if (!el) return null;
+  const div = document.createElement("div");
+  div.className = `tuter-msg ${roleClass}`;
+  div.textContent = text;
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+  return div;
+}
+
+async function callGoogleGeminiTuter(apiKey, model, contents) {
+  const isVertexKey = apiKey.startsWith("AQ.");
+  const endpoint = isVertexKey
+    ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
+    : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const payload = {
+    systemInstruction: {
+      parts: [
+        {
+          text:
+            "You are 'tuter', a friendly, knowledgeable AI tutor for university students. Answer clearly, accurately, and concisely in the same language the user writes (Thai or English). You can answer questions on any topic, including programming, AI Vibe Coding, science, study tips, and general knowledge."
+        }
+      ]
+    },
+    contents
+  };
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = data?.error?.message || `HTTP ${res.status}`;
+    throw new Error(msg);
+  }
+
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+  if (!text) throw new Error("Empty response from Gemini");
+  return text.trim();
 }

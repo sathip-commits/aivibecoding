@@ -1723,6 +1723,104 @@ a {
   color: var(--text-secondary);
 }
 
+/* =========================================================
+   AI Tuter Section (Google Gemini)
+   ========================================================= */
+.tuter-card {
+  padding: 1.75rem;
+}
+
+.tuter-config-bar {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tuter-field label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.tuter-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.tuter-messages {
+  background: var(--surface-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  min-height: 260px;
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.tuter-msg {
+  max-width: 88%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tuter-msg.bot {
+  align-self: flex-start;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.tuter-msg.user {
+  align-self: flex-end;
+  background: var(--gradient-brand);
+  color: #060913;
+  font-weight: 500;
+}
+
+[data-theme="light"] .tuter-msg.user {
+  color: #ffffff;
+}
+
+.tuter-msg.error {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+
+[data-theme="light"] .tuter-msg.error {
+  color: #b91c1c;
+}
+
+.tuter-form {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.tuter-form .form-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+@media (max-width: 768px) {
+  .tuter-config-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Tools */
 .tools-grid {
   display: grid;
