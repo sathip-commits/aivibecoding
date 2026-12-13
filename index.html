@@ -702,6 +702,54 @@
     </div>
   </footer>
 
+  <!-- Bottom-Left Course Chatbot -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <div class="chatbot-panel glass-card" id="chatbotPanel" role="dialog" aria-label="แชทบอทข้อมูลรายวิชา AI Vibe Code" aria-hidden="true">
+      <div class="chatbot-header">
+        <div class="chatbot-title-group">
+          <span class="chatbot-avatar" aria-hidden="true">🤖</span>
+          <div>
+            <strong class="chatbot-name" data-i18n="chat.title">ผู้ช่วยรายวิชา CS-204</strong>
+            <span class="chatbot-status" data-i18n="chat.subtitle">ตอบเฉพาะข้อมูลในเว็บไซต์นี้</span>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button type="button" class="chatbot-icon-btn" id="chatResetBtn" aria-label="ล้างบทสนทนา" title="ล้างบทสนทนา">↺</button>
+          <button type="button" class="chatbot-icon-btn" id="chatCloseBtn" aria-label="ปิดแชทบอท" title="ปิด">×</button>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="chatbot-quick-replies" id="chatQuickReplies"></div>
+
+      <form class="chatbot-form" id="chatForm" autocomplete="off">
+        <input
+          type="text"
+          id="chatInput"
+          class="chatbot-input"
+          placeholder="ถามเกี่ยวกับรายวิชา เช่น เกณฑ์คะแนน, บทที่ 3..."
+          data-i18n-placeholder="chat.placeholder"
+          aria-label="พิมพ์คำถามเกี่ยวกับรายวิชา"
+          required
+        />
+        <button type="submit" class="chatbot-send-btn" id="chatSendBtn" data-i18n="chat.send">ส่ง</button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      class="chatbot-fab"
+      id="chatbotToggle"
+      aria-expanded="false"
+      aria-controls="chatbotPanel"
+      aria-label="เปิดแชทบอทสอบถามข้อมูลรายวิชา"
+    >
+      <span class="chatbot-fab-icon" aria-hidden="true">💬</span>
+      <span class="chatbot-fab-text" data-i18n="chat.fab">ถามข้อมูลวิชา</span>
+    </button>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">คัดลอก Prompt เรียบร้อยแล้ว!</div>
 

@@ -192,6 +192,22 @@ const TRANSLATIONS = {
     "visual.heroCaption": "ทำงานร่วมกับ AI Assistant เพื่อเปลี่ยนไอเดียให้เป็นหน้าเว็บจริง",
     "visual.promptCaption": "จากข้อความ Prompt สู่หน้าเว็บ Responsive บนทุกอุปกรณ์",
     "visual.toolsCaption": "เวิร์กโฟลว์ครบวงจร: AI IDE → Git Version Control → Cloud Deploy",
+    "chat.fab": "ถามข้อมูลวิชา",
+    "chat.title": "ผู้ช่วยรายวิชา CS-204",
+    "chat.subtitle": "ตอบเฉพาะข้อมูลในเว็บไซต์นี้",
+    "chat.placeholder": "ถามเกี่ยวกับรายวิชา เช่น เกณฑ์คะแนน, บทที่ 3...",
+    "chat.send": "ส่ง",
+    "chat.welcome": "สวัสดีครับ! ผมเป็นผู้ช่วยรายวิชา AI Vibe Code (CS-204)\nสามารถสอบถามได้เฉพาะข้อมูลที่มีในเว็บไซต์นี้ เช่น รหัสวิชา บทเรียนทั้ง 8 บท เครื่องมือ เกณฑ์คะแนน ข้อตกลงการใช้ AI หรือเวลาเรียนและข้อมูลผู้สอนครับ",
+    "chat.outOfScope": "ขออภัยครับ ผมสามารถตอบได้เฉพาะข้อมูลที่มีอยู่ในเว็บไซต์รายวิชา AI Vibe Code (CS-204) เท่านั้น\n\nลองถามเกี่ยวกับหัวข้อเหล่านี้ได้ครับ:\n• รหัสวิชา หน่วยกิต และวิชาบังคับก่อน\n• เนื้อหาบทเรียน (บทที่ 1–8)\n• เกณฑ์คะแนนและข้อตกลงการใช้ AI\n• เครื่องมือที่ใช้ในรายวิชา / Prompt Lab\n• เวลาเรียน ห้องเรียน และช่องทางติดต่อผู้สอน",
+    "chat.greeting": "สวัสดีครับ! ยินดีช่วยตอบข้อมูลรายวิชา AI Vibe Code (CS-204) ครับ ต้องการทราบเรื่องใดในเว็บไซต์นี้ถามมาได้เลยครับ",
+    "chat.thanks": "ยินดีครับ! หากมีคำถามเพิ่มเติมเกี่ยวกับรายวิชา AI Vibe Code (CS-204) สอบถามได้ตลอดครับ",
+    "chat.quickReplies": [
+      "รหัสวิชาและหน่วยกิต",
+      "เรียนทั้งหมดกี่บท?",
+      "เกณฑ์การให้คะแนน",
+      "ข้อตกลงการใช้ AI",
+      "เวลาเรียนและติดต่อผู้สอน"
+    ],
     "toast.promptCopied": "คัดลอก Vibe Prompt เรียบร้อยแล้ว!",
     "toast.templateCopied": "คัดลอกแม่แบบ Prompt เรียบร้อยแล้ว!",
     templates: {
@@ -424,6 +440,22 @@ const TRANSLATIONS = {
     "visual.heroCaption": "Collaborate with an AI assistant to turn ideas into real web interfaces",
     "visual.promptCaption": "From structured prompts to responsive web apps across every device",
     "visual.toolsCaption": "Complete workflow: AI IDE → Git Version Control → Cloud Deploy",
+    "chat.fab": "Course Bot",
+    "chat.title": "CS-204 Course Assistant",
+    "chat.subtitle": "Answers strictly from this website",
+    "chat.placeholder": "Ask about CS-204, e.g. grading, Module 3...",
+    "chat.send": "Send",
+    "chat.welcome": "Hello! I am the AI Vibe Code (CS-204) course assistant.\nI answer strictly based on the information on this website—such as course info, all 8 modules, tools, grading breakdown, AI policy, schedule, and instructor contact.",
+    "chat.outOfScope": "Sorry, I can only answer questions based on the information available on this AI Vibe Code (CS-204) website.\n\nTry asking about:\n• Course code, credits & prerequisites\n• Syllabus & Modules 1–8\n• Grading criteria & AI usage policy\n• Course tools & Prompt Lab\n• Class schedule, room & instructor contact",
+    "chat.greeting": "Hello! I'm here to help with information from the AI Vibe Code (CS-204) course website. What would you like to know?",
+    "chat.thanks": "You're welcome! Feel free to ask if you have more questions about AI Vibe Code (CS-204).",
+    "chat.quickReplies": [
+      "Course code & credits",
+      "How many modules?",
+      "Grading breakdown",
+      "AI usage policy",
+      "Schedule & instructor"
+    ],
     "toast.promptCopied": "Vibe Prompt copied to clipboard!",
     "toast.templateCopied": "Prompt template copied to clipboard!",
     templates: {
@@ -485,6 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPromptBuilder();
   initTemplateCopyButtons();
   initScrollReveal();
+  initCourseChatbot();
   applyLanguage(currentLang);
 });
 
@@ -687,6 +720,13 @@ function applyLanguage(lang) {
     }
   });
 
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key && TRANSLATIONS[currentLang][key] !== undefined) {
+      el.setAttribute("placeholder", TRANSLATIONS[currentLang][key]);
+    }
+  });
+
   const langLabel = document.getElementById("langLabel");
   const langBtn = document.getElementById("langToggle");
   if (langLabel) langLabel.textContent = t("lang.nextLabel");
@@ -696,6 +736,7 @@ function applyLanguage(lang) {
   syncTemplatePickerUI();
   syncFontSizeUI();
   syncToggleAllLabel();
+  syncChatbotLanguage();
   renderPrompt();
 }
 
@@ -893,4 +934,236 @@ function initScrollReveal() {
   );
 
   revealEls.forEach((el) => observer.observe(el));
+}
+
+/* 7. Bottom-Left Course Chatbot (Website-Only Knowledge) */
+const COURSE_KB = {
+  th: {
+    overview:
+      "ข้อมูลรายวิชา:\n• รหัสวิชา: CS-204\n• ชื่อรายวิชา: AI Vibe Coding & Modern Web\n• ภาคการศึกษา: 1 / 2569\n• หน่วยกิต: 3 (2-2-5) — บรรยาย 2 ชม. / ปฏิบัติ 2 ชม.\n• วิชาบังคับก่อน: ไม่มี (เหมาะสำหรับผู้เริ่มต้น)\n• รูปแบบการเรียน: Project-Based Learning 100%",
+    outcomes:
+      "ผลลัพธ์การเรียนรู้ของรายวิชา CS-204 มี 4 ด้าน:\n1. สื่อสารไอเดียผ่าน Prompt สำหรับงานพัฒนาซอฟต์แวร์ได้อย่างแม่นยำ\n2. สร้างเว็บแอปจริงร่วมกับ AI IDE ด้วย HTML, CSS และ JavaScript\n3. ตรวจสอบ แก้บั๊ก (Debug), Refactor และคุมคุณภาพ/ความปลอดภัยของโค้ด\n4. จัดการเวอร์ชันด้วย Git และ Deploy เว็บไซต์ขึ้นออนไลน์พร้อมพอร์ตโฟลิโอ",
+    syllabusSummary:
+      "รายวิชามีทั้งหมด 8 บทเรียน (15 สัปดาห์):\n• บทที่ 1 (สัปดาห์ 1–2): รู้จัก AI Vibe Coding & Mindset ยุคใหม่\n• บทที่ 2 (สัปดาห์ 3–4): เครื่องมือ AI Coding และสภาพแวดล้อมการพัฒนา\n• บทที่ 3 (สัปดาห์ 5–6): ศิลปะการเขียน Prompt สำหรับพัฒนาซอฟต์แวร์\n• บทที่ 4 (สัปดาห์ 7–8): การออกแบบ UX/UI และ Responsive Web ร่วมกับ AI\n• บทที่ 5 (สัปดาห์ 9–10): Workshop สร้าง Interactive Web App ตั้งแต่ศูนย์\n• บทที่ 6 (สัปดาห์ 11–12): การ Debug, Refactor และความปลอดภัยของโค้ด\n• บทที่ 7 (สัปดาห์ 13): Git, GitHub และการ Deploy เว็บขึ้นใช้งานจริง\n• บทที่ 8 (สัปดาห์ 14–15): โปรเจกต์จบรายวิชา (Final Vibe Project)\n\nพิมพ์ถามเจาะจงได้ เช่น \"บทที่ 3\" หรือ \"บทที่ 7\" ครับ",
+    modules: {
+      1: "บทที่ 1 (สัปดาห์ที่ 1–2): รู้จัก AI Vibe Coding & Mindset ยุคใหม่\n• ความต่างระหว่าง Traditional Coding กับ AI Vibe Coding\n• บทบาทใหม่: สถาปนิก นักออกแบบ และผู้ตรวจสอบคุณภาพ\n• ข้อจำกัดของ AI (Hallucination, Context Window)\n• Lab 1: สร้างหน้าแนะนำตัว (Personal Bio Page) ด้วยการสั่งงาน AI ครั้งแรก",
+      2: "บทที่ 2 (สัปดาห์ที่ 3–4): เครื่องมือ AI Coding และสภาพแวดล้อมการพัฒนา\n• เปรียบเทียบ AI IDE (Antigravity, Cursor, Windsurf) กับ Web Builder (Bolt, Lovable, v0)\n• พื้นฐานเว็บ HTML5, CSS3, JavaScript และ Browser DevTools\n• Lab 2: ตั้งค่าโฟลเดอร์โปรเจกต์และเชื่อมต่อเครื่องมือช่วยเขียนโค้ด",
+      3: "บทที่ 3 (สัปดาห์ที่ 5–6): ศิลปะการเขียน Prompt สำหรับพัฒนาซอฟต์แวร์\n• โครงสร้าง Prompt: Role + Context + Features + Design System + Constraints\n• Iterative Prompting (Plan Before Code) และไฟล์กติกา (Rules / Context File)\n• Lab 3: เปรียบเทียบ Prompt แบบกว้างกับ Prompt ที่มีโครงสร้าง",
+      4: "บทที่ 4 (สัปดาห์ที่ 7–8): การออกแบบ UX/UI และ Responsive Web ร่วมกับ AI\n• หลัก UI พื้นฐาน: Color Palette, Typography, Spacing, Visual Hierarchy\n• การใช้ Reference/Wireframe และการทำ Responsive ด้วย Flexbox และ CSS Grid\n• Lab 4: ปรับโฉมหน้าเว็บธรรมดาให้เป็น Landing Page ระดับมืออาชีพ",
+      5: "บทที่ 5 (สัปดาห์ที่ 9–10): Workshop สร้าง Interactive Web App ตั้งแต่ศูนย์\n• JavaScript (DOM Manipulation, Event Handling, Modal, Filter)\n• บันทึกข้อมูลด้วย localStorage และเชื่อมต่อ Public API เบื้องต้น\n• Lab 5: สร้างเว็บแอป Smart Study Planner หรือ Expense Tracker",
+      6: "บทที่ 6 (สัปดาห์ที่ 11–12): การ Debug, Refactor และความปลอดภัยของโค้ด\n• อ่าน Error ใน Browser Console และส่งบริบทให้ AI วิเคราะห์\n• Refactor แยกไฟล์ HTML/CSS/JS และความปลอดภัยพื้นฐาน (API Key, XSS)\n• Lab 6: ภารกิจ Bug Hunt ตรวจหาและแก้ไขบั๊กในโปรเจกต์ตัวอย่าง",
+      7: "บทที่ 7 (สัปดาห์ที่ 13): Git, GitHub และการ Deploy เว็บขึ้นใช้งานจริง\n• พื้นฐาน Git (Commit, Branch, Push)\n• เผยแพร่เว็บฟรีด้วย GitHub Pages, Netlify หรือ Vercel + เช็ก SEO/Meta Tags\n• Lab 7: Deploy เว็บไซต์ของตนเองขึ้นออนไลน์พร้อมลิงก์ใช้งานจริง",
+      8: "บทที่ 8 (สัปดาห์ที่ 14–15): โปรเจกต์จบรายวิชา (Final Vibe Project)\n• สร้างเว็บแอปที่แก้ปัญหาจริง พร้อมนำเสนอโครงสร้างและ Prompt Log\n• สาธิตการใช้งานจริง (Live Demo) และตอบคำถามเกี่ยวกับโค้ดของตนเอง"
+    },
+    promptLab:
+      "ในส่วน Interactive Prompt Lab ของเว็บไซต์นี้ คุณสามารถ:\n• เลือกประเภทเว็บไซต์ (Portfolio, Study Planner, Landing Page, Quiz App)\n• เลือกโทนสีและฟีเจอร์ เพื่อสร้าง Vibe Prompt อัตโนมัติและกดคัดลอกได้ทันที\n• มีแม่แบบ Prompt สำเร็จรูป 3 แบบ: Debug Prompt, UI Polish และ Code Review",
+    tools:
+      "เครื่องมือที่ใช้ในรายวิชา CS-204:\n1. AI Agentic IDE: Antigravity / Cursor / Windsurf\n2. Core Web Tech: HTML5, CSS3 & JavaScript\n3. Version Control: Git & GitHub\n4. Hosting & Deploy: GitHub Pages / Vercel (รวมถึง Netlify)",
+    grading:
+      "เกณฑ์การวัดผลและสัดส่วนคะแนนรวม 100%:\n• การเข้าชั้นเรียนและการมีส่วนร่วม: 10%\n• ปฏิบัติการประจำสัปดาห์ (Weekly Labs 1–7): 35%\n• สอบปฏิบัติกลางภาค (Prompt & Debug Challenge): 20%\n• โปรเจกต์จบรายวิชา & การนำเสนอ (Final Project): 35%\n• เกณฑ์ผ่านรายวิชา: คะแนนรวมไม่ต่ำกว่า 50% และส่งโปรเจกต์จบครบถ้วน",
+    policy:
+      "ข้อตกลงการใช้ AI ในรายวิชา:\n• อนุญาตให้ใช้ AI ช่วยสร้างโค้ดได้เต็มที่ แต่ผู้เรียนต้องอธิบายการทำงานของโค้ดที่ส่งได้\n• ต้องบันทึก Prompt Log ในทุกชิ้นงานสำคัญ\n• ห้ามคัดลอกผลงานเพื่อน หรือส่งโค้ดที่ไม่ได้ทดสอบการใช้งานจริง",
+    instructor:
+      "ข้อมูลผู้สอนและตารางเรียน:\n• ผู้สอน: อาจารย์ผู้สอนรายวิชา AI Vibe Code (สาขาวิชาวิทยาการคอมพิวเตอร์และเทคโนโลยีดิจิทัล)\n• เวลาเรียน: วันอังคาร 09:00 – 12:00 น. (ห้อง Lab 302)\n• Office Hours: วันพฤหัสบดี 13:00 – 16:00 น.\n• อีเมลติดต่อ: instructor@university.ac.th",
+    siteFeatures:
+      "ฟีเจอร์บนเว็บไซต์นี้:\n• เลือก Template ได้ 4 แบบ (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• ปรับขนาดตัวอักษรได้ 85%–125% (ปุ่ม A- / A / A+)\n• สลับภาษา ไทย / English (ปุ่ม 🌐)\n• สลับโหมดกลางวัน / กลางคืน (ปุ่ม ☀️ / 🌙)"
+  },
+  en: {
+    overview:
+      "Course Information:\n• Course Code: CS-204\n• Title: AI Vibe Coding & Modern Web\n• Semester: 1 / 2026\n• Credits: 3 (2-2-5) — 2 Lecture / 2 Lab\n• Prerequisite: None (Beginner Friendly)\n• Format: 100% Project-Based Learning",
+    outcomes:
+      "CS-204 has 4 Learning Outcomes:\n1. Communicate software ideas accurately via structured prompts\n2. Build real interactive web apps with AI IDEs (HTML, CSS, JavaScript)\n3. Debug, refactor, and verify code quality and basic web security\n4. Manage versions with Git and deploy live portfolio websites",
+    syllabusSummary:
+      "The course has 8 Modules across 15 weeks:\n• Module 1 (Weeks 1–2): Intro to AI Vibe Coding & Modern Mindset\n• Module 2 (Weeks 3–4): AI Coding Tools & Dev Environment\n• Module 3 (Weeks 5–6): The Art of Prompting for Software Dev\n• Module 4 (Weeks 7–8): UX/UI & Responsive Web with AI\n• Module 5 (Weeks 9–10): Workshop — Interactive Web App from Scratch\n• Module 6 (Weeks 11–12): Debugging, Refactoring & Code Security\n• Module 7 (Week 13): Git, GitHub & Deploying Live Websites\n• Module 8 (Weeks 14–15): Final Vibe Project & Showcase\n\nAsk about any specific module, e.g., \"Module 3\" or \"Module 7\".",
+    modules: {
+      1: "Module 1 (Weeks 1–2): Intro to AI Vibe Coding & Modern Mindset\n• Traditional Coding vs. AI Vibe Coding, new developer roles, AI limitations\n• Lab 1: Build your first Personal Bio Page by directing an AI assistant",
+      2: "Module 2 (Weeks 3–4): AI Coding Tools & Development Environment\n• AI IDEs (Antigravity, Cursor, Windsurf) vs. Web Builders (Bolt, Lovable, v0)\n• HTML5, CSS3, JavaScript fundamentals & Browser DevTools\n• Lab 2: Configure your project workspace and AI coding tool",
+      3: "Module 3 (Weeks 5–6): The Art of Prompting for Software Development\n• Prompt anatomy (Role + Context + Features + Design System + Constraints)\n• Iterative Prompting (Plan Before Code) & rules/context files\n• Lab 3: Compare vague prompts vs. structured spec prompts",
+      4: "Module 4 (Weeks 7–8): Designing UX/UI & Responsive Web with AI\n• Color Palette, Typography, Spacing, Visual Hierarchy, Flexbox & CSS Grid\n• Lab 4: Transform a plain page into a modern responsive landing page",
+      5: "Module 5 (Weeks 9–10): Workshop — Building an Interactive Web App\n• JavaScript DOM manipulation, events, localStorage persistence & public APIs\n• Lab 5: Build a Smart Study Planner or Expense Tracker web app",
+      6: "Module 6 (Weeks 11–12): Debugging, Refactoring & Code Security\n• Browser Console error debugging, clean file separation, API key & XSS basics\n• Lab 6: Bug Hunt Challenge — locate and fix bugs in a sample app",
+      7: "Module 7 (Week 13): Git, GitHub & Deploying Live Websites\n• Git basics (Commit, Branch, Push), GitHub Pages / Netlify / Vercel & basic SEO\n• Lab 7: Deploy your own live website with HTTPS",
+      8: "Module 8 (Weeks 14–15): Final Vibe Project & Showcase\n• Build a real-world web app, submit a Prompt Log, give a Live Demo & Q&A"
+    },
+    promptLab:
+      "In this website's Interactive Prompt Lab, you can:\n• Select project type (Portfolio, Study Planner, Landing Page, Quiz App), design style, and features to auto-generate and copy a Vibe Prompt\n• Copy 3 ready-made templates: Debug Prompt, UI Polish, and Code Review",
+    tools:
+      "Tools used in CS-204:\n1. AI Agentic IDE: Antigravity / Cursor / Windsurf\n2. Core Web Tech: HTML5, CSS3 & JavaScript\n3. Version Control: Git & GitHub\n4. Hosting & Deploy: GitHub Pages / Vercel (and Netlify)",
+    grading:
+      "Grading Breakdown (100% total):\n• Attendance & Participation: 10%\n• Weekly Hands-on Labs (Labs 1–7): 35%\n• Midterm Practical (Prompt & Debug Challenge): 20%\n• Final Vibe Project & Live Presentation: 35%\n• Passing requirement: at least 50% total score and completed Final Project",
+    policy:
+      "Course AI Usage Policy:\n• AI coding assistance is fully encouraged, but you must be able to explain your submitted code\n• Keep a Prompt Log for major assignments\n• No plagiarism or submitting untested code copied from classmates",
+    instructor:
+      "Instructor & Schedule:\n• Instructor: AI Vibe Code Lecturer (Department of Computer Science & Digital Technology)\n• Class Schedule: Tuesdays 09:00 – 12:00 (Lab Room 302)\n• Office Hours: Thursdays 13:00 – 16:00\n• Email: instructor@university.ac.th",
+    siteFeatures:
+      "Features on this website:\n• 4 Website Templates (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• Font Size Control from 85% to 125% (A- / A / A+)\n• Thai / English language switcher (🌐)\n• Day / Night theme toggle (☀️ / 🌙)"
+  }
+};
+
+function initCourseChatbot() {
+  const widget = document.getElementById("chatbotWidget");
+  const toggleBtn = document.getElementById("chatbotToggle");
+  const closeBtn = document.getElementById("chatCloseBtn");
+  const resetBtn = document.getElementById("chatResetBtn");
+  const panel = document.getElementById("chatbotPanel");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("chatInput");
+  if (!widget || !toggleBtn || !panel || !form || !input) return;
+
+  function setOpen(isOpen) {
+    widget.classList.toggle("open", isOpen);
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    panel.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen) {
+      setTimeout(() => input.focus(), 50);
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    setOpen(!widget.classList.contains("open"));
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => setOpen(false));
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => resetChatMessages());
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    handleUserChatMessage(text);
+    input.value = "";
+  });
+
+  resetChatMessages();
+  renderQuickReplies();
+}
+
+function resetChatMessages() {
+  const container = document.getElementById("chatMessages");
+  if (!container) return;
+  container.innerHTML = "";
+  appendChatMessage(t("chat.welcome"), "bot", true);
+}
+
+function syncChatbotLanguage() {
+  const container = document.getElementById("chatMessages");
+  if (container) {
+    const welcomeEl = container.querySelector('[data-welcome="true"]');
+    if (welcomeEl && container.children.length === 1) {
+      welcomeEl.textContent = t("chat.welcome");
+    }
+  }
+  renderQuickReplies();
+}
+
+function renderQuickReplies() {
+  const wrap = document.getElementById("chatQuickReplies");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const chips = TRANSLATIONS[currentLang]["chat.quickReplies"] || [];
+  chips.forEach((label) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quick-chip";
+    btn.textContent = label;
+    btn.addEventListener("click", () => handleUserChatMessage(label));
+    wrap.appendChild(btn);
+  });
+}
+
+function appendChatMessage(text, sender, isWelcome = false) {
+  const container = document.getElementById("chatMessages");
+  if (!container) return;
+  const div = document.createElement("div");
+  div.className = `chat-msg ${sender}`;
+  if (isWelcome) div.setAttribute("data-welcome", "true");
+  div.textContent = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function handleUserChatMessage(userText) {
+  appendChatMessage(userText, "user");
+  const reply = getWebsiteOnlyReply(userText);
+  setTimeout(() => {
+    appendChatMessage(reply, "bot");
+  }, 180);
+}
+
+function getWebsiteOnlyReply(rawQuery) {
+  const q = rawQuery.toLowerCase().trim();
+  const kb = COURSE_KB[currentLang];
+
+  // Specific module lookup (e.g. บทที่ 1..8, module 1..8, lab 1..7)
+  const modMatch = q.match(/(?:บทที่|บท|module|mod|lab)\s*([1-8])/i);
+  if (modMatch) {
+    const num = Number(modMatch[1]);
+    if (kb.modules[num]) return kb.modules[num];
+  }
+
+  // Final project
+  if (/(final|โปรเจกต์จบ|โปรเจคจบ|โครงงานจบ|นำเสนอ|live demo)/.test(q)) {
+    return kb.modules[8];
+  }
+
+  // Grading & assessment
+  if (/(คะแนน|เกณฑ์|ประเมิน|สอบ|ผ่าน|กลางภาค|สัดส่วน|grade|grading|score|assessment|midterm|pass|exam)/.test(q)) {
+    return kb.grading;
+  }
+
+  // AI Policy
+  if (/(ข้อตกลง|กฎ|กติกา|นโยบาย|คัดลอก|ลอก|prompt log|อนุญาต|policy|plagiarism|rule|allowed)/.test(q)) {
+    return kb.policy;
+  }
+
+  // Instructor, schedule, room, email, office hours
+  if (/(ผู้สอน|อาจารย์|ครู|ติดต่อ|อีเมล|email|mail|เวลาเรียน|ตารางเรียน|ห้องเรียน|lab 302|302|office hour|วันไหน|กี่โมง|instructor|teacher|lecturer|schedule|contact|room|tuesday|thursday)/.test(q)) {
+    return kb.instructor;
+  }
+
+  // Prompt Lab
+  if (/(prompt lab|playground|ประกอบ prompt|แม่แบบ|debug prompt|ui polish|code review|ตัวอย่าง prompt)/.test(q)) {
+    return kb.promptLab;
+  }
+
+  // Tools & Tech stack
+  if (/(เครื่องมือ|โปรแกรม|stack|antigravity|cursor|windsurf|bolt|lovable|github|git|vercel|netlify|deploy|html|css|javascript|tool|ide)/.test(q)) {
+    return kb.tools;
+  }
+
+  // Syllabus / all modules
+  if (/(กี่บท|บทเรียน|เนื้อหา|แผนการเรียน|สัปดาห์|เรียนอะไร|syllabus|module|week|curriculum|topic)/.test(q)) {
+    return kb.syllabusSummary;
+  }
+
+  // Learning outcomes
+  if (/(ผลลัพธ์|เรียนจบ|ได้อะไร|ทักษะ|outcome|learn|skill|objective)/.test(q)) {
+    return kb.outcomes;
+  }
+
+  // Course overview, code, credits, prerequisites
+  if (/(รหัสวิชา|cs-204|cs204|หน่วยกิต|บังคับก่อน|พื้นฐาน|เริ่มต้น|ภาคการศึกษา|เกี่ยวกับวิชา|vibe cod|คืออะไร|course|credit|prerequisite|beginner|overview|semester|about)/.test(q)) {
+    return kb.overview;
+  }
+
+  // Website UI features (template, font size, dark/light, language)
+  if (/(เทมเพลต|template|ขนาดตัวอักษร|ฟอนต์|font|กลางวัน|กลางคืน|โหมด|ภาษา|dark|light|theme|language)/.test(q)) {
+    return kb.siteFeatures;
+  }
+
+  // Polite greetings / thanks
+  if (/^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|hi|hello|hey|yo)\b/.test(q)) {
+    return t("chat.greeting");
+  }
+  if (/(ขอบคุณ|ขอบใจ|thank|thx)/.test(q)) {
+    return t("chat.thanks");
+  }
+
+  // Strictly refuse out-of-scope queries
+  return t("chat.outOfScope");
 }
