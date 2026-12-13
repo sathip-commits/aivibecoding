@@ -100,10 +100,9 @@ projecsaree/
 - ดู ค้นหา กรองตามประเภทกิจกรรม และ **ดาวน์โหลดเป็นไฟล์ `.log` หรือ `.csv`** ได้ทันทีในหน้า **Admin (`admin.html`)**
 
 ### 3.8 เมนู `tuter` — ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่อง (`#tuter`)
-- รองรับโมเดล Google Gemini รุ่นล่าสุด (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`)
-- รองรับทั้ง **Vertex AI Express Key (`AQ....`)** และ **Google AI Studio Key (`AIza...`)** โดยบันทึก API Key ไว้เฉพาะในเบราว์เซอร์ของผู้ใช้ (`localStorage`) เพื่อความปลอดภัยไม่เปิดเผยคีย์บน GitHub สาธารณะ
+- รองรับโมเดล Google Gemini รุ่นล่าสุดผ่าน `generativelanguage.googleapis.com` (`gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest`)
+- รองรับคีย์ Google AI Studio ทั้งแบบ `AQ....` และ `AIza...` โดยบันทึก API Key ไว้เฉพาะในเบราว์เซอร์ของผู้ใช้ (`localStorage`) เพื่อความปลอดภัยไม่เปิดเผยคีย์บน GitHub สาธารณะ
 - รองรับการสนทนาต่อเนื่อง (Multi-turn) และปุ่มคำถามด่วนสำหรับผู้เรียน
-- *(หากใช้คีย์ Vertex AI `AQ....` ต้องเปิดใช้งาน Vertex AI / Agent Platform API ใน Google Cloud Console ก่อน)*
 
 ---
 
@@ -140,4 +139,5 @@ projecsaree/
 | 2026-12-13 | `1739bff` | อัปเกรดระบบเก็บข้อมูล Chatbot ให้บันทึก **คำถามและคำตอบฉบับเต็มแยกคอลัมน์** ลงชีต `Chatbot_Logs` ใน Google Sheet, แสดงตารางรายงาน Q&A ใน `admin.html`, ส่งออก CSV แยกคอลัมน์ Q&A และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `caed4e6` | สำเนาโปรเจกต์ทั้งหมดไปสร้าง GitHub Repository ใหม่ (`sathip-commits/aivibecoding-v2`) พร้อมเปิดใช้งาน GitHub Pages และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `f05bbf9` | เพิ่มระบบเก็บ **Activity Logfile (`activity-logger.js`)** บันทึกทุกกิจกรรมและการเลือกบนเว็บทุกหน้า เชื่อมแท็บ `Activity_Logs` ใน Google Sheet, แสดงตารางและดาวน์โหลด `.log`/`.csv` ใน `admin.html` และอัปเดต `MANUAL.md` |
-| 2026-12-13 | ล่าสุด | เพิ่มเมนู **`tuter` (`#tuter`)** ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่องด้วย Google Gemini รุ่นล่าสุด (`gemini-2.5-flash` / `gemini-2.5-pro`) รองรับทั้ง Vertex AI และ AI Studio Key อย่างปลอดภัย พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-13 | `23a07e3` | เพิ่มเมนู **`tuter` (`#tuter`)** ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่องด้วย Google Gemini รุ่นล่าสุด พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-13 | ล่าสุด | อัปเดต `tuter` ให้เรียก `generativelanguage.googleapis.com` สำหรับคีย์ `AQ.` จาก Google AI Studio และอัปเกรดรายการโมเดลเป็น `gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest` พร้อมอัปเดต `MANUAL.md` |

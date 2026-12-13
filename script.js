@@ -2493,8 +2493,14 @@ function initAiTuter() {
 
   if (keyInput) keyInput.value = localStorage.getItem(TUTER_KEY_STORAGE) || "";
   if (modelSelect) {
+    const validModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-pro-latest"];
     const savedModel = localStorage.getItem(TUTER_MODEL_STORAGE);
-    if (savedModel) modelSelect.value = savedModel;
+    if (validModels.includes(savedModel)) {
+      modelSelect.value = savedModel;
+    } else {
+      modelSelect.value = "gemini-flash-latest";
+      localStorage.setItem(TUTER_MODEL_STORAGE, "gemini-flash-latest");
+    }
     modelSelect.addEventListener("change", () => {
       localStorage.setItem(TUTER_MODEL_STORAGE, modelSelect.value);
     });
@@ -2532,7 +2538,7 @@ function initAiTuter() {
     if (!prompt) return;
 
     const apiKey = (keyInput?.value || localStorage.getItem(TUTER_KEY_STORAGE) || "").trim();
-    const model = modelSelect?.value || "gemini-2.5-flash";
+    const model = modelSelect?.value || "gemini-flash-latest";
 
     if (!apiKey) {
       appendTuterMessage(t("tuter.needKey"), "bot error");
@@ -2580,10 +2586,7 @@ function appendTuterMessage(text, roleClass) {
 }
 
 async function callGoogleGeminiTuter(apiKey, model, contents) {
-  const isVertexKey = apiKey.startsWith("AQ.");
-  const endpoint = isVertexKey
-    ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
-    : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const payload = {
     systemInstruction: {
