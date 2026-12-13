@@ -56,26 +56,6 @@ function doPost(e) {
       });
     }
 
-    // กรณีบันทึก Activity Logfile ทุกกิจกรรมบนเว็บไซต์ -> เก็บแยกชีต "Activity_Logs"
-    if (data.action === "activity_log") {
-      let actSheet = ss.getSheetByName("Activity_Logs");
-      if (!actSheet) {
-        actSheet = ss.insertSheet("Activity_Logs");
-      }
-      if (actSheet.getLastRow() === 0) {
-        actSheet.appendRow(["วันที่", "เวลา", "หน้าเว็บ", "ผู้ใช้งาน", "ประเภทกิจกรรม", "รายละเอียด"]);
-      }
-      actSheet.appendRow([
-        dateStr,
-        timeStr,
-        String(data.page || "index.html"),
-        String(data.user || "GUEST"),
-        String(data.eventType || "action"),
-        String(data.detail || "")
-      ]);
-      return jsonResponse({ ok: true, type: "activity_log" });
-    }
-
     if (!studentId || !fullName) {
       return jsonResponse({ ok: false, error: "Missing studentId or fullName" });
     }
@@ -131,37 +111,6 @@ function doGet(e) {
         });
       }
 
-      return jsonResponse({
-        ok: true,
-        sheetId: SHEET_ID,
-        total: rows.length,
-        rows: rows.reverse()
-      });
-    }
-
-    if (action === "activity_list") {
-      const ss = SpreadsheetApp.openById(SHEET_ID);
-      const actSheet = ss.getSheetByName("Activity_Logs");
-      if (!actSheet) {
-        return jsonResponse({ ok: true, total: 0, rows: [] });
-      }
-      const values = actSheet.getDataRange().getValues();
-      const tz = Session.getScriptTimeZone() || "Asia/Bangkok";
-      const rows = [];
-      for (let i = 1; i < values.length; i++) {
-        const r = values[i];
-        if (!r[4] && !r[5]) continue;
-        const dateVal = r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd") : String(r[0] || "");
-        const timeVal = r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "HH:mm:ss") : String(r[1] || "");
-        rows.push({
-          date: dateVal,
-          time: timeVal,
-          page: String(r[2] || ""),
-          user: String(r[3] || ""),
-          eventType: String(r[4] || ""),
-          detail: String(r[5] || "")
-        });
-      }
       return jsonResponse({
         ok: true,
         sheetId: SHEET_ID,

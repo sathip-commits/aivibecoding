@@ -29,7 +29,6 @@ projecsaree/
 ├── admin.html               # หน้า Admin Dashboard รายงานผลการลงทะเบียน/คะแนนสอบ
 ├── style.css                # สไตล์หลัก, Dark/Light Mode และ 10 Templates
 ├── script.js                # ระบบโต้ตอบ, i18n (TH/EN), Chatbot, Quiz 10 ข้อ, Check-In
-├── activity-logger.js       # ระบบเก็บ Activity Logfile ทุกกิจกรรมและการเลือกบนเว็บไซต์ทุกหน้า
 ├── attendance.js            # ระบบสร้างรายชื่อสมมติ 225 ห้อง, ติ๊กเช็คชื่อ, ส่งออก CSV & Sheet
 ├── admin.js                 # ระบบดึงข้อมูลสดจาก Google Sheet, กราฟรายวัน, ส่งออก CSV
 ├── google-apps-script.gs    # โค้ด Google Apps Script สำหรับรับ-ส่งข้อมูลกับ Google Sheet
@@ -94,11 +93,6 @@ projecsaree/
 - **ระบบแจ้งเตือนครูที่ปรึกษาอัตโนมัติ:** หากมีนักเรียนไม่มาเรียนแม้แต่ 1 คน (`absent >= 1`) แถบแจ้งเตือนจะสร้างข้อความพร้อมรายชื่อนักเรียนที่ขาดทั้งหมด และส่งถึงครูที่ปรึกษาได้ทันทีผ่าน **ปุ่มส่งแจ้งเตือนอัตโนมัติ (เข้า Google Sheet + Log)**, **LINE**, **อีเมล (`mailto:`)** หรือ **คัดลอกข้อความ**
 - บันทึกสถานะแยกตามวันที่และห้องอัตโนมัติใน `localStorage`, ส่งสรุปเข้า **Google Sheet** และส่งออกเป็นไฟล์ **CSV** เฉพาะห้องได้
 
-### 3.7 ระบบเก็บ Activity Logfile ทุกกิจกรรมบนเว็บไซต์ (`activity-logger.js`)
-- บันทึกทุกกิจกรรมและการเลือกอัตโนมัติในทุกหน้าเว็บ (`index.html`, `attendance.html`, `admin.html`) เช่น การเปิดหน้าเว็บ, คลิกเมนู, เปลี่ยน Template/ธีม/ภาษา/ขนาดตัวอักษร, ติ๊กเช็กชื่อ, เลือกคำตอบแบบทดสอบ, คัดลอก Prompt, เปิด QR Code และคุยกับ Chatbot
-- เก็บข้อมูลทั้งในเบราว์เซอร์ (`localStorage` สูงสุด 500 รายการล่าสุด) และส่งเข้าแท็บ **`Activity_Logs`** ใน Google Sheet อัตโนมัติ
-- ดู ค้นหา กรองตามประเภทกิจกรรม และ **ดาวน์โหลดเป็นไฟล์ `.log` หรือ `.csv`** ได้ทันทีในหน้า **Admin (`admin.html`)**
-
 ---
 
 ## 4. วิธีอัปเดต Google Apps Script (เมื่อมีการแก้ไข `google-apps-script.gs`)
@@ -133,4 +127,4 @@ projecsaree/
 | 2026-12-13 | `1c92740` | เพิ่มระบบเก็บข้อมูลบทสนทนาของ Chatbot (`localStorage` + ส่งบันทึกคำถาม-คำตอบเข้า Google Sheet อัตโนมัติ + ปุ่มส่งออก CSV) และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `1739bff` | อัปเกรดระบบเก็บข้อมูล Chatbot ให้บันทึก **คำถามและคำตอบฉบับเต็มแยกคอลัมน์** ลงชีต `Chatbot_Logs` ใน Google Sheet, แสดงตารางรายงาน Q&A ใน `admin.html`, ส่งออก CSV แยกคอลัมน์ Q&A และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `caed4e6` | สำเนาโปรเจกต์ทั้งหมดไปสร้าง GitHub Repository ใหม่ (`sathip-commits/aivibecoding-v2`) พร้อมเปิดใช้งาน GitHub Pages และอัปเดต `MANUAL.md` |
-| 2026-12-13 | ล่าสุด | เพิ่มระบบเก็บ **Activity Logfile (`activity-logger.js`)** บันทึกทุกกิจกรรมและการเลือกบนเว็บทุกหน้า เชื่อมแท็บ `Activity_Logs` ใน Google Sheet, แสดงตารางและดาวน์โหลด `.log`/`.csv` ใน `admin.html` และอัปเดต `MANUAL.md` |
+| 2026-12-13 | ล่าสุด | ยกเลิกและลบระบบเก็บ Activity Logfile ทุกกิจกรรมบนเว็บไซต์ออกทั้งหมด (ยังคงระบบเช็กชื่อ, แบบทดสอบ 10 ข้อ และ Chatbot Q&A ไว้ครบ) |
