@@ -43,6 +43,14 @@ const TRANSLATIONS = {
     "template.terminalDesc": "สาย Dev คมชัด โทนเขียวคอนโซล",
     "template.sunsetName": "Sunset Creative",
     "template.sunsetDesc": "ครีเอทีฟ อบอุ่น ส้ม-ชมพู ขอบมน",
+    "template.candyName": "🍬 Candy Pop",
+    "template.candyDesc": "ลูกกวาด ชมพู-ฟ้า-เหลือง ขอบมนสดใส",
+    "template.spaceName": "🚀 Deep Space",
+    "template.spaceDesc": "อวกาศ เนบิวลาม่วง-ดาวทอง พื้นหลังหมู่ดาว",
+    "template.pixelName": "👾 Retro Pixel",
+    "template.pixelDesc": "พิกเซลอาร์เคด 8-Bit ขอบเหลี่ยม เงาแข็ง",
+    "template.forestName": "🌲 Adventure Forest",
+    "template.forestDesc": "ป่าผจญภัย เขียวมรกต-ทองกองไฟ",
     "template.toastPrefix": "เปลี่ยน Template เป็น",
     "hero.badge": "ภาคการศึกษาที่ 1 / 2569 • รหัสวิชา CS-204",
     "hero.title": 'เปลี่ยนไอเดียให้เป็นซอฟต์แวร์ด้วย <span class="gradient-text">AI Vibe Coding</span>',
@@ -345,6 +353,14 @@ const TRANSLATIONS = {
     "template.terminalDesc": "Crisp developer console green",
     "template.sunsetName": "Sunset Creative",
     "template.sunsetDesc": "Warm orange-rose rounded cards",
+    "template.candyName": "🍬 Candy Pop",
+    "template.candyDesc": "Sweet bubblegum pink, sky & lemon",
+    "template.spaceName": "🚀 Deep Space",
+    "template.spaceDesc": "Cosmic nebula purple, gold & starfield",
+    "template.pixelName": "👾 Retro Pixel",
+    "template.pixelDesc": "8-Bit arcade edges & hard pixel shadows",
+    "template.forestName": "🌲 Adventure Forest",
+    "template.forestDesc": "Emerald moss & campfire amber gold",
     "template.toastPrefix": "Switched template to",
     "hero.badge": "Semester 1 / 2026 • Course Code CS-204",
     "hero.title": 'Turn Ideas into Real Software with <span class="gradient-text">AI Vibe Coding</span>',
@@ -636,7 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* 0.15 Website Template Picker */
-const VALID_TEMPLATES = ["cyber", "ocean", "sakura", "academic", "terminal", "sunset"];
+const VALID_TEMPLATES = ["cyber", "ocean", "sakura", "academic", "terminal", "sunset", "candy", "space", "pixel", "forest"];
 let currentTemplate = "cyber";
 
 function initTemplatePicker() {
@@ -1122,7 +1138,7 @@ const COURSE_KB = {
     instructor:
       "ข้อมูลผู้สอนและตารางเรียน:\n• ผู้สอน: อาจารย์ผู้สอนรายวิชา AI Vibe Code (สาขาวิชาวิทยาการคอมพิวเตอร์และเทคโนโลยีดิจิทัล)\n• เวลาเรียน: วันอังคาร 09:00 – 12:00 น. (ห้อง Lab 302)\n• Office Hours: วันพฤหัสบดี 13:00 – 16:00 น.\n• อีเมลติดต่อ: instructor@university.ac.th",
     siteFeatures:
-      "ฟีเจอร์บนเว็บไซต์นี้:\n• เลือก Template ได้ 4 แบบ (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• ปรับขนาดตัวอักษรได้ 85%–125% (ปุ่ม A- / A / A+)\n• สลับภาษา ไทย / English (ปุ่ม 🌐)\n• สลับโหมดกลางวัน / กลางคืน (ปุ่ม ☀️ / 🌙)\n• มี QR Code สำหรับสแกนเข้าเว็บและขยายเต็มจอในส่วนติดต่อผู้สอน",
+      "ฟีเจอร์บนเว็บไซต์นี้:\n• เลือก Template ได้ 10 แบบ (Cyber Aurora, Royal Ocean, Sakura Lavender, Academic Classic, Matrix Terminal, Sunset Creative, Candy Pop ลูกกวาด, Deep Space อวกาศ, Retro Pixel พิกเซล, Adventure Forest ป่าผจญภัย)\n• ปรับขนาดตัวอักษรได้ 85%–125% (ปุ่ม A- / A / A+)\n• สลับภาษา ไทย / English (ปุ่ม 🌐)\n• สลับโหมดกลางวัน / กลางคืน (ปุ่ม ☀️ / 🌙)\n• มี QR Code สำหรับสแกนเข้าเว็บและขยายเต็มจอในส่วนติดต่อผู้สอน",
     showcase:
       "ไอเดียและตัวอย่างโปรเจกต์นักศึกษาในเว็บไซต์นี้มี 4 ตัวอย่าง:\n1. Flashcard & Smart Quiz Helper (การเรียน)\n2. Campus Event & Club Hub (ชีวิตมหาลัย)\n3. Pomodoro Focus & Task Board (Productivity)\n4. Student Budget & Expense Tracker (Productivity)\nสามารถกดคัดลอก Starter Prompt ได้ในเมนู \"โปรเจกต์\" ครับ",
     faq:
@@ -1156,7 +1172,7 @@ const COURSE_KB = {
     instructor:
       "Instructor & Schedule:\n• Instructor: AI Vibe Code Lecturer (Department of Computer Science & Digital Technology)\n• Class Schedule: Tuesdays 09:00 – 12:00 (Lab Room 302)\n• Office Hours: Thursdays 13:00 – 16:00\n• Email: instructor@university.ac.th",
     siteFeatures:
-      "Features on this website:\n• 4 Website Templates (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• Font Size Control from 85% to 125% (A- / A / A+)\n• Thai / English language switcher (🌐)\n• Day / Night theme toggle (☀️ / 🌙)\n• Scannable Website QR Code with fullscreen modal in the Instructor section",
+      "Features on this website:\n• 10 Website Templates (Cyber Aurora, Royal Ocean, Sakura Lavender, Academic Classic, Matrix Terminal, Sunset Creative, Candy Pop, Deep Space, Retro Pixel, Adventure Forest)\n• Font Size Control from 85% to 125% (A- / A / A+)\n• Thai / English language switcher (🌐)\n• Day / Night theme toggle (☀️ / 🌙)\n• Scannable Website QR Code with fullscreen modal in the Instructor section",
     showcase:
       "Student Project Showcase includes 4 starter ideas:\n1. Flashcard & Smart Quiz Helper (Study)\n2. Campus Event & Club Hub (Campus Life)\n3. Pomodoro Focus & Task Board (Productivity)\n4. Student Budget & Expense Tracker (Productivity)\nCheck the Projects menu to filter and copy Starter Prompts!",
     faq:

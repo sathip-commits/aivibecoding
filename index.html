@@ -24,7 +24,7 @@
         document.documentElement.style.fontSize = savedFontSize + "%";
       }
       var savedTemplate = localStorage.getItem("ai-vibe-template");
-      if (["cyber", "academic", "terminal", "sunset", "ocean", "sakura"].indexOf(savedTemplate) !== -1) {
+      if (["cyber", "academic", "terminal", "sunset", "ocean", "sakura", "candy", "space", "pixel", "forest"].indexOf(savedTemplate) !== -1) {
         document.documentElement.setAttribute("data-template", savedTemplate);
       }
     })();
@@ -109,6 +109,34 @@
               <span class="template-option-text">
                 <strong data-i18n="template.sunsetName">Sunset Creative</strong>
                 <small data-i18n="template.sunsetDesc">ครีเอทีฟ อบอุ่น ส้ม-ชมพู ขอบมน</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="candy">
+              <span class="swatch-pair"><i style="background:#ff5da2"></i><i style="background:#ffd166"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.candyName">🍬 Candy Pop</strong>
+                <small data-i18n="template.candyDesc">ลูกกวาด ชมพู-ฟ้า-เหลือง ขอบมนสดใส</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="space">
+              <span class="swatch-pair"><i style="background:#9333ea"></i><i style="background:#facc15"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.spaceName">🚀 Deep Space</strong>
+                <small data-i18n="template.spaceDesc">อวกาศ เนบิวลาม่วง-ดาวทอง พื้นหลังหมู่ดาว</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="pixel">
+              <span class="swatch-pair"><i style="background:#00f5d4"></i><i style="background:#ff007f"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.pixelName">👾 Retro Pixel</strong>
+                <small data-i18n="template.pixelDesc">พิกเซลอาร์เคด 8-Bit ขอบเหลี่ยม เงาแข็ง</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="forest">
+              <span class="swatch-pair"><i style="background:#22c55e"></i><i style="background:#f59e0b"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.forestName">🌲 Adventure Forest</strong>
+                <small data-i18n="template.forestDesc">ป่าผจญภัย เขียวมรกต-ทองกองไฟ</small>
               </span>
             </button>
           </div>
