@@ -158,6 +158,28 @@
             </table>
           </div>
         </div>
+
+        <!-- Chatbot Q&A History Report -->
+        <div class="glass-card admin-table-card">
+          <div class="output-header">
+            <span class="output-title">💬 รายงานคำถามและคำตอบจาก Chatbot (เก็บครบทั้ง Q &amp; A)</span>
+            <button type="button" class="copy-mini" id="exportChatQaCsvBtn">⬇ ส่งออก CSV (Chatbot Q&amp;A)</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="checkin-table admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>วันที่ / เวลา</th>
+                  <th>ผู้ถาม</th>
+                  <th>คำถาม (Question)</th>
+                  <th>คำตอบของ Chatbot (Answer)</th>
+                </tr>
+              </thead>
+              <tbody id="adminChatQaBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </div>
   </main>

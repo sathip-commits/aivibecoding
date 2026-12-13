@@ -1299,6 +1299,7 @@ const COURSE_KB = {
 };
 
 const CHAT_HISTORY_STORAGE_KEY = "ai-vibe-chat-history";
+const CHAT_QA_STORAGE_KEY = "ai-vibe-chat-qa-log";
 
 function initCourseChatbot() {
   const widget = document.getElementById("chatbotWidget");
@@ -1331,6 +1332,7 @@ function initCourseChatbot() {
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       localStorage.removeItem(CHAT_HISTORY_STORAGE_KEY);
+      localStorage.removeItem(CHAT_QA_STORAGE_KEY);
       resetChatMessages();
     });
   }
@@ -1388,17 +1390,42 @@ function resetChatMessages() {
   appendChatMessage(t("chat.welcome"), "bot", true);
 }
 
+function saveChatQaPair(question, answer) {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const studentId = (localStorage.getItem(LAST_STUDENT_ID_KEY) || "GUEST-CHAT").trim();
+  const fullName = (localStorage.getItem(LAST_FULL_NAME_KEY) || "Chatbot Visitor").trim();
+
+  let pairs = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHAT_QA_STORAGE_KEY) || "[]");
+    if (Array.isArray(parsed)) pairs = parsed;
+  } catch (_) {
+    pairs = [];
+  }
+  pairs.unshift({ date, time, studentId, fullName, question, answer });
+  localStorage.setItem(CHAT_QA_STORAGE_KEY, JSON.stringify(pairs.slice(0, 100)));
+}
+
 function exportChatHistoryCsv() {
-  const history = loadChatHistory();
-  if (!history.length) {
+  let pairs = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHAT_QA_STORAGE_KEY) || "[]");
+    if (Array.isArray(parsed)) pairs = parsed;
+  } catch (_) {
+    pairs = [];
+  }
+
+  if (!pairs.length) {
     showToast(t("chat.emptyExportToast"));
     return;
   }
-  const header = ["วันที่", "เวลา", "ผู้ส่ง", "ข้อความ"];
+  const header = ["วันที่", "เวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คำถาม", "คำตอบ"];
   const lines = [header.join(",")];
-  history.forEach((item) => {
-    const role = item.sender === "user" ? "User" : "Bot";
-    const cols = [item.date, item.time, role, item.text].map(
+  pairs.forEach((item) => {
+    const cols = [item.date, item.time, item.studentId, item.fullName, item.question, item.answer].map(
       (v) => `"${String(v ?? "").replace(/"/g, '""')}"`
     );
     lines.push(cols.join(","));
@@ -1407,7 +1434,7 @@ function exportChatHistoryCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "ai-vibe-code-chatbot-log.csv";
+  a.download = "ai-vibe-code-chatbot-qa-log.csv";
   a.click();
   URL.revokeObjectURL(url);
   showToast(t("chat.exportedToast"));
@@ -1422,8 +1449,6 @@ function logChatbotToGoogleSheet(userQuestion, botReply) {
   const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   const studentId = (localStorage.getItem(LAST_STUDENT_ID_KEY) || "GUEST-CHAT").trim();
   const fullName = (localStorage.getItem(LAST_FULL_NAME_KEY) || "Chatbot Visitor").trim();
-  const cleanQ = String(userQuestion).replace(/\s+/g, " ").slice(0, 120);
-  const cleanA = String(botReply).replace(/\s+/g, " ").slice(0, 140);
 
   fetch(gasUrl, {
     method: "POST",
@@ -1436,7 +1461,9 @@ function logChatbotToGoogleSheet(userQuestion, botReply) {
       time,
       studentId,
       fullName,
-      source: `Chatbot Q: ${cleanQ} | A: ${cleanA}`
+      question: String(userQuestion),
+      answer: String(botReply),
+      source: `Chatbot Q: ${String(userQuestion)} | A: ${String(botReply)}`
     })
   }).catch(() => {});
 }
@@ -1485,6 +1512,7 @@ function handleUserChatMessage(userText) {
   setTimeout(() => {
     appendChatMessage(reply, "bot");
     saveChatEntry("bot", reply);
+    saveChatQaPair(userText, reply);
     logChatbotToGoogleSheet(userText, reply);
   }, 180);
 }

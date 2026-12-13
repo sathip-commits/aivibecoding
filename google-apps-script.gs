@@ -33,6 +33,29 @@ function doPost(e) {
     const fullName = String(data.fullName || "").trim();
     const source = data.source || "AI Vibe Code Website";
 
+    // กรณีบันทึกคำถามและคำตอบจาก Chatbot -> เก็บแยกชีต "Chatbot_Logs" ครบทั้งคำถามและคำตอบ
+    if (data.action === "chatbot_log") {
+      let chatSheet = ss.getSheetByName("Chatbot_Logs");
+      if (!chatSheet) {
+        chatSheet = ss.insertSheet("Chatbot_Logs");
+      }
+      if (chatSheet.getLastRow() === 0) {
+        chatSheet.appendRow(["วันที่", "เวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คำถาม", "คำตอบ"]);
+      }
+      const question = String(data.question || "").trim();
+      const answer = String(data.answer || "").trim();
+      chatSheet.appendRow([dateStr, timeStr, studentId || "GUEST-CHAT", fullName || "Chatbot Visitor", question, answer]);
+
+      return jsonResponse({
+        ok: true,
+        type: "chatbot_log",
+        date: dateStr,
+        time: timeStr,
+        question: question,
+        answer: answer
+      });
+    }
+
     if (!studentId || !fullName) {
       return jsonResponse({ ok: false, error: "Missing studentId or fullName" });
     }
@@ -88,6 +111,37 @@ function doGet(e) {
         });
       }
 
+      return jsonResponse({
+        ok: true,
+        sheetId: SHEET_ID,
+        total: rows.length,
+        rows: rows.reverse()
+      });
+    }
+
+    if (action === "chatbot_list") {
+      const ss = SpreadsheetApp.openById(SHEET_ID);
+      const chatSheet = ss.getSheetByName("Chatbot_Logs");
+      if (!chatSheet) {
+        return jsonResponse({ ok: true, total: 0, rows: [] });
+      }
+      const values = chatSheet.getDataRange().getValues();
+      const tz = Session.getScriptTimeZone() || "Asia/Bangkok";
+      const rows = [];
+      for (let i = 1; i < values.length; i++) {
+        const r = values[i];
+        if (!r[4] && !r[5]) continue;
+        const dateVal = r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd") : String(r[0] || "");
+        const timeVal = r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "HH:mm:ss") : String(r[1] || "");
+        rows.push({
+          date: dateVal,
+          time: timeVal,
+          studentId: String(r[2] || ""),
+          fullName: String(r[3] || ""),
+          question: String(r[4] || ""),
+          answer: String(r[5] || "")
+        });
+      }
       return jsonResponse({
         ok: true,
         sheetId: SHEET_ID,

@@ -10,6 +10,7 @@ const ADMIN_SESSION_KEY = "ai-vibe-admin-auth";
 
 let allRecords = [];
 let filteredRecords = [];
+let chatQaRecords = [];
 
 document.addEventListener("DOMContentLoaded", () => {
   initAdminAuth();
@@ -29,6 +30,7 @@ function initAdminAuth() {
     dashSection.style.display = "block";
     logoutBtn.style.display = "inline-flex";
     fetchRegistrationReport();
+    fetchChatbotQaReport();
   }
 
   function showLogin() {
@@ -69,8 +71,13 @@ function initAdminControls() {
   const searchInput = document.getElementById("adminSearchInput");
   const dateFilter = document.getElementById("adminDateFilter");
 
-  if (refreshBtn) refreshBtn.addEventListener("click", fetchRegistrationReport);
+  if (refreshBtn) refreshBtn.addEventListener("click", () => {
+    fetchRegistrationReport();
+    fetchChatbotQaReport();
+  });
   if (exportBtn) exportBtn.addEventListener("click", exportFilteredCsv);
+  const exportChatBtn = document.getElementById("exportChatQaCsvBtn");
+  if (exportChatBtn) exportChatBtn.addEventListener("click", exportChatQaCsv);
   if (printBtn) printBtn.addEventListener("click", () => window.print());
   if (searchInput) searchInput.addEventListener("input", applyFiltersAndRender);
   if (dateFilter) dateFilter.addEventListener("change", applyFiltersAndRender);
@@ -314,4 +321,79 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+async function fetchChatbotQaReport() {
+  const gasUrl = getGasUrl();
+  if (gasUrl) {
+    try {
+      const sep = gasUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${gasUrl}${sep}action=chatbot_list`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.rows)) {
+          chatQaRecords = json.rows;
+          renderChatbotQaTable();
+          return;
+        }
+      }
+    } catch (_) {
+      // fallback to localStorage
+    }
+  }
+
+  try {
+    const localQa = JSON.parse(localStorage.getItem("ai-vibe-chat-qa-log") || "[]");
+    chatQaRecords = Array.isArray(localQa) ? localQa : [];
+  } catch (_) {
+    chatQaRecords = [];
+  }
+  renderChatbotQaTable();
+}
+
+function renderChatbotQaTable() {
+  const tbody = document.getElementById("adminChatQaBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  if (!chatQaRecords.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:1.25rem;">ยังไม่มีบันทึกคำถาม-คำตอบจาก Chatbot</td></tr>';
+    return;
+  }
+
+  chatQaRecords.forEach((item, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${escapeHtml(item.date)} ${escapeHtml(item.time)}</td>
+      <td style="font-family:'Prompt',sans-serif;">${escapeHtml(item.fullName || item.studentId || "-")}</td>
+      <td style="font-family:'Prompt',sans-serif;white-space:pre-line;">${escapeHtml(item.question)}</td>
+      <td style="font-family:'Prompt',sans-serif;white-space:pre-line;">${escapeHtml(item.answer)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function exportChatQaCsv() {
+  if (!chatQaRecords.length) {
+    showToast("ยังไม่มีข้อมูลคำถาม-คำตอบ Chatbot สำหรับส่งออก");
+    return;
+  }
+  const header = ["ลำดับ", "วันที่", "เวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คำถาม", "คำตอบ"];
+  const lines = [header.join(",")];
+  chatQaRecords.forEach((r, idx) => {
+    const cols = [idx + 1, r.date, r.time, r.studentId, r.fullName, r.question, r.answer].map(
+      (v) => `"${String(v ?? "").replace(/"/g, '""')}"`
+    );
+    lines.push(cols.join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ai-vibe-code-chatbot-qa-${getTodayStr()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("ส่งออก CSV คำถาม-คำตอบ Chatbot เรียบร้อยแล้ว!");
 }
