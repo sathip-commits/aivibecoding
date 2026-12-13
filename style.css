@@ -1445,6 +1445,154 @@ a {
   border: 1px solid var(--border-subtle);
 }
 
+/* QR Code Share Panel */
+.instructor-info {
+  flex: 1;
+}
+
+.instructor-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  min-width: 205px;
+}
+
+.qr-box {
+  width: 138px;
+  height: 138px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--border-subtle);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.qr-box:hover {
+  transform: scale(1.04);
+  border-color: var(--accent-cyan);
+}
+
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-title {
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+
+.qr-url {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+/* QR Lightbox Modal */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  place-items: center;
+  padding: 1.5rem;
+  z-index: 250;
+}
+
+.qr-modal.open {
+  display: grid;
+  animation: chatPopIn 0.2s ease;
+}
+
+.qr-modal-card {
+  position: relative;
+  width: min(380px, 100%);
+  padding: 2rem 1.75rem;
+  text-align: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glow), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.qr-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.qr-modal-close:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.qr-modal-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.qr-modal-image-wrap {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 1rem;
+  padding: 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.qr-modal-image-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-modal-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+  margin-bottom: 1.15rem;
+  word-break: break-all;
+}
+
+.qr-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-subtle);
@@ -1829,6 +1977,10 @@ a {
     flex-direction: column;
     align-items: flex-start;
     padding: 1.6rem;
+  }
+
+  .instructor-qr {
+    width: 100%;
   }
 
   .hero-stats {

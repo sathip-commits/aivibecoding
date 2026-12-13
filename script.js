@@ -187,6 +187,12 @@ const TRANSLATIONS = {
     "instructor.c1": "🕒 เวลาเรียน: อังคาร 09:00 – 12:00 น. (ห้อง Lab 302)",
     "instructor.c2": "💬 Office Hours: พฤหัสบดี 13:00 – 16:00 น.",
     "instructor.c3": "✉️ อีเมล: instructor@university.ac.th",
+    "qr.title": "สแกนเข้าสู่เว็บไซต์",
+    "qr.enlarge": "ขยายเต็มจอ",
+    "qr.copyUrl": "คัดลอกลิงก์",
+    "qr.download": "ดาวน์โหลด QR",
+    "qr.modalTitle": "สแกน QR Code เพื่อเข้าสู่เว็บไซต์รายวิชา",
+    "qr.copiedToast": "คัดลอกลิงก์เว็บไซต์เรียบร้อยแล้ว!",
     "footer.copy": "เอกสารประกอบการสอนและแผนการเรียนรู้รายวิชาการพัฒนาซอฟต์แวร์ร่วมกับ AI",
     "footer.backToTop": "กลับขึ้นด้านบน ↑",
     "visual.heroCaption": "ทำงานร่วมกับ AI Assistant เพื่อเปลี่ยนไอเดียให้เป็นหน้าเว็บจริง",
@@ -435,6 +441,12 @@ const TRANSLATIONS = {
     "instructor.c1": "🕒 Schedule: Tuesdays 09:00 – 12:00 (Lab Room 302)",
     "instructor.c2": "💬 Office Hours: Thursdays 13:00 – 16:00",
     "instructor.c3": "✉️ Email: instructor@university.ac.th",
+    "qr.title": "Scan to Open Website",
+    "qr.enlarge": "Enlarge",
+    "qr.copyUrl": "Copy URL",
+    "qr.download": "Download QR",
+    "qr.modalTitle": "Scan QR Code to Visit Course Website",
+    "qr.copiedToast": "Website URL copied to clipboard!",
     "footer.copy": "Course materials and syllabus for AI-assisted modern web software development.",
     "footer.backToTop": "Back to Top ↑",
     "visual.heroCaption": "Collaborate with an AI assistant to turn ideas into real web interfaces",
@@ -518,6 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTemplateCopyButtons();
   initScrollReveal();
   initCourseChatbot();
+  initQrShare();
   applyLanguage(currentLang);
 });
 
@@ -1166,4 +1179,42 @@ function getWebsiteOnlyReply(rawQuery) {
 
   // Strictly refuse out-of-scope queries
   return t("chat.outOfScope");
+}
+
+/* 8. QR Code Share & Lightbox Modal */
+const WEBSITE_LIVE_URL = "https://sathip-commits.github.io/aivibecoding/";
+
+function initQrShare() {
+  const modal = document.getElementById("qrModal");
+  const expandBox = document.getElementById("qrExpandBox");
+  const openBtn = document.getElementById("qrOpenModalBtn");
+  const closeBtn = document.getElementById("qrModalClose");
+  const copyBtn = document.getElementById("qrCopyUrlBtn");
+  const modalCopyBtn = document.getElementById("qrModalCopyBtn");
+
+  function setModalOpen(isOpen) {
+    if (!modal) return;
+    modal.classList.toggle("open", isOpen);
+    modal.setAttribute("aria-hidden", String(!isOpen));
+  }
+
+  if (expandBox) expandBox.addEventListener("click", () => setModalOpen(true));
+  if (openBtn) openBtn.addEventListener("click", () => setModalOpen(true));
+  if (closeBtn) closeBtn.addEventListener("click", () => setModalOpen(false));
+
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) setModalOpen(false);
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+      setModalOpen(false);
+    }
+  });
+
+  const handleCopyUrl = () => copyToClipboard(WEBSITE_LIVE_URL, t("qr.copiedToast"));
+  if (copyBtn) copyBtn.addEventListener("click", handleCopyUrl);
+  if (modalCopyBtn) modalCopyBtn.addEventListener("click", handleCopyUrl);
 }

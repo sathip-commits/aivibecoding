@@ -684,6 +684,18 @@
               <span class="contact-chip" data-i18n="instructor.c3">✉️ อีเมล: instructor@university.ac.th</span>
             </div>
           </div>
+
+          <div class="instructor-qr">
+            <button type="button" class="qr-box" id="qrExpandBox" aria-label="ขยาย QR Code เต็มจอ" title="คลิกเพื่อขยาย QR Code">
+              <img src="images/website-qr.png" alt="QR Code สำหรับสแกนเข้าสู่เว็บไซต์รายวิชา AI Vibe Code" loading="lazy" />
+            </button>
+            <strong class="qr-title" data-i18n="qr.title">สแกนเข้าสู่เว็บไซต์</strong>
+            <span class="qr-url">sathip-commits.github.io/aivibecoding</span>
+            <div class="qr-actions">
+              <button type="button" class="copy-mini" id="qrOpenModalBtn" data-i18n="qr.enlarge">ขยายเต็มจอ</button>
+              <button type="button" class="copy-mini" id="qrCopyUrlBtn" data-i18n="qr.copyUrl">คัดลอกลิงก์</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -748,6 +760,23 @@
       <span class="chatbot-fab-icon" aria-hidden="true">💬</span>
       <span class="chatbot-fab-text" data-i18n="chat.fab">ถามข้อมูลวิชา</span>
     </button>
+  </div>
+
+  <!-- QR Code Lightbox Modal -->
+  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" aria-hidden="true">
+    <div class="qr-modal-card glass-card">
+      <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="ปิดหน้าต่าง QR Code">×</button>
+      <span class="section-eyebrow">SCAN TO VISIT</span>
+      <h3 id="qrModalTitle" data-i18n="qr.modalTitle">สแกน QR Code เพื่อเข้าสู่เว็บไซต์รายวิชา</h3>
+      <div class="qr-modal-image-wrap">
+        <img src="images/website-qr.png" alt="QR Code สำหรับสแกนเข้าสู่เว็บไซต์ AI Vibe Code" />
+      </div>
+      <p class="qr-modal-link">https://sathip-commits.github.io/aivibecoding/</p>
+      <div class="qr-modal-actions">
+        <a href="images/website-qr.png" download="ai-vibe-code-qr.png" class="btn btn-sm btn-primary" data-i18n="qr.download">ดาวน์โหลด QR</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="qrModalCopyBtn" data-i18n="qr.copyUrl">คัดลอกลิงก์</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notification -->
