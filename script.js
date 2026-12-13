@@ -318,6 +318,8 @@ const TRANSLATIONS = {
     "chat.outOfScope": "ขออภัยครับ ผมสามารถตอบได้เฉพาะข้อมูลที่มีอยู่ในเว็บไซต์รายวิชา AI Vibe Code (CS-204) เท่านั้น\n\nลองถามเกี่ยวกับหัวข้อเหล่านี้ได้ครับ:\n• รหัสวิชา หน่วยกิต และวิชาบังคับก่อน\n• เนื้อหาบทเรียน (บทที่ 1–8)\n• เกณฑ์คะแนนและข้อตกลงการใช้ AI\n• เครื่องมือที่ใช้ในรายวิชา / Prompt Lab\n• เวลาเรียน ห้องเรียน และช่องทางติดต่อผู้สอน",
     "chat.greeting": "สวัสดีครับ! ยินดีช่วยตอบข้อมูลรายวิชา AI Vibe Code (CS-204) ครับ ต้องการทราบเรื่องใดในเว็บไซต์นี้ถามมาได้เลยครับ",
     "chat.thanks": "ยินดีครับ! หากมีคำถามเพิ่มเติมเกี่ยวกับรายวิชา AI Vibe Code (CS-204) สอบถามได้ตลอดครับ",
+    "chat.exportedToast": "ส่งออกประวัติการสนทนา Chatbot เรียบร้อยแล้ว!",
+    "chat.emptyExportToast": "ยังไม่มีประวัติการสนทนาสำหรับส่งออก",
     "chat.quickReplies": [
       "รหัสวิชาและหน่วยกิต",
       "เรียนทั้งหมดกี่บท?",
@@ -683,6 +685,8 @@ const TRANSLATIONS = {
     "chat.outOfScope": "Sorry, I can only answer questions based on the information available on this AI Vibe Code (CS-204) website.\n\nTry asking about:\n• Course code, credits & prerequisites\n• Syllabus & Modules 1–8\n• Grading criteria & AI usage policy\n• Course tools & Prompt Lab\n• Class schedule, room & instructor contact",
     "chat.greeting": "Hello! I'm here to help with information from the AI Vibe Code (CS-204) course website. What would you like to know?",
     "chat.thanks": "You're welcome! Feel free to ask if you have more questions about AI Vibe Code (CS-204).",
+    "chat.exportedToast": "Chatbot conversation history exported!",
+    "chat.emptyExportToast": "No chat history to export yet",
     "chat.quickReplies": [
       "Course code & credits",
       "How many modules?",
@@ -1294,11 +1298,14 @@ const COURSE_KB = {
   }
 };
 
+const CHAT_HISTORY_STORAGE_KEY = "ai-vibe-chat-history";
+
 function initCourseChatbot() {
   const widget = document.getElementById("chatbotWidget");
   const toggleBtn = document.getElementById("chatbotToggle");
   const closeBtn = document.getElementById("chatCloseBtn");
   const resetBtn = document.getElementById("chatResetBtn");
+  const exportBtn = document.getElementById("chatExportBtn");
   const panel = document.getElementById("chatbotPanel");
   const form = document.getElementById("chatForm");
   const input = document.getElementById("chatInput");
@@ -1322,7 +1329,14 @@ function initCourseChatbot() {
   }
 
   if (resetBtn) {
-    resetBtn.addEventListener("click", () => resetChatMessages());
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem(CHAT_HISTORY_STORAGE_KEY);
+      resetChatMessages();
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", exportChatHistoryCsv);
   }
 
   form.addEventListener("submit", (e) => {
@@ -1333,8 +1347,38 @@ function initCourseChatbot() {
     input.value = "";
   });
 
-  resetChatMessages();
+  restoreOrInitChatMessages();
   renderQuickReplies();
+}
+
+function loadChatHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHAT_HISTORY_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveChatEntry(sender, text) {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const history = loadChatHistory();
+  history.push({ date, time, sender, text });
+  localStorage.setItem(CHAT_HISTORY_STORAGE_KEY, JSON.stringify(history.slice(-100)));
+}
+
+function restoreOrInitChatMessages() {
+  const container = document.getElementById("chatMessages");
+  if (!container) return;
+  container.innerHTML = "";
+  appendChatMessage(t("chat.welcome"), "bot", true);
+  const history = loadChatHistory();
+  history.forEach((entry) => {
+    appendChatMessage(entry.text, entry.sender, false);
+  });
 }
 
 function resetChatMessages() {
@@ -1342,6 +1386,59 @@ function resetChatMessages() {
   if (!container) return;
   container.innerHTML = "";
   appendChatMessage(t("chat.welcome"), "bot", true);
+}
+
+function exportChatHistoryCsv() {
+  const history = loadChatHistory();
+  if (!history.length) {
+    showToast(t("chat.emptyExportToast"));
+    return;
+  }
+  const header = ["วันที่", "เวลา", "ผู้ส่ง", "ข้อความ"];
+  const lines = [header.join(",")];
+  history.forEach((item) => {
+    const role = item.sender === "user" ? "User" : "Bot";
+    const cols = [item.date, item.time, role, item.text].map(
+      (v) => `"${String(v ?? "").replace(/"/g, '""')}"`
+    );
+    lines.push(cols.join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ai-vibe-code-chatbot-log.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(t("chat.exportedToast"));
+}
+
+function logChatbotToGoogleSheet(userQuestion, botReply) {
+  const gasUrl = getGasWebAppUrl();
+  if (!gasUrl) return;
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const studentId = (localStorage.getItem(LAST_STUDENT_ID_KEY) || "GUEST-CHAT").trim();
+  const fullName = (localStorage.getItem(LAST_FULL_NAME_KEY) || "Chatbot Visitor").trim();
+  const cleanQ = String(userQuestion).replace(/\s+/g, " ").slice(0, 120);
+  const cleanA = String(botReply).replace(/\s+/g, " ").slice(0, 140);
+
+  fetch(gasUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "chatbot_log",
+      sheetId: GOOGLE_SHEET_ID,
+      date,
+      time,
+      studentId,
+      fullName,
+      source: `Chatbot Q: ${cleanQ} | A: ${cleanA}`
+    })
+  }).catch(() => {});
 }
 
 function syncChatbotLanguage() {
@@ -1383,9 +1480,12 @@ function appendChatMessage(text, sender, isWelcome = false) {
 
 function handleUserChatMessage(userText) {
   appendChatMessage(userText, "user");
+  saveChatEntry("user", userText);
   const reply = getWebsiteOnlyReply(userText);
   setTimeout(() => {
     appendChatMessage(reply, "bot");
+    saveChatEntry("bot", reply);
+    logChatbotToGoogleSheet(userText, reply);
   }, 180);
 }
 
