@@ -57,6 +57,7 @@
         <a href="#tools" class="nav-link" data-i18n="nav.tools">เครื่องมือ</a>
         <a href="#showcase" class="nav-link" data-i18n="nav.showcase">โปรเจกต์</a>
         <a href="#grading" class="nav-link" data-i18n="nav.grading">เกณฑ์คะแนน</a>
+        <a href="#quiz" class="nav-link" data-i18n="nav.quiz">แบบทดสอบ</a>
         <a href="#checkin" class="nav-link" data-i18n="nav.checkin">เช็กชื่อ</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="#instructor" class="nav-link" data-i18n="nav.instructor">ผู้สอน</a>
@@ -803,6 +804,84 @@
               <li><strong>ห้ามคัดลอกผลงานเพื่อน</strong> หรือส่งโค้ดที่ไม่ได้ทดสอบการใช้งานจริง</li>
               <li>เกณฑ์ผ่านรายวิชา: คะแนนรวมไม่ต่ำกว่า <strong>50%</strong> และส่งโปรเจกต์จบครบถ้วน</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 10-Question Quiz & Scoring System -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">INTERACTIVE QUIZ • 10 QUESTIONS</span>
+          <h2 class="section-title" data-i18n="quiz.title">แบบทดสอบวัดความเข้าใจ (10 ข้อ)</h2>
+          <p class="section-desc" data-i18n="quiz.desc">
+            ทดสอบความรู้รายวิชา AI Vibe Code ครบทั้ง 8 บทเรียน พร้อมตรวจคะแนนทันที เฉลยละเอียด และบันทึกผลคะแนนเข้า Google Sheet
+          </p>
+        </div>
+
+        <div class="glass-card quiz-card reveal" id="quizCard">
+          <!-- Student Info Row -->
+          <div class="quiz-student-bar">
+            <div class="quiz-student-field">
+              <label for="quizStudentId" data-i18n="checkin.studentIdLabel">รหัสนักศึกษา</label>
+              <input type="text" id="quizStudentId" class="form-input" placeholder="เช่น 6712345678" data-i18n-placeholder="checkin.studentIdPlaceholder" />
+            </div>
+            <div class="quiz-student-field">
+              <label for="quizFullName" data-i18n="checkin.fullNameLabel">ชื่อ-นามสกุล</label>
+              <input type="text" id="quizFullName" class="form-input" placeholder="เช่น สมชาย ใจดี" data-i18n-placeholder="checkin.fullNamePlaceholder" />
+            </div>
+            <div class="quiz-best-badge">
+              <span data-i18n="quiz.bestScoreLabel">คะแนนสูงสุดของคุณ</span>
+              <strong id="quizBestScore">- / 10</strong>
+            </div>
+          </div>
+
+          <!-- Active Quiz View -->
+          <div id="quizPlayArea">
+            <div class="quiz-progress-head">
+              <span id="quizCounterText">ข้อที่ 1 / 10</span>
+              <span id="quizAnsweredText">ตอบแล้ว 0 / 10 ข้อ</span>
+            </div>
+            <div class="progress-track" style="margin-bottom: 1rem;">
+              <div class="progress-fill" id="quizProgressFill" style="width: 10%"></div>
+            </div>
+
+            <div class="quiz-dots" id="quizDots" aria-label="เลือกข้อคำถาม"></div>
+
+            <div class="quiz-question-box">
+              <h3 class="quiz-question-title" id="quizQuestionText"></h3>
+              <div class="quiz-options" id="quizOptions"></div>
+            </div>
+
+            <div class="quiz-nav-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="quizPrevBtn" data-i18n="quiz.prev">← ข้อก่อนหน้า</button>
+              <div class="quiz-nav-right">
+                <button type="button" class="btn btn-ghost btn-sm" id="quizNextBtn" data-i18n="quiz.next">ข้อถัดไป →</button>
+                <button type="button" class="btn btn-primary btn-sm" id="quizSubmitBtn" data-i18n="quiz.submit">ส่งคำตอบและตรวจคะแนน</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result View -->
+          <div id="quizResultArea" style="display:none;">
+            <div class="quiz-result-hero">
+              <div class="quiz-score-circle">
+                <strong id="quizFinalScore">0/10</strong>
+                <span id="quizFinalPercent">0%</span>
+              </div>
+              <div class="quiz-result-meta">
+                <span class="badge-tag" id="quizGradeBadge">-</span>
+                <h3 id="quizResultHeadline"></h3>
+                <p id="quizSyncStatus" class="section-desc" style="font-size:0.88rem;"></p>
+                <div class="quiz-result-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="quizRetryBtn" data-i18n="quiz.retry">ทำแบบทดสอบใหม่</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="quizToggleReviewBtn" data-i18n="quiz.toggleReview">ดูเฉลยทั้ง 10 ข้อ</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-review-list" id="quizReviewList" style="display:none;"></div>
           </div>
         </div>
       </div>

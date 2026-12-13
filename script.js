@@ -14,6 +14,7 @@ const TRANSLATIONS = {
     "nav.tools": "เครื่องมือ",
     "nav.showcase": "โปรเจกต์",
     "nav.grading": "เกณฑ์คะแนน",
+    "nav.quiz": "แบบทดสอบ",
     "nav.checkin": "เช็กชื่อ",
     "nav.faq": "FAQ",
     "nav.instructor": "ผู้สอน",
@@ -273,6 +274,28 @@ const TRANSLATIONS = {
     "checkin.msgSynced": "✓ บันทึกข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!",
     "checkin.msgLocal": "✓ บันทึกในเครื่องแล้ว (กรุณาตั้งค่า Apps Script Web App URL เพื่อส่งเข้า Google Sheet อัตโนมัติ)",
     "checkin.urlSaved": "บันทึก Google Apps Script URL เรียบร้อยแล้ว!",
+    "quiz.title": "แบบทดสอบวัดความเข้าใจ (10 ข้อ)",
+    "quiz.desc": "ทดสอบความรู้รายวิชา AI Vibe Code ครบทั้ง 8 บทเรียน พร้อมตรวจคะแนนทันที เฉลยละเอียด และบันทึกผลคะแนนเข้า Google Sheet",
+    "quiz.bestScoreLabel": "คะแนนสูงสุดของคุณ",
+    "quiz.prev": "← ข้อก่อนหน้า",
+    "quiz.next": "ข้อถัดไป →",
+    "quiz.submit": "ส่งคำตอบและตรวจคะแนน",
+    "quiz.retry": "ทำแบบทดสอบใหม่",
+    "quiz.toggleReview": "ดูเฉลยทั้ง 10 ข้อ",
+    "quiz.hideReview": "ซ่อนเฉลย",
+    "quiz.counter": "ข้อที่ {cur} / {total}",
+    "quiz.answered": "ตอบแล้ว {done} / {total} ข้อ",
+    "quiz.incompleteToast": "กรุณาตอบให้ครบทั้ง 10 ข้อก่อนส่งคำตอบ (ตอบแล้ว {done}/10)",
+    "quiz.gradeExcellent": "ยอดเยี่ยม (ระดับ A)",
+    "quiz.gradeGood": "ผ่านเกณฑ์ดี (ระดับ B)",
+    "quiz.gradePass": "ผ่านเกณฑ์ (ระดับ C)",
+    "quiz.gradeReview": "ควรทบทวนเนื้อหาเพิ่ม",
+    "quiz.headlinePass": "เก่งมาก! คุณเข้าใจแนวคิด AI Vibe Coding เป็นอย่างดี",
+    "quiz.headlineReview": "ลองทบทวนเฉลยด้านล่างแล้วกลับมาทำใหม่อีกครั้งนะครับ",
+    "quiz.syncedSheet": "✓ บันทึกผลคะแนนของคุณ ({score}/10) เข้า Google Sheet เรียบร้อยแล้ว",
+    "quiz.notSyncedNoInfo": "หากต้องการบันทึกคะแนนเข้า Google Sheet กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลด้านบนก่อนส่งคำตอบ",
+    "quiz.yourAnswer": "คำตอบของคุณ:",
+    "quiz.correctAnswer": "เฉลยที่ถูกต้อง:",
     heroTypingSamples: [
       "สร้างเว็บแอปจัดการตารางเรียน รองรับ Dark Mode และบันทึกข้อมูลอัตโนมัติ...",
       "ออกแบบ Portfolio นักศึกษาแบบ Modern Tech พร้อมปุ่มสลับภาษา ไทย/อังกฤษ...",
@@ -354,6 +377,7 @@ const TRANSLATIONS = {
     "nav.tools": "Tools",
     "nav.showcase": "Projects",
     "nav.grading": "Grading",
+    "nav.quiz": "Quiz",
     "nav.checkin": "Check-In",
     "nav.faq": "FAQ",
     "nav.instructor": "Instructor",
@@ -613,6 +637,28 @@ const TRANSLATIONS = {
     "checkin.msgSynced": "✓ Attendance synced to Google Sheet successfully!",
     "checkin.msgLocal": "✓ Saved locally (set your Apps Script Web App URL below to sync directly to Google Sheet)",
     "checkin.urlSaved": "Google Apps Script URL saved!",
+    "quiz.title": "Knowledge Assessment Quiz (10 Questions)",
+    "quiz.desc": "Test your understanding across all 8 AI Vibe Code modules with instant scoring, detailed explanations, and Google Sheet logging.",
+    "quiz.bestScoreLabel": "Your Best Score",
+    "quiz.prev": "← Previous",
+    "quiz.next": "Next →",
+    "quiz.submit": "Submit & Grade Quiz",
+    "quiz.retry": "Retake Quiz",
+    "quiz.toggleReview": "Review All 10 Answers",
+    "quiz.hideReview": "Hide Review",
+    "quiz.counter": "Question {cur} / {total}",
+    "quiz.answered": "Answered {done} / {total}",
+    "quiz.incompleteToast": "Please answer all 10 questions before submitting ({done}/10 answered)",
+    "quiz.gradeExcellent": "Excellent (Grade A)",
+    "quiz.gradeGood": "Good Pass (Grade B)",
+    "quiz.gradePass": "Passed (Grade C)",
+    "quiz.gradeReview": "Needs Review",
+    "quiz.headlinePass": "Great job! You have a strong grasp of AI Vibe Coding.",
+    "quiz.headlineReview": "Check the explanations below and try again anytime!",
+    "quiz.syncedSheet": "✓ Your quiz score ({score}/10) was logged to Google Sheet!",
+    "quiz.notSyncedNoInfo": "Tip: Fill in your Student ID and Full Name above before submitting to log your score to Google Sheet.",
+    "quiz.yourAnswer": "Your answer:",
+    "quiz.correctAnswer": "Correct answer:",
     heroTypingSamples: [
       "Build a study schedule web app with Dark Mode and automatic local saving...",
       "Design a modern student portfolio with a Thai / English language switcher...",
@@ -709,6 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroTypingEffect();
   initStudyProgressTracker();
   initGoogleSheetCheckIn();
+  initCourseQuiz();
   applyLanguage(currentLang);
 });
 
@@ -930,6 +977,7 @@ function applyLanguage(lang) {
   syncChatbotLanguage();
   syncStudyProgressLanguage();
   renderCheckinLog();
+  renderQuizUI();
   resetHeroTypingForLanguage();
   renderPrompt();
 }
@@ -1789,4 +1837,477 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/* 13. Interactive 10-Question Quiz & Scoring System */
+const QUIZ_QUESTIONS = {
+  th: [
+    {
+      q: "1. หัวใจสำคัญของแนวคิด AI Vibe Coding ในรายวิชา CS-204 คือข้อใด?",
+      options: [
+        "คัดลอกโค้ดจาก AI โดยไม่ต้องอ่านหรือทดสอบ",
+        "ทำหน้าที่เป็น Software Director สื่อสาร ออกแบบ ตรวจสอบ และพัฒนาซอฟต์แวร์ร่วมกับ AI อย่างเป็นระบบ",
+        "ห้ามใช้เครื่องมือ AI ในการเขียนโค้ดโดยเด็ดขาด",
+        "เขียนโค้ดภาษา Assembly ด้วยมือทุกบรรทัด"
+      ],
+      answer: 1,
+      exp: "AI Vibe Coding เน้นบทบาทผู้เรียนในการสื่อสารความต้องการ ออกแบบ ตรวจสอบคุณภาพ และแก้ปัญหาโค้ดร่วมกับ AI"
+    },
+    {
+      q: "2. ข้อใดคือโครงสร้างการเขียน Prompt สำหรับพัฒนาซอฟต์แวร์ที่มีประสิทธิภาพ?",
+      options: [
+        "พิมพ์แค่คำว่า 'สร้างเว็บสวยๆ' สั้นๆ คำเดียว",
+        "Role + Context + Features + Design System + Constraints",
+        "ส่งเฉพาะชื่อไฟล์โดยไม่ระบุรายละเอียด",
+        "วางเฉพาะข้อความ Error โดยไม่บอกเป้าหมาย"
+      ],
+      answer: 1,
+      exp: "การระบุ Role, Context, Features, Design System และ Constraints ช่วยให้ AI เข้าใจตรงกันและลดการแก้ซ้ำ"
+    },
+    {
+      q: "3. เทคนิค 'Plan Before Code' (Iterative Prompting) ช่วยเรื่องใดมากที่สุด?",
+      options: [
+        "ทำให้ไฟล์โค้ดมีขนาดใหญ่ขึ้นโดยไม่จำเป็น",
+        "แบ่งงานใหญ่เป็นขั้นตอนย่อย วางแผนโครงสร้างก่อนลงมือเขียนโค้ดจริง",
+        "ข้ามขั้นตอนการทดสอบหน้าเว็บไปเลย",
+        "ทำให้ไม่ต้องใช้ไฟล์ CSS"
+      ],
+      answer: 1,
+      exp: "การวางแผนและแบ่งงานทีละขั้นช่วยให้โค้ดเป็นระเบียบ ควบคุมคุณภาพง่าย และเกิดบั๊กน้อยลง"
+    },
+    {
+      q: "4. เครื่องมือกลุ่มใดจัดเป็น AI Agentic IDE ที่ใช้ช่วยสร้างและแก้ไขโปรเจกต์ได้ทั้งโฟลเดอร์?",
+      options: [
+        "Antigravity, Cursor, Windsurf",
+        "Microsoft Paint, Notepad, Calculator",
+        "WinRAR, 7-Zip, VLC Media Player",
+        "PowerPoint, Keynote, Acrobat Reader"
+      ],
+      answer: 0,
+      exp: "Antigravity, Cursor และ Windsurf เป็น AI IDE ที่เข้าใจโครงสร้างทั้งโปรเจกต์และช่วยแก้ไฟล์หลายไฟล์พร้อมกันได้"
+    },
+    {
+      q: "5. ในการทำ Responsive Web Design เพื่อให้เว็บแสดงผลสวยทั้งมือถือและคอมพิวเตอร์ นิยมใช้ CSS เทคนิคใด?",
+      options: [
+        "CSS Flexbox, CSS Grid และ Media Queries",
+        "ใช้แท็ก <marquee> และ <blink>",
+        "กำหนดความกว้างคงที่ 2000px ทุกองค์ประกอบ",
+        "ลบไฟล์ style.css ออกทั้งหมด"
+      ],
+      answer: 0,
+      exp: "Flexbox, CSS Grid และ Media Queries ช่วยจัด Layout ให้ปรับขนาดตามหน้าจอทุกอุปกรณ์ได้อย่างลื่นไหล"
+    },
+    {
+      q: "6. หากต้องการบันทึกข้อมูลฝั่งผู้ใช้งาน (เช่น ประวัติการเช็กชื่อ หรือธีมที่เลือก) ไว้ในเบราว์เซอร์โดยไม่ต้องมีฐานข้อมูลหลังบ้าน ควรใช้ API ใด?",
+      options: [
+        "localStorage",
+        "window.alert()",
+        "console.clear()",
+        "Math.random()"
+      ],
+      answer: 0,
+      exp: "localStorage ช่วยจัดเก็บข้อมูลแบบ Key-Value ไว้ในเว็บเบราว์เซอร์ของผู้ใช้และยังคงอยู่แม้รีเฟรชหน้าเว็บ"
+    },
+    {
+      q: "7. เมื่อโค้ด JavaScript ที่ AI สร้างไม่ทำงาน ขั้นตอนการ Debug ที่ถูกต้องที่สุดคือข้อใด?",
+      options: [
+        "ลบโปรเจกต์ทิ้งทั้งหมดแล้วเริ่มใหม่ทันที",
+        "เปิด Browser DevTools (Console) อ่านข้อความ Error แล้วส่งบริบทให้ AI ช่วยวิเคราะห์และแก้เฉพาะจุด",
+        "เปลี่ยนพื้นหลังหน้าเว็บเป็นสีดำ",
+        "รีสตาร์ทเครื่องคอมพิวเตอร์ 5 ครั้ง"
+      ],
+      answer: 1,
+      exp: "การอ่าน Error Message ใน Browser Console แล้วส่งรายละเอียดให้ AI ช่วยแก้ปัญหาได้ตรงจุดและไม่กระทบฟีเจอร์อื่น"
+    },
+    {
+      q: "8. ข้อใดคือแนวทางความปลอดภัยพื้นฐาน (Web Security) ที่ควรระวังในการพัฒนาเว็บ?",
+      options: [
+        "นำรหัสผ่านและ Secret API Key ไปเขียนเปิดเผยไว้ในไฟล์ script.js สาธารณะ",
+        "ระวังไม่เปิดเผย API Key ลับในโค้ดฝั่ง Frontend และป้องกัน XSS เมื่อนำค่าจากผู้ใช้มาแสดงผล",
+        "ปิด HTTPS บนเว็บไซต์ทุกหน้า",
+        "ใช้รหัสผ่านเดียวกันทุกบัญชีว่า 1234"
+      ],
+      answer: 1,
+      exp: "ไม่ควรฝัง Secret API Key ในโค้ดฝั่ง Frontend และควร Escape ข้อมูลผู้ใช้ก่อนแสดงผลเพื่อป้องกันช่องโหว่ XSS"
+    },
+    {
+      q: "9. การใช้ Git (Commit, Branch, Push) มีประโยชน์อย่างไรระหว่างทำ Vibe Coding?",
+      options: [
+        "เก็บประวัติการแก้ไขโค้ด ย้อนกลับได้ทันทีเมื่อทดลองฟีเจอร์ใหม่แล้วโค้ดพัง และใช้ Deploy ขึ้น GitHub Pages",
+        "ช่วยเพิ่มความเร็วอินเทอร์เน็ต Wi-Fi",
+        "ใช้แทนโปรแกรมตกแต่งรูปภาพ",
+        "ทำให้เว็บไซต์ไม่ต้องมีไฟล์ index.html"
+      ],
+      answer: 0,
+      exp: "Git ช่วยเก็บเวอร์ชันโค้ดอย่างปลอดภัย ทำให้กล้าทดลองไอเดียใหม่และย้อนกลับเวอร์ชันที่ทำงานได้เสมอ"
+    },
+    {
+      q: "10. ตามเกณฑ์การวัดผลรายวิชา AI Vibe Code (CS-204) ข้อใดกล่าวถูกต้อง?",
+      options: [
+        "ห้ามใช้ AI ช่วยเขียนโค้ดในทุกกรณี",
+        "สัดส่วนคะแนนโปรเจกต์จบ (Final Project) คือ 35% และเกณฑ์ผ่านรายวิชาไม่ต่ำกว่า 50%",
+        "ไม่ต้องส่งโปรเจกต์จบก็สามารถผ่านรายวิชาได้",
+        "คะแนนทั้งหมดมาจากการเข้าชั้นเรียน 100%"
+      ],
+      answer: 1,
+      exp: "เกณฑ์คะแนน CS-204: เข้าเรียน 10%, Labs 35%, กลางภาค 20%, Final Project 35% และต้องได้รวมอย่างน้อย 50%"
+    }
+  ],
+  en: [
+    {
+      q: "1. What is the core mindset of AI Vibe Coding in CS-204?",
+      options: [
+        "Blindly copying AI code without reading or testing",
+        "Acting as a Software Director who designs, prompts, reviews, and ships apps systematically with AI",
+        "Never using AI tools for coding",
+        "Writing every line in Assembly by hand"
+      ],
+      answer: 1,
+      exp: "AI Vibe Coding emphasizes clear specification, architecture, verification, and iterative problem-solving with AI."
+    },
+    {
+      q: "2. Which structure produces the most reliable software development prompts?",
+      options: [
+        "Typing only 'make a cool website'",
+        "Role + Context + Features + Design System + Constraints",
+        "Sending only filenames with no requirements",
+        "Pasting random logs with no goal"
+      ],
+      answer: 1,
+      exp: "Providing Role, Context, Features, Design System, and Constraints aligns the AI and minimizes rework."
+    },
+    {
+      q: "3. What is the main benefit of 'Plan Before Code' (Iterative Prompting)?",
+      options: [
+        "Making files unnecessarily huge",
+        "Breaking large tasks into clear smaller steps and agreeing on architecture before coding",
+        "Skipping testing altogether",
+        "Removing the need for CSS"
+      ],
+      answer: 1,
+      exp: "Planning first keeps code clean, modular, and much easier to debug."
+    },
+    {
+      q: "4. Which group consists of modern AI Agentic IDEs that work across an entire workspace?",
+      options: [
+        "Antigravity, Cursor, Windsurf",
+        "Paint, Notepad, Calculator",
+        "WinRAR, 7-Zip, VLC",
+        "PowerPoint, Keynote, Acrobat"
+      ],
+      answer: 0,
+      exp: "Antigravity, Cursor, and Windsurf understand full project folders and edit multiple files safely."
+    },
+    {
+      q: "5. Which CSS techniques are standard for building Responsive Web Layouts?",
+      options: [
+        "CSS Flexbox, CSS Grid, and Media Queries",
+        "HTML <marquee> and <blink> tags",
+        "Hardcoding width: 2000px everywhere",
+        "Deleting style.css"
+      ],
+      answer: 0,
+      exp: "Flexbox, Grid, and Media Queries adapt layouts cleanly across mobile, tablet, and desktop screens."
+    },
+    {
+      q: "6. Which browser API persists simple client-side data (such as theme or check-in logs) without a backend database?",
+      options: [
+        "localStorage",
+        "window.alert()",
+        "console.clear()",
+        "Math.random()"
+      ],
+      answer: 0,
+      exp: "localStorage stores key-value data locally in the browser across page reloads."
+    },
+    {
+      q: "7. When AI-generated JavaScript fails to work, what is the best debugging workflow?",
+      options: [
+        "Delete the entire project immediately",
+        "Inspect Browser DevTools Console errors and share exact context with AI to fix only the root cause",
+        "Change the page background to black",
+        "Restart the computer 5 times"
+      ],
+      answer: 1,
+      exp: "Reading exact Console error messages gives AI the precise context needed to fix bugs cleanly."
+    },
+    {
+      q: "8. Which statement reflects good foundational web security practice?",
+      options: [
+        "Hardcoding secret API keys inside public frontend script.js files",
+        "Keeping secret API keys out of public frontend code and escaping user input to prevent XSS",
+        "Disabling HTTPS on all pages",
+        "Using '1234' as every password"
+      ],
+      answer: 1,
+      exp: "Never expose private API keys in frontend JS and always sanitize/escape untrusted user input against XSS."
+    },
+    {
+      q: "9. Why is Git (Commit, Branch, Push) essential while Vibe Coding?",
+      options: [
+        "It tracks history, lets you roll back safely if an experiment breaks, and deploys to GitHub Pages",
+        "It speeds up Wi-Fi routers",
+        "It replaces image editors",
+        "It removes the need for index.html"
+      ],
+      answer: 0,
+      exp: "Git gives you a safety net of versioned checkpoints and enables one-push deployment."
+    },
+    {
+      q: "10. According to CS-204 grading criteria, which statement is true?",
+      options: [
+        "AI tools are strictly banned",
+        "Final Project is worth 35% and the minimum passing total score is 50%",
+        "The Final Project is optional",
+        "Attendance counts for 100% of the grade"
+      ],
+      answer: 1,
+      exp: "CS-204 breakdown: Attendance 10%, Weekly Labs 35%, Midterm 20%, Final Project 35%, passing >= 50%."
+    }
+  ]
+};
+
+const QUIZ_BEST_KEY = "ai-vibe-quiz-best";
+let quizCurrentIdx = 0;
+let quizAnswers = new Array(10).fill(null);
+let quizSubmitted = false;
+
+function initCourseQuiz() {
+  const prevBtn = document.getElementById("quizPrevBtn");
+  const nextBtn = document.getElementById("quizNextBtn");
+  const submitBtn = document.getElementById("quizSubmitBtn");
+  const retryBtn = document.getElementById("quizRetryBtn");
+  const reviewToggleBtn = document.getElementById("quizToggleReviewBtn");
+  const qIdInput = document.getElementById("quizStudentId");
+  const qNameInput = document.getElementById("quizFullName");
+
+  if (!prevBtn || !nextBtn || !submitBtn) return;
+
+  if (qIdInput) qIdInput.value = localStorage.getItem(LAST_STUDENT_ID_KEY) || "";
+  if (qNameInput) qNameInput.value = localStorage.getItem(LAST_FULL_NAME_KEY) || "";
+
+  prevBtn.addEventListener("click", () => {
+    if (quizCurrentIdx > 0) {
+      quizCurrentIdx--;
+      renderQuizUI();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (quizCurrentIdx < 9) {
+      quizCurrentIdx++;
+      renderQuizUI();
+    }
+  });
+
+  submitBtn.addEventListener("click", handleQuizSubmit);
+
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      quizAnswers = new Array(10).fill(null);
+      quizCurrentIdx = 0;
+      quizSubmitted = false;
+      document.getElementById("quizPlayArea").style.display = "block";
+      document.getElementById("quizResultArea").style.display = "none";
+      document.getElementById("quizReviewList").style.display = "none";
+      renderQuizUI();
+    });
+  }
+
+  if (reviewToggleBtn) {
+    reviewToggleBtn.addEventListener("click", () => {
+      const list = document.getElementById("quizReviewList");
+      const isHidden = list.style.display === "none";
+      list.style.display = isHidden ? "flex" : "none";
+      reviewToggleBtn.textContent = isHidden ? t("quiz.hideReview") : t("quiz.toggleReview");
+    });
+  }
+
+  updateQuizBestBadge();
+  renderQuizUI();
+}
+
+function updateQuizBestBadge() {
+  const el = document.getElementById("quizBestScore");
+  if (!el) return;
+  const best = localStorage.getItem(QUIZ_BEST_KEY);
+  el.textContent = best !== null ? `${best} / 10` : `- / 10`;
+}
+
+function renderQuizUI() {
+  const questions = QUIZ_QUESTIONS[currentLang] || QUIZ_QUESTIONS.th;
+  const qObj = questions[quizCurrentIdx];
+  if (!qObj) return;
+
+  const counterEl = document.getElementById("quizCounterText");
+  const answeredEl = document.getElementById("quizAnsweredText");
+  const fillEl = document.getElementById("quizProgressFill");
+  const dotsWrap = document.getElementById("quizDots");
+  const qTextEl = document.getElementById("quizQuestionText");
+  const optsWrap = document.getElementById("quizOptions");
+  const prevBtn = document.getElementById("quizPrevBtn");
+  const nextBtn = document.getElementById("quizNextBtn");
+
+  const doneCount = quizAnswers.filter((a) => a !== null).length;
+  if (counterEl) {
+    counterEl.textContent = t("quiz.counter")
+      .replace("{cur}", quizCurrentIdx + 1)
+      .replace("{total}", questions.length);
+  }
+  if (answeredEl) {
+    answeredEl.textContent = t("quiz.answered")
+      .replace("{done}", doneCount)
+      .replace("{total}", questions.length);
+  }
+  if (fillEl) {
+    fillEl.style.width = `${((quizCurrentIdx + 1) / questions.length) * 100}%`;
+  }
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    questions.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-dot";
+      if (quizAnswers[idx] !== null) btn.classList.add("answered");
+      if (idx === quizCurrentIdx) btn.classList.add("current");
+      btn.textContent = String(idx + 1);
+      btn.addEventListener("click", () => {
+        quizCurrentIdx = idx;
+        renderQuizUI();
+      });
+      dotsWrap.appendChild(btn);
+    });
+  }
+
+  if (qTextEl) qTextEl.textContent = qObj.q;
+
+  if (optsWrap) {
+    optsWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    qObj.options.forEach((optText, optIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-option-btn";
+      if (quizAnswers[quizCurrentIdx] === optIdx) btn.classList.add("selected");
+      btn.innerHTML = `<span class="quiz-opt-letter">${letters[optIdx]}</span><span>${escapeHtml(optText)}</span>`;
+      btn.addEventListener("click", () => {
+        quizAnswers[quizCurrentIdx] = optIdx;
+        renderQuizUI();
+      });
+      optsWrap.appendChild(btn);
+    });
+  }
+
+  if (prevBtn) prevBtn.disabled = quizCurrentIdx === 0;
+  if (nextBtn) nextBtn.style.display = quizCurrentIdx === questions.length - 1 ? "none" : "inline-flex";
+
+  if (quizSubmitted) {
+    renderQuizReviewList();
+  }
+}
+
+async function handleQuizSubmit() {
+  const questions = QUIZ_QUESTIONS[currentLang] || QUIZ_QUESTIONS.th;
+  const doneCount = quizAnswers.filter((a) => a !== null).length;
+  if (doneCount < questions.length) {
+    showToast(t("quiz.incompleteToast").replace("{done}", doneCount));
+    const firstUnanswered = quizAnswers.findIndex((a) => a === null);
+    if (firstUnanswered !== -1) {
+      quizCurrentIdx = firstUnanswered;
+      renderQuizUI();
+    }
+    return;
+  }
+
+  let score = 0;
+  questions.forEach((q, idx) => {
+    if (quizAnswers[idx] === q.answer) score++;
+  });
+
+  const pct = Math.round((score / questions.length) * 100);
+  quizSubmitted = true;
+
+  const prevBest = parseInt(localStorage.getItem(QUIZ_BEST_KEY) || "-1", 10);
+  if (score > prevBest) {
+    localStorage.setItem(QUIZ_BEST_KEY, String(score));
+  }
+  updateQuizBestBadge();
+
+  document.getElementById("quizPlayArea").style.display = "none";
+  document.getElementById("quizResultArea").style.display = "block";
+  document.getElementById("quizFinalScore").textContent = `${score}/${questions.length}`;
+  document.getElementById("quizFinalPercent").textContent = `${pct}%`;
+
+  let badgeText = t("quiz.gradeReview");
+  if (score >= 8) badgeText = t("quiz.gradeExcellent");
+  else if (score >= 7) badgeText = t("quiz.gradeGood");
+  else if (score >= 5) badgeText = t("quiz.gradePass");
+
+  document.getElementById("quizGradeBadge").textContent = badgeText;
+  document.getElementById("quizResultHeadline").textContent =
+    score >= 5 ? t("quiz.headlinePass") : t("quiz.headlineReview");
+
+  renderQuizReviewList();
+
+  // Log quiz score to Google Sheet if student info is provided
+  const studentId = (document.getElementById("quizStudentId").value || "").trim();
+  const fullName = (document.getElementById("quizFullName").value || "").trim();
+  const syncEl = document.getElementById("quizSyncStatus");
+  const gasUrl = getGasWebAppUrl();
+
+  if (studentId && fullName && gasUrl) {
+    localStorage.setItem(LAST_STUDENT_ID_KEY, studentId);
+    localStorage.setItem(LAST_FULL_NAME_KEY, fullName);
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    try {
+      await fetch(gasUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          sheetId: GOOGLE_SHEET_ID,
+          date,
+          time,
+          studentId,
+          fullName,
+          source: `Quiz Score: ${score}/10 (${pct}%)`
+        })
+      });
+      if (syncEl) syncEl.textContent = t("quiz.syncedSheet").replace("{score}", score);
+    } catch (_) {
+      if (syncEl) syncEl.textContent = t("quiz.notSyncedNoInfo");
+    }
+  } else if (syncEl) {
+    syncEl.textContent = t("quiz.notSyncedNoInfo");
+  }
+}
+
+function renderQuizReviewList() {
+  const list = document.getElementById("quizReviewList");
+  if (!list) return;
+  const questions = QUIZ_QUESTIONS[currentLang] || QUIZ_QUESTIONS.th;
+  list.innerHTML = "";
+
+  questions.forEach((q, idx) => {
+    const userIdx = quizAnswers[idx];
+    const isCorrect = userIdx === q.answer;
+    const item = document.createElement("div");
+    item.className = `quiz-review-item ${isCorrect ? "correct" : "wrong"}`;
+    const userText = userIdx !== null ? q.options[userIdx] : "-";
+    const correctText = q.options[q.answer];
+    item.innerHTML = `
+      <div class="quiz-review-q">${isCorrect ? "✓" : "✗"} ${escapeHtml(q.q)}</div>
+      <div class="quiz-review-ans">
+        <div><strong>${escapeHtml(t("quiz.yourAnswer"))}</strong> ${escapeHtml(userText)}</div>
+        ${!isCorrect ? `<div><strong>${escapeHtml(t("quiz.correctAnswer"))}</strong> ${escapeHtml(correctText)}</div>` : ""}
+        <div style="margin-top:0.25rem;">💡 ${escapeHtml(q.exp)}</div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
 }
