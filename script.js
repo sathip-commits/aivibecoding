@@ -246,11 +246,13 @@ const TRANSLATIONS = {
     "progress.allDoneToast": "ยินดีด้วย! คุณติ๊กเรียนครบทั้ง 8 บทเรียนแล้ว 🎉",
     "backToTop.aria": "กลับขึ้นด้านบน",
     "checkin.title": "บันทึกการเข้าเรียนอัตโนมัติ",
-    "checkin.desc": "กรอกรหัสนักศึกษาเพื่อบันทึก วันที่ เวลา และรหัสนักศึกษา ลงใน Google Sheet รายวิชาโดยอัตโนมัติ",
+    "checkin.desc": "กรอกรหัสนักศึกษาและชื่อ-นามสกุล เพื่อบันทึก วันที่ เวลา และข้อมูลลงใน Google Sheet รายวิชาโดยอัตโนมัติ",
     "checkin.dateLabel": "วันที่",
     "checkin.timeLabel": "เวลาปัจจุบัน",
     "checkin.studentIdLabel": "รหัสนักศึกษา",
     "checkin.studentIdPlaceholder": "เช่น 6712345678",
+    "checkin.fullNameLabel": "ชื่อ-นามสกุล",
+    "checkin.fullNamePlaceholder": "เช่น สมชาย ใจดี",
     "checkin.submitBtn": "บันทึกเข้าเรียนอัตโนมัติ",
     "checkin.openSheet": "เปิด Google Sheet ↗",
     "checkin.configSummary": "ตั้งค่า Google Apps Script Web App URL (สำหรับผู้สอน)",
@@ -261,6 +263,7 @@ const TRANSLATIONS = {
     "checkin.colDate": "วันที่",
     "checkin.colTime": "เวลา",
     "checkin.colId": "รหัสนักศึกษา",
+    "checkin.colName": "ชื่อ-นามสกุล",
     "checkin.colStatus": "สถานะ",
     "checkin.empty": "ยังไม่มีรายการบันทึก",
     "checkin.statusSynced": "ส่งเข้า Sheet แล้ว",
@@ -581,11 +584,13 @@ const TRANSLATIONS = {
     "progress.allDoneToast": "Congrats! You completed all 8 modules 🎉",
     "backToTop.aria": "Back to top",
     "checkin.title": "Automatic Attendance Check-In",
-    "checkin.desc": "Enter your Student ID to automatically log Date, Time, and Student ID into the course Google Sheet.",
+    "checkin.desc": "Enter your Student ID and Full Name to automatically log Date, Time, and your info into the course Google Sheet.",
     "checkin.dateLabel": "Date",
     "checkin.timeLabel": "Current Time",
     "checkin.studentIdLabel": "Student ID",
     "checkin.studentIdPlaceholder": "e.g. 6712345678",
+    "checkin.fullNameLabel": "Full Name",
+    "checkin.fullNamePlaceholder": "e.g. Somchai Jaidee",
     "checkin.submitBtn": "Auto Check-In Now",
     "checkin.openSheet": "Open Google Sheet ↗",
     "checkin.configSummary": "Configure Google Apps Script Web App URL (Instructor)",
@@ -596,6 +601,7 @@ const TRANSLATIONS = {
     "checkin.colDate": "Date",
     "checkin.colTime": "Time",
     "checkin.colId": "Student ID",
+    "checkin.colName": "Full Name",
     "checkin.colStatus": "Status",
     "checkin.empty": "No check-in records yet",
     "checkin.statusSynced": "Synced to Sheet",
@@ -1611,6 +1617,7 @@ const DEFAULT_GAS_WEB_APP_URL = "";
 const GAS_URL_STORAGE_KEY = "ai-vibe-gas-url";
 const CHECKIN_LOG_KEY = "ai-vibe-checkin-log";
 const LAST_STUDENT_ID_KEY = "ai-vibe-last-student-id";
+const LAST_FULL_NAME_KEY = "ai-vibe-last-full-name";
 
 function getGasWebAppUrl() {
   return (localStorage.getItem(GAS_URL_STORAGE_KEY) || DEFAULT_GAS_WEB_APP_URL || "").trim();
@@ -1621,6 +1628,7 @@ function initGoogleSheetCheckIn() {
   const timeEl = document.getElementById("liveTime");
   const form = document.getElementById("checkinForm");
   const studentInput = document.getElementById("studentIdInput");
+  const fullNameInput = document.getElementById("fullNameInput");
   const statusEl = document.getElementById("checkinStatus");
   const gasInput = document.getElementById("gasUrlInput");
   const saveGasBtn = document.getElementById("saveGasUrlBtn");
@@ -1651,6 +1659,11 @@ function initGoogleSheetCheckIn() {
     if (lastId) studentInput.value = lastId;
   }
 
+  if (fullNameInput) {
+    const lastName = localStorage.getItem(LAST_FULL_NAME_KEY);
+    if (lastName) fullNameInput.value = lastName;
+  }
+
   if (gasInput) {
     gasInput.value = getGasWebAppUrl();
   }
@@ -1674,13 +1687,15 @@ function initGoogleSheetCheckIn() {
     });
   }
 
-  if (form && studentInput) {
+  if (form && studentInput && fullNameInput) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const studentId = studentInput.value.trim();
-      if (!studentId) return;
+      const fullName = fullNameInput.value.trim();
+      if (!studentId || !fullName) return;
 
       localStorage.setItem(LAST_STUDENT_ID_KEY, studentId);
+      localStorage.setItem(LAST_FULL_NAME_KEY, fullName);
       const { date, time } = getNowParts();
       const gasUrl = getGasWebAppUrl();
       let synced = false;
@@ -1697,6 +1712,7 @@ function initGoogleSheetCheckIn() {
               date,
               time,
               studentId,
+              fullName,
               source: "AI Vibe Code Website"
             })
           });
@@ -1707,7 +1723,7 @@ function initGoogleSheetCheckIn() {
       }
 
       const logs = loadCheckinLogs();
-      logs.unshift({ date, time, studentId, synced });
+      logs.unshift({ date, time, studentId, fullName, synced });
       localStorage.setItem(CHECKIN_LOG_KEY, JSON.stringify(logs.slice(0, 30)));
       renderCheckinLog();
 
@@ -1739,7 +1755,7 @@ function renderCheckinLog() {
   if (!logs.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 4;
+    td.colSpan = 5;
     td.style.color = "var(--text-secondary)";
     td.style.textAlign = "center";
     td.textContent = t("checkin.empty");
@@ -1756,6 +1772,7 @@ function renderCheckinLog() {
       <td>${escapeHtml(row.date)}</td>
       <td>${escapeHtml(row.time)}</td>
       <td>${escapeHtml(row.studentId)}</td>
+      <td>${escapeHtml(row.fullName || "-")}</td>
       <td><span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span></td>
     `;
     tbody.appendChild(tr);

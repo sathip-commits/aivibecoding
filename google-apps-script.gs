@@ -23,7 +23,7 @@ function doPost(e) {
 
     // สร้างหัวตารางอัตโนมัติหากชีตยังว่าง
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(["วันที่", "เวลา", "รหัสนักศึกษา", "แหล่งที่มา"]);
+      sheet.appendRow(["วันที่", "เวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "แหล่งที่มา"]);
     }
 
     let data = {};
@@ -42,19 +42,21 @@ function doPost(e) {
     const dateStr = data.date || Utilities.formatDate(now, tz, "yyyy-MM-dd");
     const timeStr = data.time || Utilities.formatDate(now, tz, "HH:mm:ss");
     const studentId = String(data.studentId || "").trim();
+    const fullName = String(data.fullName || "").trim();
     const source = data.source || "AI Vibe Code Website";
 
-    if (!studentId) {
-      return jsonResponse({ ok: false, error: "Missing studentId" });
+    if (!studentId || !fullName) {
+      return jsonResponse({ ok: false, error: "Missing studentId or fullName" });
     }
 
-    sheet.appendRow([dateStr, timeStr, studentId, source]);
+    sheet.appendRow([dateStr, timeStr, studentId, fullName, source]);
 
     return jsonResponse({
       ok: true,
       date: dateStr,
       time: timeStr,
-      studentId: studentId
+      studentId: studentId,
+      fullName: fullName
     });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
