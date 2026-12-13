@@ -76,6 +76,50 @@ function doPost(e) {
       return jsonResponse({ ok: true, type: "activity_log" });
     }
 
+    // AI Tutor Proxy — เก็บ GEMINI_API_KEY ใน Project Settings -> Script Properties
+    if (data.action === "tutor_ask") {
+      const apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "";
+      if (!apiKey) {
+        return jsonResponse({
+          ok: false,
+          error: "ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Apps Script -> Project Settings -> Script Properties"
+        });
+      }
+      const allowedModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-pro-latest"];
+      const model = allowedModels.indexOf(data.model) !== -1 ? data.model : "gemini-flash-latest";
+      const contents = Array.isArray(data.contents) && data.contents.length
+        ? data.contents
+        : [{ role: "user", parts: [{ text: String(data.prompt || "") }] }];
+
+      const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+      const payload = {
+        systemInstruction: {
+          parts: [{
+            text: "You are 'Tutor', a friendly, knowledgeable AI tutor for university students. Answer clearly, accurately, and concisely in the same language the user writes (Thai or English). You can answer questions on any topic, including programming, AI Vibe Coding, science, study tips, and general knowledge."
+          }]
+        },
+        contents: contents
+      };
+
+      const res = UrlFetchApp.fetch(endpoint, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+      const code = res.getResponseCode();
+      const bodyJson = JSON.parse(res.getContentText() || "{}");
+      if (code < 200 || code >= 300) {
+        return jsonResponse({
+          ok: false,
+          error: (bodyJson.error && bodyJson.error.message) || ("Gemini HTTP " + code)
+        });
+      }
+      const parts = (bodyJson.candidates && bodyJson.candidates[0] && bodyJson.candidates[0].content && bodyJson.candidates[0].content.parts) || [];
+      const replyText = parts.map(function (p) { return p.text || ""; }).join("").trim();
+      return jsonResponse({ ok: true, reply: replyText || "ไม่สามารถสร้างคำตอบได้" });
+    }
+
     if (!studentId || !fullName) {
       return jsonResponse({ ok: false, error: "Missing studentId or fullName" });
     }
