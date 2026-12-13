@@ -302,9 +302,9 @@ const TRANSLATIONS = {
     "tuter.desc": "ถาม-ตอบได้ทุกเนื้อหา ทุกวิชา ตั้งแต่การเขียนโค้ด อธิบายบทเรียน สรุปความรู้ ไปจนถึงคำถามทั่วไป ขับเคลื่อนด้วย Google Gemini รุ่นล่าสุด",
     "tuter.modelLabel": "เลือกโมเดล Google Gemini",
     "tuter.keyLabel": "Google API Key (บันทึกเฉพาะในเครื่องของคุณ)",
-    "tuter.keyOptionalSummary": "ใช้ API Key ส่วนตัว (ไม่บังคับ — ทุกคนใช้ผ่านเซิร์ฟเวอร์กลางได้ทันที)",
     "tuter.keyPlaceholder": "วาง Google API Key (AQ... หรือ AIza...)",
     "tuter.saveKey": "บันทึก Key",
+    "tuter.getKey": "ขอ Key ฟรี ↗",
     "tuter.inputPlaceholder": "พิมพ์คำถามที่อยากให้ Tutor ช่วยอธิบายได้ทุกเรื่อง...",
     "tuter.send": "ถาม Tutor",
     "tuter.clear": "ล้างแชท",
@@ -685,9 +685,9 @@ const TRANSLATIONS = {
     "tuter.desc": "Ask about any topic—coding, course concepts, summaries, or general knowledge—powered by the latest Google Gemini models.",
     "tuter.modelLabel": "Google Gemini Model",
     "tuter.keyLabel": "Google API Key (stored locally in your browser)",
-    "tuter.keyOptionalSummary": "Use personal API Key (optional — shared proxy works for everyone)",
     "tuter.keyPlaceholder": "Paste Google API Key (AQ... or AIza...)",
     "tuter.saveKey": "Save Key",
+    "tuter.getKey": "Get Free Key ↗",
     "tuter.inputPlaceholder": "Ask Tutor anything you want to learn...",
     "tuter.send": "Ask Tutor",
     "tuter.clear": "Clear",
@@ -2541,14 +2541,13 @@ function initAiTuter() {
 
     const apiKey = (keyInput?.value || localStorage.getItem(TUTER_KEY_STORAGE) || "").trim();
     const model = modelSelect?.value || "gemini-flash-latest";
-    const gasUrl = getGasWebAppUrl();
 
-    if (!apiKey && !gasUrl) {
+    if (!apiKey) {
       appendTuterMessage(t("tuter.needKey"), "bot error");
       return;
     }
 
-    if (apiKey) localStorage.setItem(TUTER_KEY_STORAGE, apiKey);
+    localStorage.setItem(TUTER_KEY_STORAGE, apiKey);
     appendTuterMessage(prompt, "user");
     input.value = "";
 
@@ -2556,16 +2555,14 @@ function initAiTuter() {
     tuterHistory.push({ role: "user", parts: [{ text: prompt }] });
 
     try {
-      const reply = apiKey
-        ? await callGoogleGeminiTuter(apiKey, model, tuterHistory)
-        : await callAppsScriptTutorProxy(gasUrl, model, tuterHistory);
+      const reply = await callGoogleGeminiTuter(apiKey, model, tuterHistory);
       thinkingEl.textContent = reply;
       tuterHistory.push({ role: "model", parts: [{ text: reply }] });
       if (tuterHistory.length > 20) tuterHistory = tuterHistory.slice(-20);
     } catch (err) {
       tuterHistory.pop();
       thinkingEl.classList.add("error");
-      thinkingEl.textContent = `เกิดข้อผิดพลาดจาก Tutor API: ${err.message}`;
+      thinkingEl.textContent = `เกิดข้อผิดพลาดจาก Google Gemini API: ${err.message}`;
     }
   });
 
@@ -2620,22 +2617,4 @@ async function callGoogleGeminiTuter(apiKey, model, contents) {
   const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
   if (!text) throw new Error("Empty response from Gemini");
   return text.trim();
-}
-
-async function callAppsScriptTutorProxy(gasUrl, model, contents) {
-  const res = await fetch(gasUrl, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({
-      action: "tutor_ask",
-      model,
-      contents
-    })
-  });
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || `Proxy HTTP ${res.status}`);
-  }
-  return String(data.reply || "").trim();
 }

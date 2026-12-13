@@ -100,9 +100,9 @@ projecsaree/
 - ดู ค้นหา กรองตามประเภทกิจกรรม และ **ดาวน์โหลดเป็นไฟล์ `.log` หรือ `.csv`** ได้ทันทีในหน้า **Admin (`admin.html`)**
 
 ### 3.8 เมนู `Tutor` — ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่อง (`#tuter`)
-- รองรับโมเดล Google Gemini รุ่นล่าสุดผ่าน `generativelanguage.googleapis.com` (`gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest`)
-- **ใช้งานได้ทุกคนโดยไม่ต้องกรอก API Key:** เรียกผ่าน **Google Apps Script Proxy (`action: "tutor_ask"`)** โดยผู้สอนเก็บ API Key ไว้อย่างปลอดภัยใน **Apps Script → Project Settings → Script Properties → `GEMINI_API_KEY`**
-- รองรับการใส่ API Key ส่วนตัว (ไม่บังคับ) การสนทนาต่อเนื่อง (Multi-turn) และปุ่มคำถามด่วนสำหรับผู้เรียน
+- เชื่อมต่อตรงไปยัง **Google Gemini API (`generativelanguage.googleapis.com`)** โดยไม่ผ่าน Apps Script
+- รองรับโมเดลรุ่นล่าสุด: `gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest`
+- ผู้ใช้แต่ละคนวาง Google AI Studio API Key (`AQ...` หรือ `AIza...`) ของตนเอง (มีปุ่ม **ขอ Key ฟรี ↗** พาไป Google AI Studio) โดยบันทึกไว้ใน `localStorage` ของเบราว์เซอร์เท่านั้น ไม่เปิดเผยคีย์บน GitHub สาธารณะ
 
 ---
 
@@ -142,4 +142,5 @@ projecsaree/
 | 2026-12-13 | `23a07e3` | เพิ่มเมนู **`tuter` (`#tuter`)** ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่องด้วย Google Gemini รุ่นล่าสุด พร้อมอัปเดต `MANUAL.md` |
 | 2026-12-13 | `a298305` | อัปเดต `tuter` ให้เรียก `generativelanguage.googleapis.com` สำหรับคีย์ `AQ.` จาก Google AI Studio และอัปเกรดรายการโมเดลเป็น `gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest` พร้อมอัปเดต `MANUAL.md` |
 | 2026-12-13 | `c705b84` | แก้ชื่อเมนูและข้อความแสดงผลจาก `tuter` เป็น `Tutor` ทุกจุด (TH/EN) และอัปเดต `MANUAL.md` |
-| 2026-12-13 | ล่าสุด | เพิ่ม **Apps Script Tutor Proxy (`action: "tutor_ask"`)** เพื่อให้ทุกคน/นักศึกษาใช้งานเมนู `Tutor` ได้ทันทีโดยไม่ต้องกรอก API Key (เก็บคีย์ปลอดภัยใน Script Properties `GEMINI_API_KEY`) พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-13 | `c4f3bb9` | ทดลองเพิ่ม Apps Script Tutor Proxy |
+| 2026-12-13 | ล่าสุด | แยกเมนู **`Tutor`** ให้เรียก **Google Gemini API โดยตรง** ไม่ผ่าน Apps Script พร้อมปุ่ม **ขอ Key ฟรี ↗** และอัปเดต `MANUAL.md` |
