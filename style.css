@@ -263,6 +263,20 @@ a {
   text-decoration: none;
 }
 
+/* Top Reading Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 12px var(--accent-cyan);
+  z-index: 300;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /* Background Atmosphere */
 .bg-grid {
   position: fixed;
@@ -895,6 +909,18 @@ a {
   font-weight: 700;
 }
 
+.typing-text::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent-cyan);
+  animation: blinkCursor 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  to { visibility: hidden; }
+}
+
 .terminal-divider {
   height: 1px;
   background: var(--border-subtle);
@@ -1043,6 +1069,69 @@ a {
 }
 
 /* Syllabus Accordion */
+.study-progress-card {
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.study-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.9rem;
+}
+
+.study-progress-label {
+  color: var(--text-secondary);
+}
+
+.study-progress-count {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent-cyan);
+  font-size: 0.88rem;
+}
+
+.study-progress-fill {
+  transition: width 0.35s ease;
+}
+
+.module-check-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.module-check-wrap:hover {
+  border-color: var(--accent-cyan);
+}
+
+.module-check-wrap input {
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.accordion-item.is-completed {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.accordion-item.is-completed .module-week::after {
+  content: " ✓";
+  color: #10b981;
+  font-weight: 700;
+}
+
 .syllabus-list {
   display: flex;
   flex-direction: column;
@@ -1744,10 +1833,46 @@ a {
   color: var(--accent-cyan);
 }
 
+/* Floating Back to Top Button */
+.back-to-top-fab {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 1.4rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color var(--transition), color var(--transition);
+  z-index: 160;
+}
+
+.back-to-top-fab.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top-fab:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 4.8rem;
   left: 1.5rem;
   padding: 0.8rem 1.25rem;
   border-radius: var(--radius-sm);

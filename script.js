@@ -228,6 +228,15 @@ const TRANSLATIONS = {
     "qr.download": "ดาวน์โหลด QR",
     "qr.modalTitle": "สแกน QR Code เพื่อเข้าสู่เว็บไซต์รายวิชา",
     "qr.copiedToast": "คัดลอกลิงก์เว็บไซต์เรียบร้อยแล้ว!",
+    "progress.label": "ความคืบหน้าการเรียนของคุณ",
+    "progress.markDone": "ทำเครื่องหมายว่าเรียนบทนี้แล้ว",
+    "progress.allDoneToast": "ยินดีด้วย! คุณติ๊กเรียนครบทั้ง 8 บทเรียนแล้ว 🎉",
+    "backToTop.aria": "กลับขึ้นด้านบน",
+    heroTypingSamples: [
+      "สร้างเว็บแอปจัดการตารางเรียน รองรับ Dark Mode และบันทึกข้อมูลอัตโนมัติ...",
+      "ออกแบบ Portfolio นักศึกษาแบบ Modern Tech พร้อมปุ่มสลับภาษา ไทย/อังกฤษ...",
+      "เพิ่มระบบกรองหมวดหมู่และสร้าง QR Code สำหรับแชร์หน้าเว็บในห้องเรียน..."
+    ],
     "footer.copy": "เอกสารประกอบการสอนและแผนการเรียนรู้รายวิชาการพัฒนาซอฟต์แวร์ร่วมกับ AI",
     "footer.backToTop": "กลับขึ้นด้านบน ↑",
     "visual.heroCaption": "ทำงานร่วมกับ AI Assistant เพื่อเปลี่ยนไอเดียให้เป็นหน้าเว็บจริง",
@@ -517,6 +526,15 @@ const TRANSLATIONS = {
     "qr.download": "Download QR",
     "qr.modalTitle": "Scan QR Code to Visit Course Website",
     "qr.copiedToast": "Website URL copied to clipboard!",
+    "progress.label": "Your Study Progress",
+    "progress.markDone": "Mark this module as completed",
+    "progress.allDoneToast": "Congrats! You completed all 8 modules 🎉",
+    "backToTop.aria": "Back to top",
+    heroTypingSamples: [
+      "Build a study schedule web app with Dark Mode and automatic local saving...",
+      "Design a modern student portfolio with a Thai / English language switcher...",
+      "Add category filtering and a scannable QR code to share the site in class..."
+    ],
     "footer.copy": "Course materials and syllabus for AI-assisted modern web software development.",
     "footer.backToTop": "Back to Top ↑",
     "visual.heroCaption": "Collaborate with an AI assistant to turn ideas into real web interfaces",
@@ -603,6 +621,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
   initCourseChatbot();
   initQrShare();
+  initScrollProgressAndTopBtn();
+  initHeroTypingEffect();
+  initStudyProgressTracker();
   applyLanguage(currentLang);
 });
 
@@ -822,6 +843,8 @@ function applyLanguage(lang) {
   syncFontSizeUI();
   syncToggleAllLabel();
   syncChatbotLanguage();
+  syncStudyProgressLanguage();
+  resetHeroTypingForLanguage();
   renderPrompt();
 }
 
@@ -1347,4 +1370,160 @@ function initQrShare() {
   const handleCopyUrl = () => copyToClipboard(WEBSITE_LIVE_URL, t("qr.copiedToast"));
   if (copyBtn) copyBtn.addEventListener("click", handleCopyUrl);
   if (modalCopyBtn) modalCopyBtn.addEventListener("click", handleCopyUrl);
+}
+
+/* 9. Top Reading Progress Bar & Floating Back-to-Top Button */
+function initScrollProgressAndTopBtn() {
+  const bar = document.getElementById("scrollProgress");
+  const topBtn = document.getElementById("backToTopBtn");
+
+  function onScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (bar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      bar.style.width = `${pct}%`;
+    }
+    if (topBtn) {
+      topBtn.classList.toggle("visible", scrollTop > 420);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (topBtn) {
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+/* 10. Hero Live Prompt Typing Loop */
+let typingTimeoutId = null;
+let typingSampleIndex = 0;
+let typingCharIndex = 0;
+let typingDeleting = false;
+
+function initHeroTypingEffect() {
+  const el = document.getElementById("heroTyping");
+  if (!el) return;
+  typingSampleIndex = 0;
+  typingCharIndex = 0;
+  typingDeleting = false;
+  stepHeroTyping();
+}
+
+function resetHeroTypingForLanguage() {
+  const el = document.getElementById("heroTyping");
+  if (!el) return;
+  clearTimeout(typingTimeoutId);
+  typingSampleIndex = 0;
+  typingCharIndex = 0;
+  typingDeleting = false;
+  stepHeroTyping();
+}
+
+function stepHeroTyping() {
+  const el = document.getElementById("heroTyping");
+  if (!el) return;
+  const samples = TRANSLATIONS[currentLang].heroTypingSamples || [];
+  if (!samples.length) return;
+
+  const fullText = samples[typingSampleIndex % samples.length];
+
+  if (!typingDeleting) {
+    typingCharIndex++;
+    el.textContent = fullText.slice(0, typingCharIndex);
+    if (typingCharIndex >= fullText.length) {
+      typingDeleting = true;
+      typingTimeoutId = setTimeout(stepHeroTyping, 2400);
+      return;
+    }
+    typingTimeoutId = setTimeout(stepHeroTyping, 36);
+  } else {
+    typingCharIndex--;
+    el.textContent = fullText.slice(0, typingCharIndex);
+    if (typingCharIndex <= 0) {
+      typingDeleting = false;
+      typingSampleIndex = (typingSampleIndex + 1) % samples.length;
+      typingTimeoutId = setTimeout(stepHeroTyping, 350);
+      return;
+    }
+    typingTimeoutId = setTimeout(stepHeroTyping, 18);
+  }
+}
+
+/* 11. Interactive Syllabus Study Progress Tracker */
+const PROGRESS_STORAGE_KEY = "ai-vibe-completed-modules";
+let completedModules = new Set();
+
+function initStudyProgressTracker() {
+  const items = document.querySelectorAll("#syllabusList .accordion-item");
+  if (!items.length) return;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) completedModules = new Set(saved);
+  } catch (_) {
+    completedModules = new Set();
+  }
+
+  items.forEach((item, index) => {
+    const modId = index + 1;
+    const content = item.querySelector(".accordion-content");
+    if (!content) return;
+
+    const label = document.createElement("label");
+    label.className = "module-check-wrap";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = completedModules.has(modId);
+    const span = document.createElement("span");
+    span.className = "module-check-label";
+    span.textContent = t("progress.markDone");
+
+    label.appendChild(checkbox);
+    label.appendChild(span);
+    content.appendChild(label);
+
+    item.classList.toggle("is-completed", checkbox.checked);
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        completedModules.add(modId);
+      } else {
+        completedModules.delete(modId);
+      }
+      item.classList.toggle("is-completed", checkbox.checked);
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(Array.from(completedModules)));
+      updateStudyProgressUI(items.length, checkbox.checked);
+    });
+  });
+
+  updateStudyProgressUI(items.length, false);
+}
+
+function updateStudyProgressUI(total, justChecked) {
+  const count = completedModules.size;
+  const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+  const textEl = document.getElementById("studyProgressText");
+  const fillEl = document.getElementById("studyProgressFill");
+  if (textEl) textEl.textContent = `${count} / ${total} (${pct}%)`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+
+  if (justChecked && count === total && total > 0) {
+    showToast(t("progress.allDoneToast"));
+  }
+}
+
+function syncStudyProgressLanguage() {
+  document.querySelectorAll(".module-check-label").forEach((el) => {
+    el.textContent = t("progress.markDone");
+  });
+  const topBtn = document.getElementById("backToTopBtn");
+  if (topBtn) {
+    topBtn.setAttribute("aria-label", t("backToTop.aria"));
+    topBtn.setAttribute("title", t("backToTop.aria"));
+  }
 }

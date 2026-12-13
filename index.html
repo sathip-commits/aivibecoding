@@ -31,6 +31,9 @@
   </script>
 </head>
 <body>
+  <!-- Top Reading Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Ambient Background Glows -->
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
@@ -279,6 +282,17 @@
             <p class="section-desc" data-i18n="syllabus.desc">คลิกที่แต่ละบทเรียนเพื่อดูหัวข้อย่อยและกิจกรรมปฏิบัติการประจำสัปดาห์</p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="toggleAllModules">เปิดดูทั้งหมด</button>
+        </div>
+
+        <!-- Course Study Progress Tracker -->
+        <div class="study-progress-card glass-card reveal">
+          <div class="study-progress-top">
+            <span class="study-progress-label" data-i18n="progress.label">ความคืบหน้าการเรียนของคุณ</span>
+            <strong class="study-progress-count" id="studyProgressText">0 / 8 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill study-progress-fill" id="studyProgressFill" style="width: 0%"></div>
+          </div>
         </div>
 
         <div class="syllabus-list" id="syllabusList">
@@ -926,6 +940,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" class="back-to-top-fab" id="backToTopBtn" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน">↑</button>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">คัดลอก Prompt เรียบร้อยแล้ว!</div>
