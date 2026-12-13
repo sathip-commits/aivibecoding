@@ -1612,8 +1612,8 @@ function syncStudyProgressLanguage() {
 
 /* 12. Automatic Date/Time/Student ID Logger (Google Sheets) */
 const GOOGLE_SHEET_ID = "1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs";
-// วาง Google Apps Script Web App URL ถาวรที่นี่หลัง Deploy:
-const DEFAULT_GAS_WEB_APP_URL = "";
+// Google Apps Script Web App URL ถาวรสำหรับบันทึกเข้า Google Sheet:
+const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbweM59bOKrlV0RPZK_ecreCTC3GoKwfkbA2lFcYn1lxSrK1LkvBIjU4YD3OkAnSl5dcPQ/exec";
 const GAS_URL_STORAGE_KEY = "ai-vibe-gas-url";
 const CHECKIN_LOG_KEY = "ai-vibe-checkin-log";
 const LAST_STUDENT_ID_KEY = "ai-vibe-last-student-id";
