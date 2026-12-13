@@ -180,12 +180,51 @@
             </table>
           </div>
         </div>
+
+        <!-- Global Activity Logfile Report -->
+        <div class="glass-card admin-table-card">
+          <div class="output-header" style="flex-wrap:wrap;">
+            <span class="output-title">📜 Activity Logfile — บันทึกทุกกิจกรรมและการเลือกบนเว็บไซต์</span>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="copy-mini" id="exportActivityLogBtn">⬇ ดาวน์โหลด .LOG</button>
+              <button type="button" class="copy-mini" id="exportActivityCsvBtn">⬇ ส่งออก CSV</button>
+              <button type="button" class="copy-mini" id="clearActivityLogBtn">✕ ล้าง Log ในเครื่อง</button>
+            </div>
+          </div>
+          <div class="admin-filters" style="margin-top:0.5rem;">
+            <input
+              type="search"
+              id="activitySearchInput"
+              class="form-input"
+              placeholder="ค้นหากิจกรรม เช่น template, quiz, checkbox, nav_click..."
+            />
+            <select id="activityTypeFilter" class="form-select">
+              <option value="all">ทุกประเภทกิจกรรม</option>
+            </select>
+          </div>
+          <div class="admin-table-wrap" style="max-height:380px;overflow-y:auto;">
+            <table class="checkin-table admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>วัน-เวลา</th>
+                  <th>หน้าเว็บ</th>
+                  <th>ผู้ใช้งาน</th>
+                  <th>ประเภทกิจกรรม</th>
+                  <th>รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody id="adminActivityLogBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="activity-logger.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>
