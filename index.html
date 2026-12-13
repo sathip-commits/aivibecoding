@@ -649,17 +649,19 @@
               </select>
             </div>
             <div class="tuter-field tuter-key-field">
-              <label for="tuterApiKeyInput" data-i18n="tuter.keyLabel">Google API Key (บันทึกเฉพาะในเครื่องของคุณ)</label>
-              <div class="config-input-row">
-                <input
-                  type="password"
-                  id="tuterApiKeyInput"
-                  class="form-input"
-                  placeholder="วาง Google API Key (AQ... หรือ AIza...)"
-                  data-i18n-placeholder="tuter.keyPlaceholder"
-                />
-                <button type="button" class="btn btn-sm btn-primary" id="saveTuterKeyBtn" data-i18n="tuter.saveKey">บันทึก Key</button>
-              </div>
+              <details class="tuter-key-details">
+                <summary data-i18n="tuter.keyOptionalSummary">ใช้ API Key ส่วนตัว (ไม่บังคับ — ทุกคนใช้ผ่านเซิร์ฟเวอร์กลางได้ทันที)</summary>
+                <div class="config-input-row" style="margin-top:0.5rem;">
+                  <input
+                    type="password"
+                    id="tuterApiKeyInput"
+                    class="form-input"
+                    placeholder="วาง Google API Key (AQ... หรือ AIza...)"
+                    data-i18n-placeholder="tuter.keyPlaceholder"
+                  />
+                  <button type="button" class="btn btn-sm btn-primary" id="saveTuterKeyBtn" data-i18n="tuter.saveKey">บันทึก Key</button>
+                </div>
+              </details>
             </div>
           </div>
 

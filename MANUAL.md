@@ -101,8 +101,8 @@ projecsaree/
 
 ### 3.8 เมนู `Tutor` — ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่อง (`#tuter`)
 - รองรับโมเดล Google Gemini รุ่นล่าสุดผ่าน `generativelanguage.googleapis.com` (`gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest`)
-- รองรับคีย์ Google AI Studio ทั้งแบบ `AQ....` และ `AIza...` โดยบันทึก API Key ไว้เฉพาะในเบราว์เซอร์ของผู้ใช้ (`localStorage`) เพื่อความปลอดภัยไม่เปิดเผยคีย์บน GitHub สาธารณะ
-- รองรับการสนทนาต่อเนื่อง (Multi-turn) และปุ่มคำถามด่วนสำหรับผู้เรียน
+- **ใช้งานได้ทุกคนโดยไม่ต้องกรอก API Key:** เรียกผ่าน **Google Apps Script Proxy (`action: "tutor_ask"`)** โดยผู้สอนเก็บ API Key ไว้อย่างปลอดภัยใน **Apps Script → Project Settings → Script Properties → `GEMINI_API_KEY`**
+- รองรับการใส่ API Key ส่วนตัว (ไม่บังคับ) การสนทนาต่อเนื่อง (Multi-turn) และปุ่มคำถามด่วนสำหรับผู้เรียน
 
 ---
 
@@ -141,4 +141,5 @@ projecsaree/
 | 2026-12-13 | `f05bbf9` | เพิ่มระบบเก็บ **Activity Logfile (`activity-logger.js`)** บันทึกทุกกิจกรรมและการเลือกบนเว็บทุกหน้า เชื่อมแท็บ `Activity_Logs` ใน Google Sheet, แสดงตารางและดาวน์โหลด `.log`/`.csv` ใน `admin.html` และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `23a07e3` | เพิ่มเมนู **`tuter` (`#tuter`)** ผู้ช่วยติวเตอร์ AI ถาม-ตอบได้ทุกเรื่องด้วย Google Gemini รุ่นล่าสุด พร้อมอัปเดต `MANUAL.md` |
 | 2026-12-13 | `a298305` | อัปเดต `tuter` ให้เรียก `generativelanguage.googleapis.com` สำหรับคีย์ `AQ.` จาก Google AI Studio และอัปเกรดรายการโมเดลเป็น `gemini-flash-latest`, `gemini-flash-lite-latest`, `gemini-3-flash-preview`, `gemini-pro-latest` พร้อมอัปเดต `MANUAL.md` |
-| 2026-12-13 | ล่าสุด | แก้ชื่อเมนูและข้อความแสดงผลจาก `tuter` เป็น `Tutor` ทุกจุด (TH/EN) และอัปเดต `MANUAL.md` |
+| 2026-12-13 | `c705b84` | แก้ชื่อเมนูและข้อความแสดงผลจาก `tuter` เป็น `Tutor` ทุกจุด (TH/EN) และอัปเดต `MANUAL.md` |
+| 2026-12-13 | ล่าสุด | เพิ่ม **Apps Script Tutor Proxy (`action: "tutor_ask"`)** เพื่อให้ทุกคน/นักศึกษาใช้งานเมนู `Tutor` ได้ทันทีโดยไม่ต้องกรอก API Key (เก็บคีย์ปลอดภัยใน Script Properties `GEMINI_API_KEY`) พร้อมอัปเดต `MANUAL.md` |
