@@ -11,6 +11,7 @@ const ADMIN_SESSION_KEY = "ai-vibe-admin-auth";
 let allRecords = [];
 let filteredRecords = [];
 let chatQaRecords = [];
+let activityLogRecords = [];
 
 document.addEventListener("DOMContentLoaded", () => {
   initAdminAuth();
@@ -31,6 +32,7 @@ function initAdminAuth() {
     logoutBtn.style.display = "inline-flex";
     fetchRegistrationReport();
     fetchChatbotQaReport();
+    fetchActivityLogReport();
   }
 
   function showLogin() {
@@ -74,10 +76,28 @@ function initAdminControls() {
   if (refreshBtn) refreshBtn.addEventListener("click", () => {
     fetchRegistrationReport();
     fetchChatbotQaReport();
+    fetchActivityLogReport();
   });
   if (exportBtn) exportBtn.addEventListener("click", exportFilteredCsv);
   const exportChatBtn = document.getElementById("exportChatQaCsvBtn");
   if (exportChatBtn) exportChatBtn.addEventListener("click", exportChatQaCsv);
+
+  const exportActLogBtn = document.getElementById("exportActivityLogBtn");
+  const exportActCsvBtn = document.getElementById("exportActivityCsvBtn");
+  const clearActBtn = document.getElementById("clearActivityLogBtn");
+  const actSearch = document.getElementById("activitySearchInput");
+  const actType = document.getElementById("activityTypeFilter");
+  if (exportActLogBtn) exportActLogBtn.addEventListener("click", exportActivityLogFile);
+  if (exportActCsvBtn) exportActCsvBtn.addEventListener("click", exportActivityCsvFile);
+  if (clearActBtn) {
+    clearActBtn.addEventListener("click", () => {
+      if (window.ActivityLogger) window.ActivityLogger.clear();
+      fetchActivityLogReport();
+      showToast("ล้าง Activity Log ในเครื่องแล้ว");
+    });
+  }
+  if (actSearch) actSearch.addEventListener("input", renderActivityLogTable);
+  if (actType) actType.addEventListener("change", renderActivityLogTable);
   if (printBtn) printBtn.addEventListener("click", () => window.print());
   if (searchInput) searchInput.addEventListener("input", applyFiltersAndRender);
   if (dateFilter) dateFilter.addEventListener("change", applyFiltersAndRender);
@@ -396,4 +416,128 @@ function exportChatQaCsv() {
   a.click();
   URL.revokeObjectURL(url);
   showToast("ส่งออก CSV คำถาม-คำตอบ Chatbot เรียบร้อยแล้ว!");
+}
+
+async function fetchActivityLogReport() {
+  const gasUrl = getGasUrl();
+  if (gasUrl) {
+    try {
+      const sep = gasUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${gasUrl}${sep}action=activity_list`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.rows) && json.rows.length > 0) {
+          activityLogRecords = json.rows;
+          populateActivityTypeFilter();
+          renderActivityLogTable();
+          return;
+        }
+      }
+    } catch (_) {
+      // Fallback to localStorage
+    }
+  }
+
+  activityLogRecords = window.ActivityLogger ? window.ActivityLogger.getLogs() : [];
+  populateActivityTypeFilter();
+  renderActivityLogTable();
+}
+
+function populateActivityTypeFilter() {
+  const sel = document.getElementById("activityTypeFilter");
+  if (!sel) return;
+  const current = sel.value;
+  const types = Array.from(new Set(activityLogRecords.map((r) => r.eventType).filter(Boolean))).sort();
+  sel.innerHTML = '<option value="all">ทุกประเภทกิจกรรม</option>';
+  types.forEach((tp) => {
+    const opt = document.createElement("option");
+    opt.value = tp;
+    opt.textContent = tp;
+    sel.appendChild(opt);
+  });
+  if (types.includes(current)) sel.value = current;
+}
+
+function getFilteredActivityLogs() {
+  const q = (document.getElementById("activitySearchInput")?.value || "").trim().toLowerCase();
+  const typeVal = document.getElementById("activityTypeFilter")?.value || "all";
+  return activityLogRecords.filter((r) => {
+    const matchType = typeVal === "all" || r.eventType === typeVal;
+    const matchQ =
+      !q ||
+      String(r.eventType).toLowerCase().includes(q) ||
+      String(r.detail).toLowerCase().includes(q) ||
+      String(r.page).toLowerCase().includes(q) ||
+      String(r.user).toLowerCase().includes(q);
+    return matchType && matchQ;
+  });
+}
+
+function renderActivityLogTable() {
+  const tbody = document.getElementById("adminActivityLogBody");
+  if (!tbody) return;
+  const list = getFilteredActivityLogs();
+  tbody.innerHTML = "";
+
+  if (!list.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);padding:1.25rem;">ยังไม่มีบันทึกกิจกรรม</td></tr>';
+    return;
+  }
+
+  list.slice(0, 200).forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${escapeHtml(r.date)} ${escapeHtml(r.time)}</td>
+      <td>${escapeHtml(r.page || "-")}</td>
+      <td style="font-family:'Prompt',sans-serif;">${escapeHtml(r.user || "GUEST")}</td>
+      <td><span class="badge-tag">${escapeHtml(r.eventType)}</span></td>
+      <td style="font-family:'Prompt',sans-serif;">${escapeHtml(r.detail)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function exportActivityLogFile() {
+  const list = getFilteredActivityLogs();
+  if (!list.length) {
+    showToast("ไม่มีข้อมูล Log สำหรับดาวน์โหลด");
+    return;
+  }
+  const text = list
+    .map((e) => `[${e.date} ${e.time}] [${e.page || "-"}] [${e.user || "GUEST"}] [${e.eventType}] ${e.detail}`)
+    .join("\n");
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ai-vibe-code-activity-${getTodayStr()}.log`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("ดาวน์โหลดไฟล์ .LOG เรียบร้อยแล้ว!");
+}
+
+function exportActivityCsvFile() {
+  const list = getFilteredActivityLogs();
+  if (!list.length) {
+    showToast("ไม่มีข้อมูล Log สำหรับส่งออก");
+    return;
+  }
+  const header = ["ลำดับ", "วันที่", "เวลา", "หน้าเว็บ", "ผู้ใช้งาน", "ประเภทกิจกรรม", "รายละเอียด"];
+  const lines = [header.join(",")];
+  list.forEach((r, idx) => {
+    const cols = [idx + 1, r.date, r.time, r.page, r.user, r.eventType, r.detail].map(
+      (v) => `"${String(v ?? "").replace(/"/g, '""')}"`
+    );
+    lines.push(cols.join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `ai-vibe-code-activity-${getTodayStr()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("ส่งออกไฟล์ CSV Activity Log เรียบร้อยแล้ว!");
 }
