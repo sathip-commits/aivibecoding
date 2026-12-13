@@ -24,7 +24,7 @@
         document.documentElement.style.fontSize = savedFontSize + "%";
       }
       var savedTemplate = localStorage.getItem("ai-vibe-template");
-      if (["cyber", "academic", "terminal", "sunset"].indexOf(savedTemplate) !== -1) {
+      if (["cyber", "academic", "terminal", "sunset", "ocean", "sakura"].indexOf(savedTemplate) !== -1) {
         document.documentElement.setAttribute("data-template", savedTemplate);
       }
     })();
@@ -70,10 +70,24 @@
           <div class="template-menu glass-card" id="templateMenu" role="menu" aria-label="ตัวเลือกเทมเพลต">
             <div class="template-menu-title" data-i18n="template.menuTitle">เลือก Template เว็บไซต์</div>
             <button class="template-option active" type="button" role="menuitemradio" aria-checked="true" data-template-value="cyber">
-              <span class="swatch-pair"><i style="background:#8b5cf6"></i><i style="background:#22d3ee"></i></span>
+              <span class="swatch-pair"><i style="background:#6366f1"></i><i style="background:#2dd4bf"></i></span>
               <span class="template-option-text">
-                <strong data-i18n="template.cyberName">Cyber Neon</strong>
-                <small data-i18n="template.cyberDesc">โมเดิร์นเทค ม่วง-ฟ้าเรืองแสง</small>
+                <strong data-i18n="template.cyberName">Cyber Aurora</strong>
+                <small data-i18n="template.cyberDesc">อินดิโก้-ฟ้ามินต์ โมเดิร์นพรีเมียม</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="ocean">
+              <span class="swatch-pair"><i style="background:#0ea5e9"></i><i style="background:#14b8a6"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.oceanName">Royal Ocean</strong>
+                <small data-i18n="template.oceanDesc">น้ำเงินทะเลลึก-เทอร์ควอยซ์ สบายตา</small>
+              </span>
+            </button>
+            <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="sakura">
+              <span class="swatch-pair"><i style="background:#f472b6"></i><i style="background:#a78bfa"></i></span>
+              <span class="template-option-text">
+                <strong data-i18n="template.sakuraName">Sakura Lavender</strong>
+                <small data-i18n="template.sakuraDesc">ชมพูซากุระ-ลาเวนเดอร์ ละมุนทันสมัย</small>
               </span>
             </button>
             <button class="template-option" type="button" role="menuitemradio" aria-checked="false" data-template-value="academic">

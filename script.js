@@ -31,8 +31,12 @@ const TRANSLATIONS = {
     "template.btn": "เทมเพลต",
     "template.aria": "เลือกเทมเพลตเว็บไซต์",
     "template.menuTitle": "เลือก Template เว็บไซต์",
-    "template.cyberName": "Cyber Neon",
-    "template.cyberDesc": "โมเดิร์นเทค ม่วง-ฟ้าเรืองแสง",
+    "template.cyberName": "Cyber Aurora",
+    "template.cyberDesc": "อินดิโก้-ฟ้ามินต์ โมเดิร์นพรีเมียม",
+    "template.oceanName": "Royal Ocean",
+    "template.oceanDesc": "น้ำเงินทะเลลึก-เทอร์ควอยซ์ สบายตา",
+    "template.sakuraName": "Sakura Lavender",
+    "template.sakuraDesc": "ชมพูซากุระ-ลาเวนเดอร์ ละมุนทันสมัย",
     "template.academicName": "Academic Classic",
     "template.academicDesc": "วิชาการ เรียบหรู น้ำเงิน-ทอง",
     "template.terminalName": "Matrix Terminal",
@@ -329,8 +333,12 @@ const TRANSLATIONS = {
     "template.btn": "Template",
     "template.aria": "Choose website template",
     "template.menuTitle": "Select Website Template",
-    "template.cyberName": "Cyber Neon",
-    "template.cyberDesc": "Modern tech, purple-cyan glow",
+    "template.cyberName": "Cyber Aurora",
+    "template.cyberDesc": "Premium indigo & aqua-mint glow",
+    "template.oceanName": "Royal Ocean",
+    "template.oceanDesc": "Deep sea blue & refreshing teal",
+    "template.sakuraName": "Sakura Lavender",
+    "template.sakuraDesc": "Soft sakura pink & lavender plum",
     "template.academicName": "Academic Classic",
     "template.academicDesc": "Clean university blue & gold",
     "template.terminalName": "Matrix Terminal",
@@ -628,7 +636,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* 0.15 Website Template Picker */
-const VALID_TEMPLATES = ["cyber", "academic", "terminal", "sunset"];
+const VALID_TEMPLATES = ["cyber", "ocean", "sakura", "academic", "terminal", "sunset"];
 let currentTemplate = "cyber";
 
 function initTemplatePicker() {
