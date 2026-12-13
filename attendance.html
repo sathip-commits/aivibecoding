@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเช็คชื่อเข้าชั้นเรียน (9 แผนก × 5 ชั้นปี × 5 ห้อง) | AI Vibe Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem("ai-vibe-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+      var savedTemplate = localStorage.getItem("ai-vibe-template");
+      if (["cyber", "academic", "terminal", "sunset", "ocean", "sakura", "candy", "space", "pixel", "forest"].indexOf(savedTemplate) !== -1) {
+        document.documentElement.setAttribute("data-template", savedTemplate);
+      }
+      var savedFontSize = parseInt(localStorage.getItem("ai-vibe-font-size"), 10);
+      if (savedFontSize >= 85 && savedFontSize <= 125) {
+        document.documentElement.style.fontSize = savedFontSize + "%";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <div class="brand-text">
+          <span class="brand-title">ระบบเช็คชื่อเข้าชั้นเรียน</span>
+          <span class="brand-code">9 แผนก • 5 ชั้นปี • 5 ห้อง (225 ห้อง)</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-sm btn-ghost">← หน้าหลัก</a>
+        <a href="admin.html" class="btn btn-sm btn-ghost">🔐 Admin รายงานผล</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section admin-main">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">CLASSROOM ROLL CALL • 9 DEPTS × 5 YEARS × 5 ROOMS</span>
+          <h1 class="section-title">เช็คชื่อนักเรียนเข้าชั้นเรียนโดยการติ๊ก</h1>
+          <p class="section-desc" id="roomSubtitle">เลือกแผนก ชั้นปี และห้องเรียน แล้วติ๊กหน้ารายชื่อนักเรียนที่มาเรียน</p>
+        </div>
+        <div class="admin-toolbar-btns">
+          <button type="button" class="btn btn-sm btn-primary" id="saveToSheetBtn">☁ บันทึกส่งเข้า Google Sheet</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="exportRoomCsvBtn">⬇ ส่งออก CSV ห้องนี้</button>
+        </div>
+      </div>
+
+      <!-- Selector Panel: Date, 9 Depts, 5 Years, 5 Rooms -->
+      <div class="glass-card roll-selector-card">
+        <div class="roll-selector-grid">
+          <div class="form-group">
+            <label for="rollDate">วันที่เช็คชื่อ</label>
+            <input type="date" id="rollDate" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="rollDept">แผนกวิชา (9 แผนก)</label>
+            <select id="rollDept" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="rollYear">ชั้นปี (5 ชั้นปี)</label>
+            <select id="rollYear" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="rollRoom">ห้องเรียน (5 ห้อง)</label>
+            <select id="rollRoom" class="form-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary for Selected Room -->
+      <div class="admin-kpi-grid">
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">นักเรียนทั้งหมดในห้อง</span>
+          <strong class="kpi-value" id="statTotal">0</strong>
+          <span class="kpi-sub" id="statRoomCode">-</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">มาเรียน (ติ๊กแล้ว)</span>
+          <strong class="kpi-value" id="statPresent">0</strong>
+          <span class="kpi-sub">คน</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">ยังไม่มา / ขาดเรียน</span>
+          <strong class="kpi-value" id="statAbsent">0</strong>
+          <span class="kpi-sub">คน</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">อัตราการเข้าเรียน</span>
+          <strong class="kpi-value" id="statPercent">0%</strong>
+          <div class="progress-track" style="margin-top:0.35rem;">
+            <div class="progress-fill" id="statProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roll Call Checklist Table -->
+      <div class="glass-card admin-table-card">
+        <div class="roll-toolbar">
+          <input
+            type="search"
+            id="rollSearchInput"
+            class="form-input"
+            placeholder="ค้นหารหัสนักเรียน หรือ ชื่อ-นามสกุล ในห้องนี้..."
+          />
+          <div class="roll-bulk-actions">
+            <button type="button" class="btn btn-sm btn-primary" id="checkAllBtn">✓ ติ๊กมาทั้งหมด</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="uncheckAllBtn">✕ ล้างติ๊กทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="checkin-table roll-table">
+            <thead>
+              <tr>
+                <th style="width:70px;text-align:center;">มาเรียน</th>
+                <th style="width:60px;">เลขที่</th>
+                <th>รหัสนักเรียน</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>แผนก / ชั้นปี / ห้อง</th>
+                <th style="width:120px;">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="rollTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="attendance.js"></script>
+</body>
+</html>

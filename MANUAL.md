@@ -11,6 +11,7 @@
 | **เว็บไซต์หลัก (GitHub Pages)** | https://sathip-commits.github.io/aivibecoding/ |
 | **หน้าแบบทดสอบ 10 ข้อ** | https://sathip-commits.github.io/aivibecoding/#quiz |
 | **หน้าเช็กชื่อเข้าเรียน** | https://sathip-commits.github.io/aivibecoding/#checkin |
+| **หน้าเช็คชื่อรายห้อง (9 แผนก × 5 ปี × 5 ห้อง)** | https://sathip-commits.github.io/aivibecoding/attendance.html |
 | **หน้า Admin รายงานผล** | https://sathip-commits.github.io/aivibecoding/admin.html |
 | **GitHub Repository** | https://github.com/sathip-commits/aivibecoding |
 | **Google Sheet เก็บข้อมูล** | https://docs.google.com/spreadsheets/d/1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs/edit |
@@ -22,9 +23,11 @@
 ```text
 projecsaree/
 ├── index.html               # หน้าเว็บไซต์หลักรายวิชา AI Vibe Code (CS-204)
+├── attendance.html          # หน้าเช็คชื่อเข้าชั้นเรียนแบบติ๊ก (9 แผนก × 5 ชั้นปี × 5 ห้อง)
 ├── admin.html               # หน้า Admin Dashboard รายงานผลการลงทะเบียน/คะแนนสอบ
 ├── style.css                # สไตล์หลัก, Dark/Light Mode และ 10 Templates
 ├── script.js                # ระบบโต้ตอบ, i18n (TH/EN), Chatbot, Quiz 10 ข้อ, Check-In
+├── attendance.js            # ระบบสร้างรายชื่อสมมติ 225 ห้อง, ติ๊กเช็คชื่อ, ส่งออก CSV & Sheet
 ├── admin.js                 # ระบบดึงข้อมูลสดจาก Google Sheet, กราฟรายวัน, ส่งออก CSV
 ├── google-apps-script.gs    # โค้ด Google Apps Script สำหรับรับ-ส่งข้อมูลกับ Google Sheet
 ├── MANUAL.md                # คู่มือการใช้งานและบันทึกการปรับปรุง (ไฟล์นี้)
@@ -82,6 +85,11 @@ projecsaree/
 - แสดง **KPI 4 การ์ด:** ยอดลงทะเบียนทั้งหมด, ลงทะเบียนวันนี้, นักศึกษาไม่ซ้ำรหัส, เวลาอัปเดตล่าสุด
 - แสดง **กราฟแท่งสรุปรายวัน**, ช่องค้นหารหัส/ชื่อ, ตัวกรองตามวันที่, ปุ่ม **ส่งออก CSV (Excel)** และปุ่ม **พิมพ์รายงาน (Print / PDF)**
 
+### 3.6 ระบบเช็คชื่อเข้าชั้นเรียนรายห้องแบบติ๊ก (`attendance.html`)
+- รองรับโครงสร้าง **9 แผนก × 5 ชั้นปี (ปี 1–5) × 5 ห้อง (ห้อง 1–5)** รวมทั้งหมด **225 ห้องเรียน** (สร้างรายชื่อนักเรียนสมมติและรหัสประจำตัวอัตโนมัติห้องละ 15 คน)
+- เช็คชื่อโดยการติ๊ก (`☑`) หรือคลิกที่แถวรายชื่อ พร้อมปุ่ม **ติ๊กมาทั้งหมด / ล้างติ๊กทั้งหมด**, ค้นหารายชื่อในห้อง, สรุปยอด **มา / ขาด / % การเข้าเรียน**
+- บันทึกสถานะแยกตามวันที่และห้องอัตโนมัติใน `localStorage`, ส่งสรุปเข้า **Google Sheet** และส่งออกเป็นไฟล์ **CSV** เฉพาะห้องได้
+
 ---
 
 ## 4. วิธีอัปเดต Google Apps Script (เมื่อมีการแก้ไข `google-apps-script.gs`)
@@ -110,4 +118,5 @@ projecsaree/
 | 2026-12-13 | `530b956`, `61c83e8`, `de78613` | เพิ่มระบบเช็กชื่ออัตโนมัติ (วันที่, เวลา, รหัสนักศึกษา, ชื่อ-นามสกุล) เชื่อม Google Sheet `1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs` ผ่าน Apps Script URL ถาวร |
 | 2026-12-13 | `21e27a3` | เพิ่มระบบ **Admin Dashboard (`admin.html`, `admin.js`)** รายงานผลการลงทะเบียน กราฟรายวัน ส่งออก CSV และอัปเดต `google-apps-script.gs` รองรับ `?action=list` |
 | 2026-12-13 | `429d7c8` | เพิ่มระบบ **แบบทดสอบวัดความเข้าใจ 10 ข้อ (`#quiz`)** ตรวจคะแนน เฉลยละเอียด และส่งคะแนนเข้า Google Sheet อัตโนมัติ |
-| 2026-12-13 | ล่าสุด | สร้างไฟล์คู่มือโครงการและ Changelog (`MANUAL.md`) เพื่ออัปเดตควบคู่ทุกครั้งที่มีการปรับปรุง |
+| 2026-12-13 | `3ae0619` | สร้างไฟล์คู่มือโครงการและ Changelog (`MANUAL.md`) เพื่ออัปเดตควบคู่ทุกครั้งที่มีการปรับปรุง |
+| 2026-12-13 | ล่าสุด | เพิ่มระบบเช็คชื่อเข้าชั้นเรียนแบบติ๊ก (`attendance.html`, `attendance.js`) รองรับ 9 แผนก × 5 ชั้นปี × 5 ห้อง (225 ห้อง) พร้อมรายชื่อสมมติ ส่งออก CSV และส่งสรุปเข้า Google Sheet |
