@@ -14,6 +14,7 @@ const TRANSLATIONS = {
     "nav.tools": "เครื่องมือ",
     "nav.showcase": "โปรเจกต์",
     "nav.grading": "เกณฑ์คะแนน",
+    "nav.checkin": "เช็กชื่อ",
     "nav.faq": "FAQ",
     "nav.instructor": "ผู้สอน",
     "nav.start": "เริ่มเรียนเลย",
@@ -244,6 +245,30 @@ const TRANSLATIONS = {
     "progress.markDone": "ทำเครื่องหมายว่าเรียนบทนี้แล้ว",
     "progress.allDoneToast": "ยินดีด้วย! คุณติ๊กเรียนครบทั้ง 8 บทเรียนแล้ว 🎉",
     "backToTop.aria": "กลับขึ้นด้านบน",
+    "checkin.title": "บันทึกการเข้าเรียนอัตโนมัติ",
+    "checkin.desc": "กรอกรหัสนักศึกษาเพื่อบันทึก วันที่ เวลา และรหัสนักศึกษา ลงใน Google Sheet รายวิชาโดยอัตโนมัติ",
+    "checkin.dateLabel": "วันที่",
+    "checkin.timeLabel": "เวลาปัจจุบัน",
+    "checkin.studentIdLabel": "รหัสนักศึกษา",
+    "checkin.studentIdPlaceholder": "เช่น 6712345678",
+    "checkin.submitBtn": "บันทึกเข้าเรียนอัตโนมัติ",
+    "checkin.openSheet": "เปิด Google Sheet ↗",
+    "checkin.configSummary": "ตั้งค่า Google Apps Script Web App URL (สำหรับผู้สอน)",
+    "checkin.saveUrl": "บันทึก URL",
+    "checkin.configHint": "นำโค้ดในไฟล์ google-apps-script.gs ไป Deploy เป็น Web App (Anyone) ใน Google Sheet แล้ววาง URL ที่นี่",
+    "checkin.logTitle": "ประวัติการบันทึกล่าสุด",
+    "checkin.clearLog": "ล้างรายการ",
+    "checkin.colDate": "วันที่",
+    "checkin.colTime": "เวลา",
+    "checkin.colId": "รหัสนักศึกษา",
+    "checkin.colStatus": "สถานะ",
+    "checkin.empty": "ยังไม่มีรายการบันทึก",
+    "checkin.statusSynced": "ส่งเข้า Sheet แล้ว",
+    "checkin.statusLocal": "บันทึกในเครื่อง",
+    "checkin.sending": "กำลังส่งข้อมูลไปยัง Google Sheet...",
+    "checkin.msgSynced": "✓ บันทึกข้อมูลเข้า Google Sheet เรียบร้อยแล้ว!",
+    "checkin.msgLocal": "✓ บันทึกในเครื่องแล้ว (กรุณาตั้งค่า Apps Script Web App URL เพื่อส่งเข้า Google Sheet อัตโนมัติ)",
+    "checkin.urlSaved": "บันทึก Google Apps Script URL เรียบร้อยแล้ว!",
     heroTypingSamples: [
       "สร้างเว็บแอปจัดการตารางเรียน รองรับ Dark Mode และบันทึกข้อมูลอัตโนมัติ...",
       "ออกแบบ Portfolio นักศึกษาแบบ Modern Tech พร้อมปุ่มสลับภาษา ไทย/อังกฤษ...",
@@ -324,6 +349,7 @@ const TRANSLATIONS = {
     "nav.tools": "Tools",
     "nav.showcase": "Projects",
     "nav.grading": "Grading",
+    "nav.checkin": "Check-In",
     "nav.faq": "FAQ",
     "nav.instructor": "Instructor",
     "nav.start": "Start Learning",
@@ -554,6 +580,30 @@ const TRANSLATIONS = {
     "progress.markDone": "Mark this module as completed",
     "progress.allDoneToast": "Congrats! You completed all 8 modules 🎉",
     "backToTop.aria": "Back to top",
+    "checkin.title": "Automatic Attendance Check-In",
+    "checkin.desc": "Enter your Student ID to automatically log Date, Time, and Student ID into the course Google Sheet.",
+    "checkin.dateLabel": "Date",
+    "checkin.timeLabel": "Current Time",
+    "checkin.studentIdLabel": "Student ID",
+    "checkin.studentIdPlaceholder": "e.g. 6712345678",
+    "checkin.submitBtn": "Auto Check-In Now",
+    "checkin.openSheet": "Open Google Sheet ↗",
+    "checkin.configSummary": "Configure Google Apps Script Web App URL (Instructor)",
+    "checkin.saveUrl": "Save URL",
+    "checkin.configHint": "Deploy google-apps-script.gs as a Web App (Anyone) in your Google Sheet and paste the URL here.",
+    "checkin.logTitle": "Recent Check-In Log",
+    "checkin.clearLog": "Clear",
+    "checkin.colDate": "Date",
+    "checkin.colTime": "Time",
+    "checkin.colId": "Student ID",
+    "checkin.colStatus": "Status",
+    "checkin.empty": "No check-in records yet",
+    "checkin.statusSynced": "Synced to Sheet",
+    "checkin.statusLocal": "Saved Locally",
+    "checkin.sending": "Sending record to Google Sheet...",
+    "checkin.msgSynced": "✓ Attendance synced to Google Sheet successfully!",
+    "checkin.msgLocal": "✓ Saved locally (set your Apps Script Web App URL below to sync directly to Google Sheet)",
+    "checkin.urlSaved": "Google Apps Script URL saved!",
     heroTypingSamples: [
       "Build a study schedule web app with Dark Mode and automatic local saving...",
       "Design a modern student portfolio with a Thai / English language switcher...",
@@ -648,6 +698,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollProgressAndTopBtn();
   initHeroTypingEffect();
   initStudyProgressTracker();
+  initGoogleSheetCheckIn();
   applyLanguage(currentLang);
 });
 
@@ -868,6 +919,7 @@ function applyLanguage(lang) {
   syncToggleAllLabel();
   syncChatbotLanguage();
   syncStudyProgressLanguage();
+  renderCheckinLog();
   resetHeroTypingForLanguage();
   renderPrompt();
 }
@@ -1550,4 +1602,170 @@ function syncStudyProgressLanguage() {
     topBtn.setAttribute("aria-label", t("backToTop.aria"));
     topBtn.setAttribute("title", t("backToTop.aria"));
   }
+}
+
+/* 12. Automatic Date/Time/Student ID Logger (Google Sheets) */
+const GOOGLE_SHEET_ID = "1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs";
+// วาง Google Apps Script Web App URL ถาวรที่นี่หลัง Deploy:
+const DEFAULT_GAS_WEB_APP_URL = "";
+const GAS_URL_STORAGE_KEY = "ai-vibe-gas-url";
+const CHECKIN_LOG_KEY = "ai-vibe-checkin-log";
+const LAST_STUDENT_ID_KEY = "ai-vibe-last-student-id";
+
+function getGasWebAppUrl() {
+  return (localStorage.getItem(GAS_URL_STORAGE_KEY) || DEFAULT_GAS_WEB_APP_URL || "").trim();
+}
+
+function initGoogleSheetCheckIn() {
+  const dateEl = document.getElementById("liveDate");
+  const timeEl = document.getElementById("liveTime");
+  const form = document.getElementById("checkinForm");
+  const studentInput = document.getElementById("studentIdInput");
+  const statusEl = document.getElementById("checkinStatus");
+  const gasInput = document.getElementById("gasUrlInput");
+  const saveGasBtn = document.getElementById("saveGasUrlBtn");
+  const clearBtn = document.getElementById("clearCheckinLogBtn");
+
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function getNowParts() {
+    const now = new Date();
+    const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    return { date, time };
+  }
+
+  function updateClock() {
+    const { date, time } = getNowParts();
+    if (dateEl) dateEl.textContent = date;
+    if (timeEl) timeEl.textContent = time;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  if (studentInput) {
+    const lastId = localStorage.getItem(LAST_STUDENT_ID_KEY);
+    if (lastId) studentInput.value = lastId;
+  }
+
+  if (gasInput) {
+    gasInput.value = getGasWebAppUrl();
+  }
+
+  if (saveGasBtn && gasInput) {
+    saveGasBtn.addEventListener("click", () => {
+      const val = gasInput.value.trim();
+      if (val) {
+        localStorage.setItem(GAS_URL_STORAGE_KEY, val);
+      } else {
+        localStorage.removeItem(GAS_URL_STORAGE_KEY);
+      }
+      showToast(t("checkin.urlSaved"));
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem(CHECKIN_LOG_KEY);
+      renderCheckinLog();
+    });
+  }
+
+  if (form && studentInput) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const studentId = studentInput.value.trim();
+      if (!studentId) return;
+
+      localStorage.setItem(LAST_STUDENT_ID_KEY, studentId);
+      const { date, time } = getNowParts();
+      const gasUrl = getGasWebAppUrl();
+      let synced = false;
+
+      if (gasUrl) {
+        if (statusEl) statusEl.textContent = t("checkin.sending");
+        try {
+          await fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              sheetId: GOOGLE_SHEET_ID,
+              date,
+              time,
+              studentId,
+              source: "AI Vibe Code Website"
+            })
+          });
+          synced = true;
+        } catch (_) {
+          synced = false;
+        }
+      }
+
+      const logs = loadCheckinLogs();
+      logs.unshift({ date, time, studentId, synced });
+      localStorage.setItem(CHECKIN_LOG_KEY, JSON.stringify(logs.slice(0, 30)));
+      renderCheckinLog();
+
+      if (statusEl) {
+        statusEl.textContent = synced ? t("checkin.msgSynced") : t("checkin.msgLocal");
+      }
+      showToast(synced ? t("checkin.msgSynced") : t("checkin.statusLocal"));
+    });
+  }
+
+  renderCheckinLog();
+}
+
+function loadCheckinLogs() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHECKIN_LOG_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function renderCheckinLog() {
+  const tbody = document.getElementById("checkinLogBody");
+  if (!tbody) return;
+  const logs = loadCheckinLogs();
+  tbody.innerHTML = "";
+
+  if (!logs.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 4;
+    td.style.color = "var(--text-secondary)";
+    td.style.textAlign = "center";
+    td.textContent = t("checkin.empty");
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  logs.forEach((row) => {
+    const tr = document.createElement("tr");
+    const badgeClass = row.synced ? "synced" : "local";
+    const badgeText = row.synced ? t("checkin.statusSynced") : t("checkin.statusLocal");
+    tr.innerHTML = `
+      <td>${escapeHtml(row.date)}</td>
+      <td>${escapeHtml(row.time)}</td>
+      <td>${escapeHtml(row.studentId)}</td>
+      <td><span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

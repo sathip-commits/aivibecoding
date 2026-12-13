@@ -1848,6 +1848,169 @@ a {
   flex-wrap: wrap;
 }
 
+/* Student Check-In (Google Sheets) */
+.checkin-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+}
+
+.checkin-form-card,
+.checkin-log-card {
+  padding: 1.75rem;
+}
+
+.live-clock-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.clock-pill {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.clock-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.clock-pill strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  color: var(--accent-cyan);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-input:focus {
+  border-color: var(--accent-cyan);
+}
+
+.checkin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.checkin-status-box {
+  margin-top: 1rem;
+  font-size: 0.86rem;
+  color: var(--accent-cyan);
+  min-height: 1.4em;
+}
+
+.sheet-config-details {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.sheet-config-details summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.sheet-config-body {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sheet-id-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.config-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.config-input-row .form-input {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.checkin-table-wrap {
+  overflow-x: auto;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.checkin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.checkin-table th,
+.checkin-table td {
+  padding: 0.65rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.checkin-table th {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+.checkin-table td {
+  font-family: "JetBrains Mono", "Prompt", monospace;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-family: "Prompt", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.status-badge.synced {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.status-badge.local {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .status-badge.synced {
+  color: #047857;
+}
+
+[data-theme="light"] .status-badge.local {
+  color: #b45309;
+}
+
 /* FAQ List */
 .faq-list {
   display: flex;
@@ -2505,7 +2668,8 @@ a {
   .section-split,
   .playground-grid,
   .grading-grid,
-  .showcase-grid {
+  .showcase-grid,
+  .checkin-grid {
     grid-template-columns: 1fr;
   }
 

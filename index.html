@@ -57,6 +57,7 @@
         <a href="#tools" class="nav-link" data-i18n="nav.tools">เครื่องมือ</a>
         <a href="#showcase" class="nav-link" data-i18n="nav.showcase">โปรเจกต์</a>
         <a href="#grading" class="nav-link" data-i18n="nav.grading">เกณฑ์คะแนน</a>
+        <a href="#checkin" class="nav-link" data-i18n="nav.checkin">เช็กชื่อ</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="#instructor" class="nav-link" data-i18n="nav.instructor">ผู้สอน</a>
       </nav>
@@ -808,6 +809,101 @@
     </section>
 
     <!-- FAQ Section -->
+    <section class="section" id="checkin">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">AUTO ATTENDANCE • GOOGLE SHEETS</span>
+          <h2 class="section-title" data-i18n="checkin.title">บันทึกการเข้าเรียนอัตโนมัติ</h2>
+          <p class="section-desc" data-i18n="checkin.desc">
+            กรอกรหัสนักศึกษาเพื่อบันทึก วันที่ เวลา และรหัสนักศึกษา ลงใน Google Sheet รายวิชาโดยอัตโนมัติ
+          </p>
+        </div>
+
+        <div class="checkin-grid reveal">
+          <div class="glass-card checkin-form-card">
+            <div class="live-clock-bar">
+              <div class="clock-pill">
+                <span class="clock-label" data-i18n="checkin.dateLabel">วันที่</span>
+                <strong id="liveDate">--/--/----</strong>
+              </div>
+              <div class="clock-pill">
+                <span class="clock-label" data-i18n="checkin.timeLabel">เวลาปัจจุบัน</span>
+                <strong id="liveTime">--:--:--</strong>
+              </div>
+            </div>
+
+            <form id="checkinForm" class="checkin-form" autocomplete="off">
+              <div class="form-group">
+                <label for="studentIdInput" data-i18n="checkin.studentIdLabel">รหัสนักศึกษา</label>
+                <input
+                  type="text"
+                  id="studentIdInput"
+                  class="form-input"
+                  placeholder="เช่น 6712345678"
+                  data-i18n-placeholder="checkin.studentIdPlaceholder"
+                  required
+                />
+              </div>
+
+              <div class="checkin-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="checkinSubmitBtn" data-i18n="checkin.submitBtn">บันทึกเข้าเรียนอัตโนมัติ</button>
+                <a
+                  href="https://docs.google.com/spreadsheets/d/1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs/edit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost btn-lg"
+                  data-i18n="checkin.openSheet"
+                >เปิด Google Sheet ↗</a>
+              </div>
+            </form>
+
+            <div class="checkin-status-box" id="checkinStatus" role="status" aria-live="polite"></div>
+
+            <details class="sheet-config-details">
+              <summary data-i18n="checkin.configSummary">ตั้งค่า Google Apps Script Web App URL (สำหรับผู้สอน)</summary>
+              <div class="sheet-config-body">
+                <p class="sheet-id-note">
+                  Sheet ID: <code class="inline-code">1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs</code>
+                </p>
+                <div class="config-input-row">
+                  <input
+                    type="url"
+                    id="gasUrlInput"
+                    class="form-input"
+                    placeholder="https://script.google.com/macros/s/.../exec"
+                  />
+                  <button type="button" class="btn btn-sm btn-primary" id="saveGasUrlBtn" data-i18n="checkin.saveUrl">บันทึก URL</button>
+                </div>
+                <p class="helper-note" data-i18n="checkin.configHint">
+                  นำโค้ดในไฟล์ google-apps-script.gs ไป Deploy เป็น Web App (Anyone) ใน Google Sheet แล้ววาง URL ที่นี่
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="glass-card checkin-log-card">
+            <div class="output-header">
+              <span class="output-title" data-i18n="checkin.logTitle">ประวัติการบันทึกล่าสุด</span>
+              <button type="button" class="copy-mini" id="clearCheckinLogBtn" data-i18n="checkin.clearLog">ล้างรายการ</button>
+            </div>
+            <div class="checkin-table-wrap">
+              <table class="checkin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="checkin.colDate">วันที่</th>
+                    <th data-i18n="checkin.colTime">เวลา</th>
+                    <th data-i18n="checkin.colId">รหัสนักศึกษา</th>
+                    <th data-i18n="checkin.colStatus">สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="checkinLogBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
         <div class="section-header reveal">
