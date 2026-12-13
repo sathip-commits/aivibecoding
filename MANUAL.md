@@ -13,7 +13,9 @@
 | **หน้าเช็กชื่อเข้าเรียน** | https://sathip-commits.github.io/aivibecoding/#checkin |
 | **หน้าเช็คชื่อรายห้อง (9 แผนก × 5 ปี × 5 ห้อง)** | https://sathip-commits.github.io/aivibecoding/attendance.html |
 | **หน้า Admin รายงานผล** | https://sathip-commits.github.io/aivibecoding/admin.html |
-| **GitHub Repository** | https://github.com/sathip-commits/aivibecoding |
+| **GitHub Repository (หลัก)** | https://github.com/sathip-commits/aivibecoding |
+| **GitHub Repository (สำเนา v2)** | https://github.com/sathip-commits/aivibecoding-v2 |
+| **เว็บไซต์สำเนา v2 (GitHub Pages)** | https://sathip-commits.github.io/aivibecoding-v2/ |
 | **Google Sheet เก็บข้อมูล** | https://docs.google.com/spreadsheets/d/1c3O2mdt1PPdMo-ZJVdp8jqEhEkh22YyQ18wtar_mxSs/edit |
 
 ---
@@ -123,4 +125,5 @@ projecsaree/
 | 2026-12-13 | `e0ac24d` | เพิ่มระบบเช็คชื่อเข้าชั้นเรียนแบบติ๊ก (`attendance.html`, `attendance.js`) รองรับ 9 แผนก × 5 ชั้นปี × 5 ห้อง (225 ห้อง) พร้อมรายชื่อสมมติ ส่งออก CSV และส่งสรุปเข้า Google Sheet |
 | 2026-12-13 | `46251b9` | เพิ่มระบบส่งข้อความแจ้งเตือนครูที่ปรึกษาอัตโนมัติใน `attendance.html` เมื่อมีนักเรียนขาดเรียนตั้งแต่ 1 คนขึ้นไป (ส่งเข้า Google Sheet, LINE, อีเมล, คัดลอกข้อความ) พร้อมอัปเดต `MANUAL.md` |
 | 2026-12-13 | `1c92740` | เพิ่มระบบเก็บข้อมูลบทสนทนาของ Chatbot (`localStorage` + ส่งบันทึกคำถาม-คำตอบเข้า Google Sheet อัตโนมัติ + ปุ่มส่งออก CSV) และอัปเดต `MANUAL.md` |
-| 2026-12-13 | ล่าสุด | อัปเกรดระบบเก็บข้อมูล Chatbot ให้บันทึก **คำถามและคำตอบฉบับเต็มแยกคอลัมน์** ลงชีต `Chatbot_Logs` ใน Google Sheet, แสดงตารางรายงาน Q&A ใน `admin.html`, ส่งออก CSV แยกคอลัมน์ Q&A และอัปเดต `MANUAL.md` |
+| 2026-12-13 | `1739bff` | อัปเกรดระบบเก็บข้อมูล Chatbot ให้บันทึก **คำถามและคำตอบฉบับเต็มแยกคอลัมน์** ลงชีต `Chatbot_Logs` ใน Google Sheet, แสดงตารางรายงาน Q&A ใน `admin.html`, ส่งออก CSV แยกคอลัมน์ Q&A และอัปเดต `MANUAL.md` |
+| 2026-12-13 | ล่าสุด | สำเนาโปรเจกต์ทั้งหมดไปสร้าง GitHub Repository ใหม่ (`sathip-commits/aivibecoding-v2`) พร้อมเปิดใช้งาน GitHub Pages และอัปเดต `MANUAL.md` |
