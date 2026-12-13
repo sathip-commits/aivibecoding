@@ -519,14 +519,15 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.05rem;
 }
 
 .nav-link {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   transition: color var(--transition);
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-link:hover,
@@ -1324,6 +1325,127 @@ a {
   color: var(--text-secondary);
 }
 
+/* Student Project Showcase */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+}
+
+.filter-tab.active {
+  background: var(--gradient-brand);
+  color: #060913;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+[data-theme="light"] .filter-tab.active {
+  color: #ffffff;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.showcase-card {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.showcase-card.is-hidden {
+  display: none;
+}
+
+.showcase-card:hover {
+  transform: translateY(-4px);
+}
+
+.showcase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.level-pill {
+  font-size: 0.74rem;
+  color: var(--accent-cyan);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.showcase-card h3 {
+  font-size: 1.12rem;
+}
+
+.showcase-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.showcase-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.showcase-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* FAQ List */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  overflow: hidden;
+}
+
+.faq-item.is-open .accordion-icon {
+  transform: rotate(45deg);
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
+}
+
+.faq-item.is-open .accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-item.is-open .accordion-content {
+  padding-bottom: 1.35rem;
+}
+
 /* Grading */
 .grading-grid {
   display: grid;
@@ -1918,7 +2040,8 @@ a {
   .hero-grid,
   .section-split,
   .playground-grid,
-  .grading-grid {
+  .grading-grid,
+  .showcase-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1933,7 +2056,7 @@ a {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: absolute;
     top: 72px;
@@ -1959,7 +2082,9 @@ a {
   .nav-actions .btn-primary {
     display: none;
   }
+}
 
+@media (max-width: 768px) {
   .theme-label,
   .template-btn-label {
     display: none;

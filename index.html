@@ -49,10 +49,12 @@
 
       <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
         <a href="#about" class="nav-link" data-i18n="nav.about">เกี่ยวกับวิชา</a>
-        <a href="#syllabus" class="nav-link" data-i18n="nav.syllabus">เนื้อหาบทเรียน</a>
+        <a href="#syllabus" class="nav-link" data-i18n="nav.syllabus">บทเรียน</a>
         <a href="#playground" class="nav-link" data-i18n="nav.playground">Prompt Lab</a>
         <a href="#tools" class="nav-link" data-i18n="nav.tools">เครื่องมือ</a>
+        <a href="#showcase" class="nav-link" data-i18n="nav.showcase">โปรเจกต์</a>
         <a href="#grading" class="nav-link" data-i18n="nav.grading">เกณฑ์คะแนน</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="#instructor" class="nav-link" data-i18n="nav.instructor">ผู้สอน</a>
       </nav>
 
@@ -604,6 +606,91 @@
       </div>
     </section>
 
+    <!-- Student Project Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">PROJECT SHOWCASE</span>
+            <h2 class="section-title" data-i18n="showcase.title">ไอเดียและตัวอย่างโปรเจกต์นักศึกษา</h2>
+            <p class="section-desc" data-i18n="showcase.desc">ตัวอย่างผลงานที่สร้างได้จริงในรายวิชา พร้อมปุ่มคัดลอก Starter Prompt เพื่อนำไปต่อยอด</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="กรองหมวดหมู่โปรเจกต์">
+            <button type="button" class="filter-tab active" data-filter="all" data-i18n="showcase.fAll">ทั้งหมด</button>
+            <button type="button" class="filter-tab" data-filter="study" data-i18n="showcase.fStudy">การเรียน</button>
+            <button type="button" class="filter-tab" data-filter="campus" data-i18n="showcase.fCampus">ชีวิตมหาลัย</button>
+            <button type="button" class="filter-tab" data-filter="productivity" data-i18n="showcase.fProd">Productivity</button>
+          </div>
+        </div>
+
+        <div class="showcase-grid" id="showcaseGrid">
+          <article class="glass-card showcase-card reveal" data-category="study">
+            <div class="showcase-top">
+              <span class="badge-tag" data-i18n="showcase.fStudy">การเรียน</span>
+              <span class="level-pill" data-i18n="showcase.levelEasy">ระดับเริ่มต้น</span>
+            </div>
+            <h3 data-i18n="showcase.p1Title">Flashcard &amp; Smart Quiz Helper</h3>
+            <p data-i18n="showcase.p1Desc">เว็บสร้างบัตรคำศัพท์และแบบทดสอบจำลองข้อสอบ พร้อมระบบนับคะแนนและบันทึกสถิติการทบทวนในเครื่อง</p>
+            <div class="showcase-footer">
+              <div class="showcase-tags">
+                <span class="tag">HTML/JS</span>
+                <span class="tag">localStorage</span>
+              </div>
+              <button type="button" class="copy-mini showcase-copy" data-showcase-key="flashcard" data-i18n="showcase.copyStarter">คัดลอก Prompt</button>
+            </div>
+          </article>
+
+          <article class="glass-card showcase-card reveal" data-category="campus">
+            <div class="showcase-top">
+              <span class="badge-tag" data-i18n="showcase.fCampus">ชีวิตมหาลัย</span>
+              <span class="level-pill" data-i18n="showcase.levelMid">ระดับกลาง</span>
+            </div>
+            <h3 data-i18n="showcase.p2Title">Campus Event &amp; Club Hub</h3>
+            <p data-i18n="showcase.p2Desc">เว็บศูนย์รวมกิจกรรมชมรม ค้นหาตามหมวดหมู่ บุ๊กมาร์กกิจกรรมที่สนใจ และแชร์ลิงก์ผ่าน QR Code ได้</p>
+            <div class="showcase-footer">
+              <div class="showcase-tags">
+                <span class="tag">Filter UI</span>
+                <span class="tag">Responsive</span>
+              </div>
+              <button type="button" class="copy-mini showcase-copy" data-showcase-key="campus" data-i18n="showcase.copyStarter">คัดลอก Prompt</button>
+            </div>
+          </article>
+
+          <article class="glass-card showcase-card reveal" data-category="productivity">
+            <div class="showcase-top">
+              <span class="badge-tag" data-i18n="showcase.fProd">Productivity</span>
+              <span class="level-pill" data-i18n="showcase.levelEasy">ระดับเริ่มต้น</span>
+            </div>
+            <h3 data-i18n="showcase.p3Title">Pomodoro Focus &amp; Task Board</h3>
+            <p data-i18n="showcase.p3Desc">ตัวจับเวลาโฟกัสอ่านหนังสือแบบ Pomodoro คู่กับรายการงานที่ต้องทำ พร้อมเสียงแจ้งเตือนและธีมสบายตา</p>
+            <div class="showcase-footer">
+              <div class="showcase-tags">
+                <span class="tag">Timer</span>
+                <span class="tag">Dark/Light</span>
+              </div>
+              <button type="button" class="copy-mini showcase-copy" data-showcase-key="pomodoro" data-i18n="showcase.copyStarter">คัดลอก Prompt</button>
+            </div>
+          </article>
+
+          <article class="glass-card showcase-card reveal" data-category="productivity">
+            <div class="showcase-top">
+              <span class="badge-tag" data-i18n="showcase.fProd">Productivity</span>
+              <span class="level-pill" data-i18n="showcase.levelMid">ระดับกลาง</span>
+            </div>
+            <h3 data-i18n="showcase.p4Title">Student Budget &amp; Expense Tracker</h3>
+            <p data-i18n="showcase.p4Desc">บันทึกรายรับ-รายจ่ายประจำเดือนของนักศึกษา สรุปยอดแยกหมวดหมู่ด้วยกราฟและส่งออกข้อมูลเป็น CSV</p>
+            <div class="showcase-footer">
+              <div class="showcase-tags">
+                <span class="tag">Charts</span>
+                <span class="tag">CSV Export</span>
+              </div>
+              <button type="button" class="copy-mini showcase-copy" data-showcase-key="budget" data-i18n="showcase.copyStarter">คัดลอก Prompt</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Grading & Assessment -->
     <section class="section" id="grading">
       <div class="container">
@@ -660,6 +747,67 @@
               <li>เกณฑ์ผ่านรายวิชา: คะแนนรวมไม่ต่ำกว่า <strong>50%</strong> และส่งโปรเจกต์จบครบถ้วน</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title" data-i18n="faq.title">คำถามที่พบบ่อย</h2>
+          <p class="section-desc" data-i18n="faq.desc">คำตอบสำหรับข้อสงสัยยอดฮิตก่อนลงทะเบียนและระหว่างเรียนรายวิชา AI Vibe Code</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <article class="faq-item glass-card reveal is-open">
+            <button class="accordion-header faq-header" type="button" aria-expanded="true">
+              <h3 class="module-title" data-i18n="faq.q1">ไม่มีพื้นฐานการเขียนโปรแกรมเลย สามารถเรียนวิชานี้ได้ไหม?</h3>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <p data-i18n="faq.a1">เรียนได้แน่นอนครับ วิชานี้ออกแบบมาสำหรับผู้เริ่มต้นโดยเฉพาะ ไม่มีวิชาบังคับก่อน โดยจะปูพื้นฐานแนวคิดเว็บ (HTML/CSS/JS) ควบคู่กับการสื่อสารสั่งงาน AI ทีละขั้นตอน</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card reveal">
+            <button class="accordion-header faq-header" type="button" aria-expanded="false">
+              <h3 class="module-title" data-i18n="faq.q2">จำเป็นต้องเสียเงินสมัครเครื่องมือ AI แบบ Pro หรือไม่?</h3>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <p data-i18n="faq.a2">ไม่จำเป็นครับ เครื่องมือ AI Coding ยุคใหม่และบริการ Deploy (เช่น GitHub Pages, Vercel, Netlify) มีแพ็กเกจฟรีและสิทธิ์สำหรับนักศึกษาที่เพียงพอต่อการทำ Lab และโปรเจกต์จบทั้งหมด</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card reveal">
+            <button class="accordion-header faq-header" type="button" aria-expanded="false">
+              <h3 class="module-title" data-i18n="faq.q3">คอมพิวเตอร์หรือโน้ตบุ๊กสเปกธรรมดาใช้เรียนได้หรือเปล่า?</h3>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <p data-i18n="faq.a3">ใช้ได้สบายครับ เพราะโมเดล AI ประมวลผลบนคลาวด์ และโปรเจกต์ในรายวิชาเป็นเว็บมาตรฐาน HTML/CSS/JS ที่รันบนเบราว์เซอร์ได้ทันที ไม่ต้องใช้การ์ดจอแรงๆ นอกจากนี้ในห้อง Lab 302 ยังมีเครื่องคอมพิวเตอร์เตรียมไว้ให้ด้วย</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item glass-card reveal">
+            <button class="accordion-header faq-header" type="button" aria-expanded="false">
+              <h3 class="module-title" data-i18n="faq.q4">ถ้าให้ AI เขียนโค้ดให้ทั้งหมด อาจารย์จะให้คะแนนจากอะไร?</h3>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <p data-i18n="faq.a4">ประเมินจากคุณภาพของผลลัพธ์ การใช้งานได้จริงโดยไม่มีบั๊ก ความชัดเจนของ Prompt Log ที่แสดงกระบวนการคิด และการที่ผู้เรียนสามารถอธิบายโครงสร้างและการทำงานของโค้ดที่ส่งได้อย่างเข้าใจครับ</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

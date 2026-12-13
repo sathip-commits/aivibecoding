@@ -9,10 +9,12 @@ const TRANSLATIONS = {
     pageTitle: "AI Vibe Code | รายวิชาการพัฒนาซอฟต์แวร์ด้วยพลัง AI",
     pageDesc: "เว็บไซต์รายวิชา AI Vibe Code (CS-204) เรียนรู้แนวคิด เครื่องมือ และเทคนิคการเขียน Prompt เพื่อสร้างซอฟต์แวร์และเว็บแอปพลิเคชันร่วมกับ AI",
     "nav.about": "เกี่ยวกับวิชา",
-    "nav.syllabus": "เนื้อหาบทเรียน",
+    "nav.syllabus": "บทเรียน",
     "nav.playground": "Prompt Lab",
     "nav.tools": "เครื่องมือ",
+    "nav.showcase": "โปรเจกต์",
     "nav.grading": "เกณฑ์คะแนน",
+    "nav.faq": "FAQ",
     "nav.instructor": "ผู้สอน",
     "nav.start": "เริ่มเรียนเลย",
     "theme.toLight": "กลางวัน",
@@ -167,6 +169,39 @@ const TRANSLATIONS = {
     "tools.t2Desc": "พื้นฐานมาตรฐานเว็บที่เปิดดูได้ทันทีในทุกเบราว์เซอร์ และเป็นภาษาที่ AI เขียนได้แม่นยำที่สุด",
     "tools.t3Desc": "จัดเก็บประวัติการแก้ไขโค้ด ย้อนกลับได้เมื่อทดลองไอเดียใหม่ และใช้ส่งงานประจำสัปดาห์",
     "tools.t4Desc": "เผยแพร่เว็บไซต์ขึ้นอินเทอร์เน็ตฟรี ได้ลิงก์ HTTPS พร้อมใช้งานจริงภายในไม่กี่คลิก",
+    "showcase.title": "ไอเดียและตัวอย่างโปรเจกต์นักศึกษา",
+    "showcase.desc": "ตัวอย่างผลงานที่สร้างได้จริงในรายวิชา พร้อมปุ่มคัดลอก Starter Prompt เพื่อนำไปต่อยอด",
+    "showcase.fAll": "ทั้งหมด",
+    "showcase.fStudy": "การเรียน",
+    "showcase.fCampus": "ชีวิตมหาลัย",
+    "showcase.fProd": "Productivity",
+    "showcase.levelEasy": "ระดับเริ่มต้น",
+    "showcase.levelMid": "ระดับกลาง",
+    "showcase.copyStarter": "คัดลอก Prompt",
+    "showcase.p1Title": "Flashcard & Smart Quiz Helper",
+    "showcase.p1Desc": "เว็บสร้างบัตรคำศัพท์และแบบทดสอบจำลองข้อสอบ พร้อมระบบนับคะแนนและบันทึกสถิติการทบทวนในเครื่อง",
+    "showcase.p2Title": "Campus Event & Club Hub",
+    "showcase.p2Desc": "เว็บศูนย์รวมกิจกรรมชมรม ค้นหาตามหมวดหมู่ บุ๊กมาร์กกิจกรรมที่สนใจ และแชร์ลิงก์ผ่าน QR Code ได้",
+    "showcase.p3Title": "Pomodoro Focus & Task Board",
+    "showcase.p3Desc": "ตัวจับเวลาโฟกัสอ่านหนังสือแบบ Pomodoro คู่กับรายการงานที่ต้องทำ พร้อมเสียงแจ้งเตือนและธีมสบายตา",
+    "showcase.p4Title": "Student Budget & Expense Tracker",
+    "showcase.p4Desc": "บันทึกรายรับ-รายจ่ายประจำเดือนของนักศึกษา สรุปยอดแยกหมวดหมู่ด้วยกราฟและส่งออกข้อมูลเป็น CSV",
+    "faq.title": "คำถามที่พบบ่อย",
+    "faq.desc": "คำตอบสำหรับข้อสงสัยยอดฮิตก่อนลงทะเบียนและระหว่างเรียนรายวิชา AI Vibe Code",
+    "faq.q1": "ไม่มีพื้นฐานการเขียนโปรแกรมเลย สามารถเรียนวิชานี้ได้ไหม?",
+    "faq.a1": "เรียนได้แน่นอนครับ วิชานี้ออกแบบมาสำหรับผู้เริ่มต้นโดยเฉพาะ ไม่มีวิชาบังคับก่อน โดยจะปูพื้นฐานแนวคิดเว็บ (HTML/CSS/JS) ควบคู่กับการสื่อสารสั่งงาน AI ทีละขั้นตอน",
+    "faq.q2": "จำเป็นต้องเสียเงินสมัครเครื่องมือ AI แบบ Pro หรือไม่?",
+    "faq.a2": "ไม่จำเป็นครับ เครื่องมือ AI Coding ยุคใหม่และบริการ Deploy (เช่น GitHub Pages, Vercel, Netlify) มีแพ็กเกจฟรีและสิทธิ์สำหรับนักศึกษาที่เพียงพอต่อการทำ Lab และโปรเจกต์จบทั้งหมด",
+    "faq.q3": "คอมพิวเตอร์หรือโน้ตบุ๊กสเปกธรรมดาใช้เรียนได้หรือเปล่า?",
+    "faq.a3": "ใช้ได้สบายครับ เพราะโมเดล AI ประมวลผลบนคลาวด์ และโปรเจกต์ในรายวิชาเป็นเว็บมาตรฐาน HTML/CSS/JS ที่รันบนเบราว์เซอร์ได้ทันที ไม่ต้องใช้การ์ดจอแรงๆ นอกจากนี้ในห้อง Lab 302 ยังมีเครื่องคอมพิวเตอร์เตรียมไว้ให้ด้วย",
+    "faq.q4": "ถ้าให้ AI เขียนโค้ดให้ทั้งหมด อาจารย์จะให้คะแนนจากอะไร?",
+    "faq.a4": "ประเมินจากคุณภาพของผลลัพธ์ การใช้งานได้จริงโดยไม่มีบั๊ก ความชัดเจนของ Prompt Log ที่แสดงกระบวนการคิด และการที่ผู้เรียนสามารถอธิบายโครงสร้างและการทำงานของโค้ดที่ส่งได้อย่างเข้าใจครับ",
+    showcasePrompts: {
+      flashcard: "ช่วยสร้างเว็บแอป Flashcard & Smart Quiz Helper ด้วย HTML/CSS/JS ที่ให้ผู้ใช้เพิ่มชุดคำศัพท์ พลิกการ์ดทบทวน ทดสอบแบบปรนัยพร้อมนับคะแนน และบันทึกข้อมูลใน localStorage",
+      campus: "ช่วยสร้างเว็บ Campus Event & Club Hub ด้วย HTML/CSS/JS แสดงรายการกิจกรรมชมรม มีช่องค้นหา ตัวกรองหมวดหมู่ ปุ่มบุ๊กมาร์กกิจกรรมที่สนใจ และรองรับหน้าจอมือถือ",
+      pomodoro: "ช่วยสร้างเว็บ Pomodoro Focus & Task Board ด้วย HTML/CSS/JS ที่มีนาฬิกานับถอยหลัง 25/5 นาที รายการ To-Do ที่ติ๊กเสร็จได้ และปุ่มสลับโหมดกลางวัน/กลางคืน",
+      budget: "ช่วยสร้างเว็บ Student Budget & Expense Tracker ด้วย HTML/CSS/JS สำหรับบันทึกรายรับ-รายจ่าย แยกหมวดหมู่ แสดงสรุปยอดและกราฟแท่ง พร้อมปุ่มส่งออกเป็นไฟล์ CSV"
+    },
     "grading.title": "เกณฑ์การวัดผลและประเมินผล",
     "grading.desc": "เน้นการลงมือปฏิบัติจริง ความเข้าใจในโค้ดที่สร้าง และการประยุกต์ใช้ AI อย่างมีคุณภาพ",
     "grading.breakdownTitle": "สัดส่วนคะแนนรวม 100%",
@@ -266,7 +301,9 @@ const TRANSLATIONS = {
     "nav.syllabus": "Syllabus",
     "nav.playground": "Prompt Lab",
     "nav.tools": "Tools",
+    "nav.showcase": "Projects",
     "nav.grading": "Grading",
+    "nav.faq": "FAQ",
     "nav.instructor": "Instructor",
     "nav.start": "Start Learning",
     "theme.toLight": "Light",
@@ -421,6 +458,39 @@ const TRANSLATIONS = {
     "tools.t2Desc": "Core open web standards that run directly in any browser and produce the most reliable AI-generated code.",
     "tools.t3Desc": "Track code history, roll back safely when experimenting with new ideas, and submit weekly labs.",
     "tools.t4Desc": "Publish websites online for free with automatic HTTPS links in just a few clicks.",
+    "showcase.title": "Student Project Ideas & Showcase",
+    "showcase.desc": "Real-world web apps you can build in this course—complete with one-click starter prompts.",
+    "showcase.fAll": "All",
+    "showcase.fStudy": "Study",
+    "showcase.fCampus": "Campus Life",
+    "showcase.fProd": "Productivity",
+    "showcase.levelEasy": "Beginner",
+    "showcase.levelMid": "Intermediate",
+    "showcase.copyStarter": "Copy Prompt",
+    "showcase.p1Title": "Flashcard & Smart Quiz Helper",
+    "showcase.p1Desc": "Create custom study flashcards and practice quizzes with score tracking and local progress saving.",
+    "showcase.p2Title": "Campus Event & Club Hub",
+    "showcase.p2Desc": "Discover student club activities with live search, category filtering, bookmarks, and QR sharing.",
+    "showcase.p3Title": "Pomodoro Focus & Task Board",
+    "showcase.p3Desc": "Stay focused with a 25/5 Pomodoro timer paired with a clean task checklist and Dark/Light themes.",
+    "showcase.p4Title": "Student Budget & Expense Tracker",
+    "showcase.p4Desc": "Log monthly student income and expenses, view category summaries, and export records to CSV.",
+    "faq.title": "Frequently Asked Questions",
+    "faq.desc": "Quick answers to common questions before enrolling and throughout AI Vibe Code.",
+    "faq.q1": "Can I take this course with zero programming experience?",
+    "faq.a1": "Absolutely! There are no prerequisites. We teach core web concepts (HTML/CSS/JS) step by step alongside effective AI prompting.",
+    "faq.q2": "Do I need to pay for Pro AI subscriptions?",
+    "faq.a2": "No paid plans are required. Free tiers and student benefits for modern AI coding tools and hosting (GitHub Pages, Vercel, Netlify) cover all labs and the final project.",
+    "faq.q3": "Will a standard laptop be enough for this course?",
+    "faq.a3": "Yes! AI models run in the cloud and all course web apps run directly in a standard web browser—no powerful GPU needed. Computers are also provided in Lab Room 302.",
+    "faq.q4": "If AI helps write the code, how are assignments graded?",
+    "faq.a4": "Grading focuses on working quality without bugs, the clarity of your Prompt Log showing your design process, and your ability to explain how your submitted code works.",
+    showcasePrompts: {
+      flashcard: "Build a Flashcard & Smart Quiz Helper web app using HTML/CSS/JS where users can add cards, flip to study, take multiple-choice quizzes with scoring, and persist data in localStorage.",
+      campus: "Build a Campus Event & Club Hub web app using HTML/CSS/JS featuring event cards, search bar, category filters, bookmarking, and full mobile responsiveness.",
+      pomodoro: "Build a Pomodoro Focus & Task Board web app using HTML/CSS/JS with a 25/5 countdown timer, interactive task checklist, and Dark/Light theme support.",
+      budget: "Build a Student Budget & Expense Tracker web app using HTML/CSS/JS to log income/expenses by category, display visual summaries, and export data to CSV."
+    },
     "grading.title": "Assessment & Grading Criteria",
     "grading.desc": "Focused on hands-on execution, code comprehension, and responsible, high-quality AI collaboration.",
     "grading.breakdownTitle": "Total Score Breakdown (100%)",
@@ -526,6 +596,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initActiveNavOnScroll();
   initSyllabusAccordion();
+  initShowcaseFilter();
+  initFaqAccordion();
   initPromptBuilder();
   initTemplateCopyButtons();
   initScrollReveal();
@@ -825,6 +897,46 @@ function initSyllabusAccordion() {
   syncToggleAllLabel();
 }
 
+/* 3.5 Student Project Showcase Filter & Copy */
+function initShowcaseFilter() {
+  const tabs = document.querySelectorAll(".filter-tab");
+  const cards = document.querySelectorAll(".showcase-card");
+  if (!tabs.length || !cards.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.getAttribute("data-filter");
+      tabs.forEach((el) => el.classList.toggle("active", el === tab));
+      cards.forEach((card) => {
+        const match = filter === "all" || card.getAttribute("data-category") === filter;
+        card.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  document.querySelectorAll(".showcase-copy").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-showcase-key");
+      const text = key ? TRANSLATIONS[currentLang].showcasePrompts[key] : null;
+      if (text) {
+        copyToClipboard(text, t("toast.promptCopied"));
+      }
+    });
+  });
+}
+
+/* 3.6 FAQ Accordion */
+function initFaqAccordion() {
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const header = item.querySelector(".faq-header");
+    if (!header) return;
+    header.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("is-open");
+      header.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+}
+
 function syncToggleAllLabel() {
   const items = document.querySelectorAll(".accordion-item");
   const toggleAllBtn = document.getElementById("toggleAllModules");
@@ -979,7 +1091,11 @@ const COURSE_KB = {
     instructor:
       "ข้อมูลผู้สอนและตารางเรียน:\n• ผู้สอน: อาจารย์ผู้สอนรายวิชา AI Vibe Code (สาขาวิชาวิทยาการคอมพิวเตอร์และเทคโนโลยีดิจิทัล)\n• เวลาเรียน: วันอังคาร 09:00 – 12:00 น. (ห้อง Lab 302)\n• Office Hours: วันพฤหัสบดี 13:00 – 16:00 น.\n• อีเมลติดต่อ: instructor@university.ac.th",
     siteFeatures:
-      "ฟีเจอร์บนเว็บไซต์นี้:\n• เลือก Template ได้ 4 แบบ (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• ปรับขนาดตัวอักษรได้ 85%–125% (ปุ่ม A- / A / A+)\n• สลับภาษา ไทย / English (ปุ่ม 🌐)\n• สลับโหมดกลางวัน / กลางคืน (ปุ่ม ☀️ / 🌙)"
+      "ฟีเจอร์บนเว็บไซต์นี้:\n• เลือก Template ได้ 4 แบบ (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• ปรับขนาดตัวอักษรได้ 85%–125% (ปุ่ม A- / A / A+)\n• สลับภาษา ไทย / English (ปุ่ม 🌐)\n• สลับโหมดกลางวัน / กลางคืน (ปุ่ม ☀️ / 🌙)\n• มี QR Code สำหรับสแกนเข้าเว็บและขยายเต็มจอในส่วนติดต่อผู้สอน",
+    showcase:
+      "ไอเดียและตัวอย่างโปรเจกต์นักศึกษาในเว็บไซต์นี้มี 4 ตัวอย่าง:\n1. Flashcard & Smart Quiz Helper (การเรียน)\n2. Campus Event & Club Hub (ชีวิตมหาลัย)\n3. Pomodoro Focus & Task Board (Productivity)\n4. Student Budget & Expense Tracker (Productivity)\nสามารถกดคัดลอก Starter Prompt ได้ในเมนู \"โปรเจกต์\" ครับ",
+    faq:
+      "สรุปคำถามที่พบบ่อย (FAQ):\n• ไม่มีพื้นฐานโค้ดก็เรียนได้ (ไม่มีวิชาบังคับก่อน)\n• ไม่ต้องเสียเงินสมัคร AI แบบ Pro (ใช้แพ็กเกจฟรี/สิทธิ์นักศึกษาได้)\n• โน้ตบุ๊กสเปกธรรมดาใช้เรียนได้ และมีคอมพิวเตอร์ในห้อง Lab 302\n• ให้คะแนนจากคุณภาพงานที่ใช้งานได้จริง, Prompt Log และการอธิบายโค้ดได้"
   },
   en: {
     overview:
@@ -1009,7 +1125,11 @@ const COURSE_KB = {
     instructor:
       "Instructor & Schedule:\n• Instructor: AI Vibe Code Lecturer (Department of Computer Science & Digital Technology)\n• Class Schedule: Tuesdays 09:00 – 12:00 (Lab Room 302)\n• Office Hours: Thursdays 13:00 – 16:00\n• Email: instructor@university.ac.th",
     siteFeatures:
-      "Features on this website:\n• 4 Website Templates (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• Font Size Control from 85% to 125% (A- / A / A+)\n• Thai / English language switcher (🌐)\n• Day / Night theme toggle (☀️ / 🌙)"
+      "Features on this website:\n• 4 Website Templates (Cyber Neon, Academic Classic, Matrix Terminal, Sunset Creative)\n• Font Size Control from 85% to 125% (A- / A / A+)\n• Thai / English language switcher (🌐)\n• Day / Night theme toggle (☀️ / 🌙)\n• Scannable Website QR Code with fullscreen modal in the Instructor section",
+    showcase:
+      "Student Project Showcase includes 4 starter ideas:\n1. Flashcard & Smart Quiz Helper (Study)\n2. Campus Event & Club Hub (Campus Life)\n3. Pomodoro Focus & Task Board (Productivity)\n4. Student Budget & Expense Tracker (Productivity)\nCheck the Projects menu to filter and copy Starter Prompts!",
+    faq:
+      "FAQ Highlights:\n• Zero coding background required (no prerequisites)\n• No paid Pro AI subscription needed (free/student tiers are enough)\n• Standard laptops work great, plus Lab Room 302 has PCs\n• Graded on working quality, Prompt Log, and ability to explain your code"
   }
 };
 
@@ -1164,8 +1284,18 @@ function getWebsiteOnlyReply(rawQuery) {
     return kb.overview;
   }
 
-  // Website UI features (template, font size, dark/light, language)
-  if (/(เทมเพลต|template|ขนาดตัวอักษร|ฟอนต์|font|กลางวัน|กลางคืน|โหมด|ภาษา|dark|light|theme|language)/.test(q)) {
+  // Showcase / student projects
+  if (/(ตัวอย่างโปรเจกต์|ไอเดียโปรเจกต์|showcase|flashcard|pomodoro|budget|expense|ผลงานนักศึกษา|starter prompt)/.test(q)) {
+    return kb.showcase;
+  }
+
+  // FAQ (cost, laptop specs, no coding background)
+  if (/(faq|คำถามที่พบบ่อย|เสียเงิน|ฟรีไหม|จ่ายเงิน|โน้ตบุ๊ก|คอม|สเปก|laptop|spec|paid|free|pro|ไม่มีพื้นฐาน)/.test(q)) {
+    return kb.faq;
+  }
+
+  // Website UI features (template, font size, dark/light, language, qr)
+  if (/(เทมเพลต|template|ขนาดตัวอักษร|ฟอนต์|font|กลางวัน|กลางคืน|โหมด|ภาษา|dark|light|theme|language|qr|สแกน)/.test(q)) {
     return kb.siteFeatures;
   }
 
