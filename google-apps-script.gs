@@ -39,6 +39,19 @@ function doPost(e) {
 
     sheet.appendRow([dateStr, timeStr, studentId, fullName, source]);
 
+    // หากเป็นการแจ้งเตือนครูที่ปรึกษาและมีอีเมลจริง สามารถส่งอีเมลอัตโนมัติได้
+    if (data.action === "advisor_alert" && data.advisorEmail && data.message) {
+      try {
+        MailApp.sendEmail({
+          to: String(data.advisorEmail),
+          subject: "[AI Vibe Code] แจ้งเตือนนักเรียนขาดเรียน (" + dateStr + ")",
+          body: String(data.message)
+        });
+      } catch (_) {
+        // ข้ามหากยังไม่เปิดสิทธิ์ MailApp หรือเป็นอีเมลสมมติ
+      }
+    }
+
     return jsonResponse({
       ok: true,
       date: dateStr,

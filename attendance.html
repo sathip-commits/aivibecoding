@@ -110,6 +110,30 @@
         </div>
       </div>
 
+      <!-- Advisor Alert System (triggers whenever absent >= 1) -->
+      <div class="glass-card advisor-alert-card" id="advisorAlertCard" role="region" aria-label="ระบบแจ้งเตือนครูที่ปรึกษา">
+        <div class="advisor-alert-head">
+          <div>
+            <span class="advisor-badge" id="advisorStatusBadge">⚠️ พบนักเรียนขาดเรียน</span>
+            <h2 class="advisor-title" id="advisorTitle">ครูที่ปรึกษาประจำห้อง: -</h2>
+            <p class="advisor-sub" id="advisorMeta">-</p>
+          </div>
+          <div class="advisor-actions" id="advisorActionBtns">
+            <button type="button" class="btn btn-sm btn-primary" id="sendAdvisorAlertBtn">📨 ส่งแจ้งเตือนครูที่ปรึกษา</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost" id="sendAdvisorLineBtn">💬 ส่งทาง LINE</a>
+            <a href="#" class="btn btn-sm btn-ghost" id="sendAdvisorMailBtn">✉️ ส่งอีเมล</a>
+            <button type="button" class="btn btn-sm btn-ghost" id="copyAdvisorMsgBtn">📋 คัดลอกข้อความ</button>
+          </div>
+        </div>
+
+        <div class="advisor-message-wrap" id="advisorMessageWrap">
+          <label for="advisorMessagePreview" class="advisor-msg-label">ข้อความแจ้งเตือนอัตโนมัติถึงครูที่ปรึกษา (แก้ไขเพิ่มเติมได้ก่อนส่ง):</label>
+          <textarea id="advisorMessagePreview" class="advisor-textarea" rows="4"></textarea>
+        </div>
+
+        <div class="advisor-sent-log" id="advisorSentLog"></div>
+      </div>
+
       <!-- Roll Call Checklist Table -->
       <div class="glass-card admin-table-card">
         <div class="roll-toolbar">
