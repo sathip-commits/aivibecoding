@@ -310,8 +310,6 @@ const TRANSLATIONS = {
     "tuter.clear": "ล้างแชท",
     "tuter.securityNote": "ขับเคลื่อนด้วย Google Gemini ผ่านเซิร์ฟเวอร์กลางอย่างปลอดภัย ใช้งานได้ทันทีโดยไม่ต้องตั้งค่าเพิ่มเติม",
     "tuter.welcome": "สวัสดีครับ! ผมคือ Tutor (ขับเคลื่อนด้วย Google Gemini) พร้อมช่วยอธิบายเนื้อหา ตอบคำถาม สรุปบทเรียน หรือช่วยเขียนโค้ดได้ทุกเรื่องครับ พิมพ์คำถามด้านล่างได้เลย!",
-    "tuter.keySaved": "บันทึก Google API Key ในเครื่องเรียบร้อยแล้ว!",
-    "tuter.needKey": "กรุณาวาง Google API Key ในช่องด้านบนแล้วกด 'บันทึก Key' ก่อนเริ่มถาม Tutor ครับ",
     "tuter.thinking": "Tutor กำลังคิดคำตอบด้วย Gemini...",
     heroTypingSamples: [
       "สร้างเว็บแอปจัดการตารางเรียน รองรับ Dark Mode และบันทึกข้อมูลอัตโนมัติ...",
@@ -693,8 +691,6 @@ const TRANSLATIONS = {
     "tuter.clear": "Clear",
     "tuter.securityNote": "Powered securely by Google Gemini via our backend server—ready to use immediately with zero setup.",
     "tuter.welcome": "Hello! I'm Tutor (powered by Google Gemini). Ask me anything about coding, study topics, summaries, or general knowledge!",
-    "tuter.keySaved": "Google API Key saved locally!",
-    "tuter.needKey": "Please paste your Google API Key above and click 'Save Key' before asking Tutor.",
     "tuter.thinking": "Tutor is thinking with Gemini...",
     heroTypingSamples: [
       "Build a study schedule web app with Dark Mode and automatic local saving...",
@@ -2477,14 +2473,11 @@ function renderQuizReviewList() {
   });
 }
 
-/* 14. AI Tuter (Google Gemini — Any Topic Q&A) */
-const TUTER_KEY_STORAGE = "ai-vibe-tuter-api-key";
+/* 14. AI Tutor (Google Gemini via Backend Proxy — Any Topic Q&A) */
 const TUTER_MODEL_STORAGE = "ai-vibe-tuter-model";
 let tuterHistory = [];
 
 function initAiTuter() {
-  const keyInput = document.getElementById("tuterApiKeyInput");
-  const saveKeyBtn = document.getElementById("saveTuterKeyBtn");
   const modelSelect = document.getElementById("tuterModelSelect");
   const form = document.getElementById("tuterForm");
   const input = document.getElementById("tuterInput");
@@ -2493,7 +2486,6 @@ function initAiTuter() {
 
   if (!form || !input || !messagesEl) return;
 
-  if (keyInput) keyInput.value = localStorage.getItem(TUTER_KEY_STORAGE) || "";
   if (modelSelect) {
     const validModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-pro-latest"];
     const savedModel = localStorage.getItem(TUTER_MODEL_STORAGE);
@@ -2505,15 +2497,6 @@ function initAiTuter() {
     }
     modelSelect.addEventListener("change", () => {
       localStorage.setItem(TUTER_MODEL_STORAGE, modelSelect.value);
-    });
-  }
-
-  if (saveKeyBtn && keyInput) {
-    saveKeyBtn.addEventListener("click", () => {
-      const k = keyInput.value.trim();
-      if (k) localStorage.setItem(TUTER_KEY_STORAGE, k);
-      else localStorage.removeItem(TUTER_KEY_STORAGE);
-      showToast(t("tuter.keySaved"));
     });
   }
 

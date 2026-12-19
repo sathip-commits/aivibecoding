@@ -146,4 +146,5 @@ projecsaree/
 | 2026-12-13 | `81b8eb7` | ทดสอบเรียก Gemini API โดยตรง |
 | 2026-12-13 | `279e0fe` | เปิดใช้งาน **Google Apps Script Proxy (`action: "tutor_ask"`)** สำหรับเมนู **`Tutor`** อย่างปลอดภัย (เก็บ `GEMINI_API_KEY` ใน Script Properties ไม่หลุดบน GitHub) เพื่อให้ทุกคนใช้งานได้ทันที พร้อมอัปเดต `MANUAL.md` |
 | 2026-12-19 | `219cd5d` | ซ่อน/ลบช่องกรอก API Key ออกจากหน้าเมนู **`Tutor`** ทั้งหมด ให้เรียกผ่านระบบหลังบ้าน (`Apps Script Proxy`) โดยตรงไม่แสดงคีย์ให้ผู้ใช้เห็น |
-| 2026-12-19 | ล่าสุด | เพิ่ม `getGeminiApiKeyAuto()` ใน `google-apps-script.gs` ให้ค้นหา `GEMINI_API_KEY` อัตโนมัติจากทั้ง Script Properties และแท็บ `Config` ใน Google Sheet พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-19 | `af643e2` | เพิ่ม `getGeminiApiKeyAuto()` ใน `google-apps-script.gs` ให้ค้นหา `GEMINI_API_KEY` อัตโนมัติจากทั้ง Script Properties และแท็บ `Config` ใน Google Sheet |
+| 2026-12-19 | ล่าสุด | ลบข้อความเก่าที่ถามหา API Key ออกจาก `script.js` และเพิ่ม Cache-Buster (`?v=20261219`) ใน `index.html` เพื่อป้องกันเบราว์เซอร์จำไฟล์เก่า พร้อมอัปเดต `MANUAL.md` |
