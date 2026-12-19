@@ -76,13 +76,13 @@ function doPost(e) {
       return jsonResponse({ ok: true, type: "activity_log" });
     }
 
-    // AI Tutor Proxy — เก็บ GEMINI_API_KEY ใน Project Settings -> Script Properties
+    // AI Tutor Proxy — ค้นหา GEMINI_API_KEY อัตโนมัติจาก Script Properties หรือแท็บ "Config" ใน Google Sheet
     if (data.action === "tutor_ask") {
-      const apiKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "";
+      const apiKey = getGeminiApiKeyAuto(ss);
       if (!apiKey) {
         return jsonResponse({
           ok: false,
-          error: "ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Apps Script -> Project Settings -> Script Properties"
+          error: "ไม่พบ GEMINI_API_KEY (กรุณาใส่ใน Script Properties หรือสร้างแท็บ Config ใน Google Sheet ช่อง A1=GEMINI_API_KEY, B1=คีย์ของคุณ)"
         });
       }
       const allowedModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-pro-latest"];
@@ -253,6 +253,30 @@ function doGet(e) {
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
   }
+}
+
+function getGeminiApiKeyAuto(ss) {
+  // 1) ค้นหาจาก Script Properties ก่อน
+  const propKey = (PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "").trim();
+  if (propKey) return propKey;
+
+  // 2) ค้นหาอัตโนมัติจากแท็บ "Config" ใน Google Sheet (คอลัมน์ A = GEMINI_API_KEY, คอลัมน์ B = API Key)
+  try {
+    const cfgSheet = ss.getSheetByName("Config");
+    if (cfgSheet && cfgSheet.getLastRow() > 0) {
+      const rows = cfgSheet.getDataRange().getValues();
+      for (let i = 0; i < rows.length; i++) {
+        const k = String(rows[i][0] || "").trim();
+        const v = String(rows[i][1] || "").trim();
+        if (k === "GEMINI_API_KEY" && v) {
+          PropertiesService.getScriptProperties().setProperty("GEMINI_API_KEY", v);
+          return v;
+        }
+      }
+    }
+  } catch (_) {}
+
+  return "";
 }
 
 function jsonResponse(obj) {
