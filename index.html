@@ -637,8 +637,8 @@
         </div>
 
         <div class="glass-card tuter-card reveal">
-          <!-- Tuter Settings Bar -->
-          <div class="tuter-config-bar">
+          <!-- Tuter Settings Bar (No API Key shown) -->
+          <div class="tuter-config-bar tuter-config-single">
             <div class="tuter-field">
               <label for="tuterModelSelect" data-i18n="tuter.modelLabel">เลือกโมเดล Google Gemini</label>
               <select id="tuterModelSelect" class="form-select">
@@ -647,21 +647,6 @@
                 <option value="gemini-3-flash-preview">gemini-3-flash-preview (Gemini 3 Flash)</option>
                 <option value="gemini-pro-latest">gemini-pro-latest (วิเคราะห์เชิงลึก)</option>
               </select>
-            </div>
-            <div class="tuter-field tuter-key-field">
-              <details class="tuter-key-details">
-                <summary data-i18n="tuter.keyOptionalSummary">ใช้ API Key ส่วนตัว (ไม่บังคับ — ทุกคนใช้ผ่านเซิร์ฟเวอร์กลางได้ทันที)</summary>
-                <div class="config-input-row" style="margin-top:0.5rem;">
-                  <input
-                    type="password"
-                    id="tuterApiKeyInput"
-                    class="form-input"
-                    placeholder="วาง Google API Key (AQ... หรือ AIza...)"
-                    data-i18n-placeholder="tuter.keyPlaceholder"
-                  />
-                  <button type="button" class="btn btn-sm btn-primary" id="saveTuterKeyBtn" data-i18n="tuter.saveKey">บันทึก Key</button>
-                </div>
-              </details>
             </div>
           </div>
 
@@ -691,7 +676,7 @@
           </form>
 
           <p class="helper-note" data-i18n="tuter.securityNote">
-            หมายเหตุความปลอดภัย: API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (localStorage) หรือเรียกผ่าน Google Apps Script โดยไม่เปิดเผยคีย์ในโค้ดสาธารณะ
+            ขับเคลื่อนด้วย Google Gemini ผ่านเซิร์ฟเวอร์กลางอย่างปลอดภัย ใช้งานได้ทันทีโดยไม่ต้องตั้งค่าเพิ่มเติม
           </p>
         </div>
       </div>

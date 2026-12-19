@@ -1739,6 +1739,10 @@ a {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.tuter-config-bar.tuter-config-single {
+  grid-template-columns: minmax(0, 380px);
+}
+
 .tuter-field label {
   display: block;
   font-size: 0.82rem;

@@ -144,4 +144,5 @@ projecsaree/
 | 2026-12-13 | `c705b84` | แก้ชื่อเมนูและข้อความแสดงผลจาก `tuter` เป็น `Tutor` ทุกจุด (TH/EN) และอัปเดต `MANUAL.md` |
 | 2026-12-13 | `c4f3bb9` | ทดลองเพิ่ม Apps Script Tutor Proxy |
 | 2026-12-13 | `81b8eb7` | ทดสอบเรียก Gemini API โดยตรง |
-| 2026-12-13 | ล่าสุด | เปิดใช้งาน **Google Apps Script Proxy (`action: "tutor_ask"`)** สำหรับเมนู **`Tutor`** อย่างปลอดภัย (เก็บ `GEMINI_API_KEY` ใน Script Properties ไม่หลุดบน GitHub) เพื่อให้ทุกคนใช้งานได้ทันที พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-13 | `279e0fe` | เปิดใช้งาน **Google Apps Script Proxy (`action: "tutor_ask"`)** สำหรับเมนู **`Tutor`** อย่างปลอดภัย (เก็บ `GEMINI_API_KEY` ใน Script Properties ไม่หลุดบน GitHub) เพื่อให้ทุกคนใช้งานได้ทันที พร้อมอัปเดต `MANUAL.md` |
+| 2026-12-19 | ล่าสุด | ซ่อน/ลบช่องกรอก API Key ออกจากหน้าเมนู **`Tutor`** ทั้งหมด ให้เรียกผ่านระบบหลังบ้าน (`Apps Script Proxy`) โดยตรงไม่แสดงคีย์ให้ผู้ใช้เห็น และอัปเดต `MANUAL.md` |

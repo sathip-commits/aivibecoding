@@ -308,7 +308,7 @@ const TRANSLATIONS = {
     "tuter.inputPlaceholder": "พิมพ์คำถามที่อยากให้ Tutor ช่วยอธิบายได้ทุกเรื่อง...",
     "tuter.send": "ถาม Tutor",
     "tuter.clear": "ล้างแชท",
-    "tuter.securityNote": "หมายเหตุความปลอดภัย: API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (localStorage) หรือเรียกผ่าน Google Apps Script โดยไม่เปิดเผยคีย์ในโค้ดสาธารณะ",
+    "tuter.securityNote": "ขับเคลื่อนด้วย Google Gemini ผ่านเซิร์ฟเวอร์กลางอย่างปลอดภัย ใช้งานได้ทันทีโดยไม่ต้องตั้งค่าเพิ่มเติม",
     "tuter.welcome": "สวัสดีครับ! ผมคือ Tutor (ขับเคลื่อนด้วย Google Gemini) พร้อมช่วยอธิบายเนื้อหา ตอบคำถาม สรุปบทเรียน หรือช่วยเขียนโค้ดได้ทุกเรื่องครับ พิมพ์คำถามด้านล่างได้เลย!",
     "tuter.keySaved": "บันทึก Google API Key ในเครื่องเรียบร้อยแล้ว!",
     "tuter.needKey": "กรุณาวาง Google API Key ในช่องด้านบนแล้วกด 'บันทึก Key' ก่อนเริ่มถาม Tutor ครับ",
@@ -691,7 +691,7 @@ const TRANSLATIONS = {
     "tuter.inputPlaceholder": "Ask Tutor anything you want to learn...",
     "tuter.send": "Ask Tutor",
     "tuter.clear": "Clear",
-    "tuter.securityNote": "Security note: Your API key is stored only in your browser (localStorage) or proxied via Google Apps Script—never exposed in public source code.",
+    "tuter.securityNote": "Powered securely by Google Gemini via our backend server—ready to use immediately with zero setup.",
     "tuter.welcome": "Hello! I'm Tutor (powered by Google Gemini). Ask me anything about coding, study topics, summaries, or general knowledge!",
     "tuter.keySaved": "Google API Key saved locally!",
     "tuter.needKey": "Please paste your Google API Key above and click 'Save Key' before asking Tutor.",
@@ -2539,16 +2539,14 @@ function initAiTuter() {
     const prompt = input.value.trim();
     if (!prompt) return;
 
-    const apiKey = (keyInput?.value || localStorage.getItem(TUTER_KEY_STORAGE) || "").trim();
     const model = modelSelect?.value || "gemini-flash-latest";
     const gasUrl = getGasWebAppUrl();
 
-    if (!apiKey && !gasUrl) {
-      appendTuterMessage(t("tuter.needKey"), "bot error");
+    if (!gasUrl) {
+      appendTuterMessage("ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ Tutor", "bot error");
       return;
     }
 
-    if (apiKey) localStorage.setItem(TUTER_KEY_STORAGE, apiKey);
     appendTuterMessage(prompt, "user");
     input.value = "";
 
@@ -2556,9 +2554,7 @@ function initAiTuter() {
     tuterHistory.push({ role: "user", parts: [{ text: prompt }] });
 
     try {
-      const reply = apiKey
-        ? await callGoogleGeminiTuter(apiKey, model, tuterHistory)
-        : await callAppsScriptTutorProxy(gasUrl, model, tuterHistory);
+      const reply = await callAppsScriptTutorProxy(gasUrl, model, tuterHistory);
       thinkingEl.textContent = reply;
       tuterHistory.push({ role: "model", parts: [{ text: reply }] });
       if (tuterHistory.length > 20) tuterHistory = tuterHistory.slice(-20);
